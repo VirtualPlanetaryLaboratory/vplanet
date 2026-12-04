@@ -1,0 +1,42 @@
+# Engle (2024) XUV offset test -- Early relation through Engle24Auto.
+# Same physical setup as tests/Stellar/EngleAutoEarly (M = 0.5 Msun, so Auto
+# dispatch selects the Early relation), but the star is displaced from the
+# mean age-XUV relation by
+#   dXUVEngleOffsetEarly * exp(dXUVEngleOffsetSlopeEarly * tau) dex,
+# with tau = log10(age/Gyr).  The offset is negative with a negative slope,
+# so the star is 0.3 dex faint at 1 Gyr and approaches the mean with age.
+# No age floor is set.  The MidLate offset is set to a large value that must
+# not influence the result, because the MidLate relation is never selected.
+
+sName               star
+saModules           stellar
+
+dMass               0.5
+dRotPeriod          -10
+dAge                1e9
+
+sStellarModel       baraffe
+sXUVModel           Engle24Auto
+sMagBrakingModel    reiners
+
+# Engle (2024) Early coefficients (active for M = 0.5 >= 0.4)
+dXUVEngleEarlyA     -0.4896
+dXUVEngleEarlyB     -3.2128
+dXUVEngleEarlyC     -0.4469
+dXUVEngleEarlyD     -0.2985
+
+# Engle (2024) MidLate coefficients (present but unused for M=0.5)
+dXUVEngleMidLateA   -0.1456
+dXUVEngleMidLateB   -2.8876
+dXUVEngleMidLateC   -1.8187
+dXUVEngleMidLateD    0.3545
+
+# Age-dependent offset from the mean Early relation
+dXUVEngleOffsetEarly         -0.3
+dXUVEngleOffsetSlopeEarly    -0.5
+
+# MidLate offset (present but unused for M=0.5)
+dXUVEngleOffsetMidLate       2.0
+dXUVEngleOffsetSlopeMidLate  1.0
+
+saOutputOrder Time -Luminosity -LXUVStellar -LXUVTot

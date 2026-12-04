@@ -631,6 +631,16 @@ struct BODY {
   double dXUVEngleMidLateB;
   double dXUVEngleMidLateC;
   double dXUVEngleMidLateD;
+  /** Offset from the Engle M0-2 XUV relation at 1 Gyr [dex] */
+  double dXUVEngleOffsetEarly;
+  /** e-folding rate of the M0-2 offset per dex of age */
+  double dXUVEngleOffsetSlopeEarly;
+  /** Offset from the Engle M2.6-6.5 XUV relation at 1 Gyr [dex] */
+  double dXUVEngleOffsetMidLate;
+  /** e-folding rate of the M2.6-6.5 offset per dex of age */
+  double dXUVEngleOffsetSlopeMidLate;
+  /** log10(age/Gyr) below which the Engle XUV offsets are held fixed */
+  double dXUVEngleOffsetMinLogAge;
 
   /* Engle & Guinan (2023) rotation-evolution coefficients */
   double dRotEngleEarlyA;

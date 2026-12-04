@@ -1,0 +1,34 @@
+# Engle (2024) XUV offset test -- MidLate relation with an age floor.
+# Same physical setup as tests/Stellar/EngleXUV (M=0.181, P_rot=-122d,
+# sXUVModel = Engle24MidLate), but the star is displaced from the mean
+# age-XUV relation by
+#   dXUVEngleOffsetMidLate * exp(dXUVEngleOffsetSlopeMidLate * tau) dex,
+# with tau = log10(age/Gyr) and tau held at dXUVEngleOffsetMinLogAge = 0.5
+# for younger ages.  The run starts at 1 Gyr (tau = 0, below the floor), so
+# the initial displacement is 0.2*exp(0.7*0.5) = 0.2838 dex and LXUVFrac is
+# 10^0.2838 = 1.922 times the EngleXUV benchmark's 0.001295.  At the end of
+# the run tau is above the floor and the displacement is 0.2*exp(0.7*tau).
+
+sName               star
+saModules           stellar
+
+dMass               0.181
+dRotPeriod          -122
+dAge                1e9
+
+sStellarModel       baraffe
+sXUVModel           Engle24MidLate
+sMagBrakingModel    reiners
+
+# Engle (2024) MidLate coefficients
+dXUVEngleMidLateA   -0.1456
+dXUVEngleMidLateB   -2.8876
+dXUVEngleMidLateC   -1.8187
+dXUVEngleMidLateD    0.3545
+
+# Age-dependent offset from the mean relation
+dXUVEngleOffsetMidLate       0.2
+dXUVEngleOffsetSlopeMidLate  0.7
+dXUVEngleOffsetMinLogAge     0.5
+
+saOutputOrder Time -Luminosity -LXUVStellar -LXUVTot

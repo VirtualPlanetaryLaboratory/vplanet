@@ -117,6 +117,12 @@
 #define OPT_ROTENGLELATEC 1590
 #define OPT_ROTENGLELATED 1591
 
+#define OPT_XUVENGLEOFFSETEARLY 1592
+#define OPT_XUVENGLEOFFSETSLOPEEARLY 1593
+#define OPT_XUVENGLEOFFSETMIDLATE 1594
+#define OPT_XUVENGLEOFFSETSLOPEMIDLATE 1595
+#define OPT_XUVENGLEOFFSETMINLOGAGE 1596
+
 /* Halt Functions */
 #define STELLARHALTSYSEND 5
 #define STELLARHALTBODYEND 5
@@ -228,7 +234,9 @@ double fdDEDtRotBrakeStellar(BODY *, SYSTEM *, int *);
 double fdDEDtStellar(BODY *, SYSTEM *, int *);
 double fdCranmerSaar2011TauCZ(double);
 double fdRotationPeriodEngle(BODY *, int);
-double fdLXUVEngle(BODY *, double, double, double, double, int);
+double fdLXUVEngle(BODY *, double, double, double, double, double, double,
+                   int);
+double fdXUVEngleOffset(double, double, double, double);
 
 /* Dummy functions */
 double fdSurfEnFluxStellar(BODY *, SYSTEM *, UPDATE *, int, int);

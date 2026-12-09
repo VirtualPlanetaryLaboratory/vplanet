@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="output" href="output.html" />
-    <link rel="prev" title="update" href="update.html" /> 
+    <link rel="next" title="eqtide" href="eqtide.html" />
+    <link rel="prev" title="output" href="output.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,20 +51,21 @@
 <li class="toctree-l1"><a class="reference internal" href="../help.html">Options and Outputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../src.html">C API</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
-<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
 <li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
-<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
 <li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">vplanet</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#vplanet-c">vplanet.c</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv49main_impliA_Pc"><code class="docutils literal notranslate"><span class="pre">main_impl()</span></code></a></li>
@@ -652,6 +653,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY17dXUVEngleMidLateBE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleMidLateB</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY17dXUVEngleMidLateCE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleMidLateC</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY17dXUVEngleMidLateDE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleMidLateD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY20dXUVEngleOffsetEarlyE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleOffsetEarly</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY25dXUVEngleOffsetSlopeEarlyE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleOffsetSlopeEarly</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY22dXUVEngleOffsetMidLateE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleOffsetMidLate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY27dXUVEngleOffsetSlopeMidLateE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleOffsetSlopeMidLate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY24dXUVEngleOffsetMinLogAgeE"><code class="docutils literal notranslate"><span class="pre">dXUVEngleOffsetMinLogAge</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY15dRotEngleEarlyAE"><code class="docutils literal notranslate"><span class="pre">dRotEngleEarlyA</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY15dRotEngleEarlyBE"><code class="docutils literal notranslate"><span class="pre">dRotEngleEarlyB</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY15dRotEngleEarlyCE"><code class="docutils literal notranslate"><span class="pre">dRotEngleEarlyC</span></code></a></li>
@@ -1643,15 +1649,14 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
-<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
-<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../vplot.html">VPLOT</a></li>
@@ -1713,7 +1718,7 @@
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv49main_impliA_Pc">
 <span id="_CPPv39main_impliA_Pc"></span><span id="_CPPv29main_impliA_Pc"></span><span id="main_impl__i.cPA"></span><span class="target" id="vplanet_8c_1adf574a679e67ef008308c02309ee54cd"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">main_impl</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">argc</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">argv</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49main_impliA_Pc" title="Link to this definition"></a><br /></dt>
-<dd><p>Actual implementation of the main function; called from in <code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">main()</span></code> below. We need this wrapper so we can call <code class="docutils literal notranslate"><span class="pre">main_impl</span></code> from Python. </p>
+<dd><p>Actual implementation of the main function; called from in <code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">main()</span></code> below. We need this wrapper so we can call <code class="docutils literal notranslate"><a class="reference internal" href="#vplanet_8c_1adf574a679e67ef008308c02309ee54cd"><span class="std std-ref"><span class="pre">main_impl</span></span></a></code> from Python. </p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -3872,25 +3877,25 @@
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N4BODY7dTidalZE">
 <span id="_CPPv3N4BODY7dTidalZE"></span><span id="_CPPv2N4BODY7dTidalZE"></span><span id="BODY::dTidalZ__doubleP"></span><span class="target" id="struct_b_o_d_y_1aea81cc7c16915ae745984b3427d4f93a"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dTidalZ</span></span></span><a class="headerlink" href="#_CPPv4N4BODY7dTidalZE" title="Link to this definition"></a><br /></dt>
-<dd><p>As Defined in HellerEtal2011 </p>
+<dd><p>As Defined in  </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N4BODY9dTidalChiE">
 <span id="_CPPv3N4BODY9dTidalChiE"></span><span id="_CPPv2N4BODY9dTidalChiE"></span><span id="BODY::dTidalChi__doubleP"></span><span class="target" id="struct_b_o_d_y_1a557e1aa11c95717d98eb79da4644c750"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dTidalChi</span></span></span><a class="headerlink" href="#_CPPv4N4BODY9dTidalChiE" title="Link to this definition"></a><br /></dt>
-<dd><p>As Defined in HellerEtal2011 </p>
+<dd><p>As Defined in  </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N4BODY7dTidalFE">
 <span id="_CPPv3N4BODY7dTidalFE"></span><span id="_CPPv2N4BODY7dTidalFE"></span><span id="BODY::dTidalF__doublePP"></span><span class="target" id="struct_b_o_d_y_1a7dd0b8e4490e309ae779a60db34b5084"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dTidalF</span></span></span><a class="headerlink" href="#_CPPv4N4BODY7dTidalFE" title="Link to this definition"></a><br /></dt>
-<dd><p>As Defined in HellerEtal2011 </p>
+<dd><p>As Defined in  </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N4BODY10dTidalBetaE">
 <span id="_CPPv3N4BODY10dTidalBetaE"></span><span id="_CPPv2N4BODY10dTidalBetaE"></span><span id="BODY::dTidalBeta__doubleP"></span><span class="target" id="struct_b_o_d_y_1ab9389562157fc1092c9a1198ead11040"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dTidalBeta</span></span></span><a class="headerlink" href="#_CPPv4N4BODY10dTidalBetaE" title="Link to this definition"></a><br /></dt>
-<dd><p>As Defined in HellerEtal2011 </p>
+<dd><p>As Defined in  </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -4998,6 +5003,36 @@
 <dt class="sig sig-object cpp" id="_CPPv4N4BODY17dXUVEngleMidLateDE">
 <span id="_CPPv3N4BODY17dXUVEngleMidLateDE"></span><span id="_CPPv2N4BODY17dXUVEngleMidLateDE"></span><span id="BODY::dXUVEngleMidLateD__double"></span><span class="target" id="struct_b_o_d_y_1acdbc44fd1ee28981524d96c0e30ff0e2"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dXUVEngleMidLateD</span></span></span><a class="headerlink" href="#_CPPv4N4BODY17dXUVEngleMidLateDE" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N4BODY20dXUVEngleOffsetEarlyE">
+<span id="_CPPv3N4BODY20dXUVEngleOffsetEarlyE"></span><span id="_CPPv2N4BODY20dXUVEngleOffsetEarlyE"></span><span id="BODY::dXUVEngleOffsetEarly__double"></span><span class="target" id="struct_b_o_d_y_1ab617e7575144eb5f9e736dfdf8ca174f"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dXUVEngleOffsetEarly</span></span></span><a class="headerlink" href="#_CPPv4N4BODY20dXUVEngleOffsetEarlyE" title="Link to this definition"></a><br /></dt>
+<dd><p>Offset from the Engle M0-2 XUV relation at 1 Gyr [dex] </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N4BODY25dXUVEngleOffsetSlopeEarlyE">
+<span id="_CPPv3N4BODY25dXUVEngleOffsetSlopeEarlyE"></span><span id="_CPPv2N4BODY25dXUVEngleOffsetSlopeEarlyE"></span><span id="BODY::dXUVEngleOffsetSlopeEarly__double"></span><span class="target" id="struct_b_o_d_y_1a43fd612eb0500c0bc9a39a4380ee8acf"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dXUVEngleOffsetSlopeEarly</span></span></span><a class="headerlink" href="#_CPPv4N4BODY25dXUVEngleOffsetSlopeEarlyE" title="Link to this definition"></a><br /></dt>
+<dd><p>e-folding rate of the M0-2 offset per dex of age </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N4BODY22dXUVEngleOffsetMidLateE">
+<span id="_CPPv3N4BODY22dXUVEngleOffsetMidLateE"></span><span id="_CPPv2N4BODY22dXUVEngleOffsetMidLateE"></span><span id="BODY::dXUVEngleOffsetMidLate__double"></span><span class="target" id="struct_b_o_d_y_1a14157f2c0b2ee4b272b43be2af0caccb"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dXUVEngleOffsetMidLate</span></span></span><a class="headerlink" href="#_CPPv4N4BODY22dXUVEngleOffsetMidLateE" title="Link to this definition"></a><br /></dt>
+<dd><p>Offset from the Engle M2.6-6.5 XUV relation at 1 Gyr [dex] </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N4BODY27dXUVEngleOffsetSlopeMidLateE">
+<span id="_CPPv3N4BODY27dXUVEngleOffsetSlopeMidLateE"></span><span id="_CPPv2N4BODY27dXUVEngleOffsetSlopeMidLateE"></span><span id="BODY::dXUVEngleOffsetSlopeMidLate__double"></span><span class="target" id="struct_b_o_d_y_1adb9281527aa94bfe1f9c7e6c489f1c9c"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dXUVEngleOffsetSlopeMidLate</span></span></span><a class="headerlink" href="#_CPPv4N4BODY27dXUVEngleOffsetSlopeMidLateE" title="Link to this definition"></a><br /></dt>
+<dd><p>e-folding rate of the M2.6-6.5 offset per dex of age </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N4BODY24dXUVEngleOffsetMinLogAgeE">
+<span id="_CPPv3N4BODY24dXUVEngleOffsetMinLogAgeE"></span><span id="_CPPv2N4BODY24dXUVEngleOffsetMinLogAgeE"></span><span id="BODY::dXUVEngleOffsetMinLogAge__double"></span><span class="target" id="struct_b_o_d_y_1a0d2b7e26eded24c6895a5b20b2072058"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dXUVEngleOffsetMinLogAge</span></span></span><a class="headerlink" href="#_CPPv4N4BODY24dXUVEngleOffsetMinLogAgeE" title="Link to this definition"></a><br /></dt>
+<dd><p>log10(age/Gyr) below which the Engle XUV offsets are held fixed </p>
+</dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N4BODY15dRotEngleEarlyAE">
@@ -10803,8 +10838,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="update.html" class="btn btn-neutral float-left" title="update" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="output.html" class="btn btn-neutral float-right" title="output" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="output.html" class="btn btn-neutral float-left" title="output" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="eqtide.html" class="btn btn-neutral float-right" title="eqtide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

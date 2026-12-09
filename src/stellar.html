@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="halt" href="halt.html" />
-    <link rel="prev" title="system" href="system.html" /> 
+    <link rel="prev" title="C API" href="../src.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,10 +51,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../help.html">Options and Outputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../src.html">C API</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
-<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">stellar</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#stellar-c">stellar.c</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv415BodyCopyStellarP4BODYP4BODYiii"><code class="docutils literal notranslate"><span class="pre">BodyCopyStellar()</span></code></a></li>
@@ -79,6 +75,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv420ReadXUVEngleMidLateBP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleMidLateB()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv420ReadXUVEngleMidLateCP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleMidLateC()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv420ReadXUVEngleMidLateDP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleMidLateD()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv423ReadXUVEngleOffsetEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleOffsetEarly()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv428ReadXUVEngleOffsetSlopeEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleOffsetSlopeEarly()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv425ReadXUVEngleOffsetMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleOffsetMidLate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv430ReadXUVEngleOffsetSlopeMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleOffsetSlopeMidLate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv427ReadXUVEngleOffsetMinLogAgeP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadXUVEngleOffsetMinLogAge()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv418ReadRotEngleEarlyAP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadRotEngleEarlyA()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv418ReadRotEngleEarlyBP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadRotEngleEarlyB()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv418ReadRotEngleEarlyCP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"><code class="docutils literal notranslate"><span class="pre">ReadRotEngleEarlyC()</span></code></a></li>
@@ -180,7 +181,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv428fdLuminosityFunctionSineWaveP4BODYi"><code class="docutils literal notranslate"><span class="pre">fdLuminosityFunctionSineWave()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv428fdRotationPeriodEngleGeneralP4BODYddddi"><code class="docutils literal notranslate"><span class="pre">fdRotationPeriodEngleGeneral()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv421fdRotationPeriodEngleP4BODYi"><code class="docutils literal notranslate"><span class="pre">fdRotationPeriodEngle()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#_CPPv411fdLXUVEngleP4BODYddddi"><code class="docutils literal notranslate"><span class="pre">fdLXUVEngle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv416fdXUVEngleOffsetdddd"><code class="docutils literal notranslate"><span class="pre">fdXUVEngleOffset()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv411fdLXUVEngleP4BODYddddddi"><code class="docutils literal notranslate"><span class="pre">fdLXUVEngle()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#stellar-h">stellar.h</a><ul>
@@ -258,6 +260,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#c.OPT_ROTENGLELATEB"><code class="docutils literal notranslate"><span class="pre">OPT_ROTENGLELATEB</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#c.OPT_ROTENGLELATEC"><code class="docutils literal notranslate"><span class="pre">OPT_ROTENGLELATEC</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#c.OPT_ROTENGLELATED"><code class="docutils literal notranslate"><span class="pre">OPT_ROTENGLELATED</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.OPT_XUVENGLEOFFSETEARLY"><code class="docutils literal notranslate"><span class="pre">OPT_XUVENGLEOFFSETEARLY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.OPT_XUVENGLEOFFSETSLOPEEARLY"><code class="docutils literal notranslate"><span class="pre">OPT_XUVENGLEOFFSETSLOPEEARLY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.OPT_XUVENGLEOFFSETMIDLATE"><code class="docutils literal notranslate"><span class="pre">OPT_XUVENGLEOFFSETMIDLATE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.OPT_XUVENGLEOFFSETSLOPEMIDLATE"><code class="docutils literal notranslate"><span class="pre">OPT_XUVENGLEOFFSETSLOPEMIDLATE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#c.OPT_XUVENGLEOFFSETMINLOGAGE"><code class="docutils literal notranslate"><span class="pre">OPT_XUVENGLEOFFSETMINLOGAGE</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#c.STELLARHALTSYSEND"><code class="docutils literal notranslate"><span class="pre">STELLARHALTSYSEND</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#c.STELLARHALTBODYEND"><code class="docutils literal notranslate"><span class="pre">STELLARHALTBODYEND</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#c.OUTSTARTSTELLAR"><code class="docutils literal notranslate"><span class="pre">OUTSTARTSTELLAR</span></code></a></li>
@@ -274,24 +281,28 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
-<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
-<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
-<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
-<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../vplot.html">VPLOT</a></li>
@@ -463,6 +474,31 @@ and a simple wind/magnetic braking model.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv420ReadXUVEngleMidLateDP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi">
 <span id="_CPPv320ReadXUVEngleMidLateDP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="_CPPv220ReadXUVEngleMidLateDP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="ReadXUVEngleMidLateD__BODYP.CONTROLP.FILESP.OPTIONSP.SYSTEMP.i"></span><span class="target" id="stellar_8c_1a40d7844b7cee851e2f9b270934231722"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadXUVEngleMidLateD</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv45FILES" title="FILES"><span class="n"><span class="pre">FILES</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">files</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iFile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420ReadXUVEngleMidLateDP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423ReadXUVEngleOffsetEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi">
+<span id="_CPPv323ReadXUVEngleOffsetEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="_CPPv223ReadXUVEngleOffsetEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="ReadXUVEngleOffsetEarly__BODYP.CONTROLP.FILESP.OPTIONSP.SYSTEMP.i"></span><span class="target" id="stellar_8c_1a968eb23ae30607aa5147ddc1f1b2e505"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadXUVEngleOffsetEarly</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv45FILES" title="FILES"><span class="n"><span class="pre">FILES</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">files</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iFile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423ReadXUVEngleOffsetEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428ReadXUVEngleOffsetSlopeEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi">
+<span id="_CPPv328ReadXUVEngleOffsetSlopeEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="_CPPv228ReadXUVEngleOffsetSlopeEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="ReadXUVEngleOffsetSlopeEarly__BODYP.CONTROLP.FILESP.OPTIONSP.SYSTEMP.i"></span><span class="target" id="stellar_8c_1a665ebf0487ebe5c52b62609ad7219407"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadXUVEngleOffsetSlopeEarly</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv45FILES" title="FILES"><span class="n"><span class="pre">FILES</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">files</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iFile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428ReadXUVEngleOffsetSlopeEarlyP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425ReadXUVEngleOffsetMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi">
+<span id="_CPPv325ReadXUVEngleOffsetMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="_CPPv225ReadXUVEngleOffsetMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="ReadXUVEngleOffsetMidLate__BODYP.CONTROLP.FILESP.OPTIONSP.SYSTEMP.i"></span><span class="target" id="stellar_8c_1ad5d346bffb374fb17429c40052f9bc82"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadXUVEngleOffsetMidLate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv45FILES" title="FILES"><span class="n"><span class="pre">FILES</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">files</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iFile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425ReadXUVEngleOffsetMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430ReadXUVEngleOffsetSlopeMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi">
+<span id="_CPPv330ReadXUVEngleOffsetSlopeMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="_CPPv230ReadXUVEngleOffsetSlopeMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="ReadXUVEngleOffsetSlopeMidLate__BODYP.CONTROLP.FILESP.OPTIONSP.SYSTEMP.i"></span><span class="target" id="stellar_8c_1aa17b6e07190bedb449b9bee00bf50fc9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadXUVEngleOffsetSlopeMidLate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv45FILES" title="FILES"><span class="n"><span class="pre">FILES</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">files</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iFile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430ReadXUVEngleOffsetSlopeMidLateP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427ReadXUVEngleOffsetMinLogAgeP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi">
+<span id="_CPPv327ReadXUVEngleOffsetMinLogAgeP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="_CPPv227ReadXUVEngleOffsetMinLogAgeP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi"></span><span id="ReadXUVEngleOffsetMinLogAge__BODYP.CONTROLP.FILESP.OPTIONSP.SYSTEMP.i"></span><span class="target" id="stellar_8c_1a82d184efd9a42983fd6e0b4a4d878dd7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ReadXUVEngleOffsetMinLogAge</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv45FILES" title="FILES"><span class="n"><span class="pre">FILES</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">files</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iFile</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427ReadXUVEngleOffsetMinLogAgeP4BODYP7CONTROLP5FILESP7OPTIONSP6SYSTEMi" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <dl class="cpp function">
@@ -983,8 +1019,27 @@ and a simple wind/magnetic braking model.</p>
 <dd></dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv411fdLXUVEngleP4BODYddddi">
-<span id="_CPPv311fdLXUVEngleP4BODYddddi"></span><span id="_CPPv211fdLXUVEngleP4BODYddddi"></span><span id="fdLXUVEngle__BODYP.double.double.double.double.i"></span><span class="target" id="stellar_8c_1a03cb88403a6af9d370a2757c11688dfc"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fdLXUVEngle</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dA</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dB</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dC</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dD</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411fdLXUVEngleP4BODYddddi" title="Link to this definition"></a><br /></dt>
+<dt class="sig sig-object cpp" id="_CPPv416fdXUVEngleOffsetdddd">
+<span id="_CPPv316fdXUVEngleOffsetdddd"></span><span id="_CPPv216fdXUVEngleOffsetdddd"></span><span id="fdXUVEngleOffset__double.double.double.double"></span><span class="target" id="stellar_8c_1aa73748c83253e223c8117731a53362cf"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fdXUVEngleOffset</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dOffset</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dSlope</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dMinLogAge</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dLogAge</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416fdXUVEngleOffsetdddd" title="Link to this definition"></a><br /></dt>
+<dd><p>Offset of a star from the mean Engle (2024) age-XUV relationship, in dex. The offset is dOffset at 1 Gyr and scales as exp(dSlope * log10(age/Gyr)), which is a star at a fixed number of standard deviations from the mean of a relation whose intrinsic scatter is log-linear in log-age. Below dMinLogAge the offset is held at its value there, so the scatter law is not extrapolated to ages younger than its calibration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dOffset</strong> – Offset at 1 Gyr [dex] </p></li>
+<li><p><strong>dSlope</strong> – e-folding rate of the offset per dex of age </p></li>
+<li><p><strong>dMinLogAge</strong> – log10(age/Gyr) below which the offset is held fixed </p></li>
+<li><p><strong>dLogAge</strong> – log10(age/Gyr)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Offset in log10(L_XUV/L_bol) </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv411fdLXUVEngleP4BODYddddddi">
+<span id="_CPPv311fdLXUVEngleP4BODYddddddi"></span><span id="_CPPv211fdLXUVEngleP4BODYddddddi"></span><span id="fdLXUVEngle__BODYP.double.double.double.double.double.double.i"></span><span class="target" id="stellar_8c_1af424323cd9143f02f488a2ceb7d50c56"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fdLXUVEngle</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dA</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dB</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dC</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dD</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dOffset</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dOffsetSlope</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411fdLXUVEngleP4BODYddddddi" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 </div>
@@ -1414,6 +1469,31 @@ and a simple wind/magnetic braking model.</p>
 <dd></dd></dl>
 
 <dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.OPT_XUVENGLEOFFSETEARLY">
+<span class="target" id="stellar_8h_1ae4bc75004ae362cee2301e0107b683bd"></span><span class="sig-name descname"><span class="n"><span class="pre">OPT_XUVENGLEOFFSETEARLY</span></span></span><a class="headerlink" href="#c.OPT_XUVENGLEOFFSETEARLY" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.OPT_XUVENGLEOFFSETSLOPEEARLY">
+<span class="target" id="stellar_8h_1a277430b04ed9380fe6e2691be6924c97"></span><span class="sig-name descname"><span class="n"><span class="pre">OPT_XUVENGLEOFFSETSLOPEEARLY</span></span></span><a class="headerlink" href="#c.OPT_XUVENGLEOFFSETSLOPEEARLY" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.OPT_XUVENGLEOFFSETMIDLATE">
+<span class="target" id="stellar_8h_1af6de7254f095ce8b337882acfba7d44f"></span><span class="sig-name descname"><span class="n"><span class="pre">OPT_XUVENGLEOFFSETMIDLATE</span></span></span><a class="headerlink" href="#c.OPT_XUVENGLEOFFSETMIDLATE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.OPT_XUVENGLEOFFSETSLOPEMIDLATE">
+<span class="target" id="stellar_8h_1a2238b9c1332e0fdc15fd1ff96e96df50"></span><span class="sig-name descname"><span class="n"><span class="pre">OPT_XUVENGLEOFFSETSLOPEMIDLATE</span></span></span><a class="headerlink" href="#c.OPT_XUVENGLEOFFSETSLOPEMIDLATE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.OPT_XUVENGLEOFFSETMINLOGAGE">
+<span class="target" id="stellar_8h_1a4f8cb2906237d5b7cb3c95294457ad9d"></span><span class="sig-name descname"><span class="n"><span class="pre">OPT_XUVENGLEOFFSETMINLOGAGE</span></span></span><a class="headerlink" href="#c.OPT_XUVENGLEOFFSETMINLOGAGE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
 <dt class="sig sig-object cpp" id="c.STELLARHALTSYSEND">
 <span class="target" id="stellar_8h_1a14557d2c2107a1559bb092fa1ba6988a"></span><span class="sig-name descname"><span class="n"><span class="pre">STELLARHALTSYSEND</span></span></span><a class="headerlink" href="#c.STELLARHALTSYSEND" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -1476,7 +1556,7 @@ and a simple wind/magnetic braking model.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="system.html" class="btn btn-neutral float-left" title="system" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../src.html" class="btn btn-neutral float-left" title="C API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="halt.html" class="btn btn-neutral float-right" title="halt" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

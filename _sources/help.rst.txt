@@ -5337,6 +5337,121 @@ Input Options
 +-----------------+--------------------------------------------------------------------+
 
 +--------------------------------------------------------------------------------------+
+| **dXUVEngleOffsetEarly**                                                             |
++-----------------+--------------------------------------------------------------------+
+| Description     || Displaces the star from the mean Engle (2024) age-XUV             |
+|                 || relationship for M0-2 dwarfs. The quantity added to               |
+|                 || log10(L_XUV/L_bol) is offset * exp(dXUVEngleOffsetSlopeEarly *    |
+|                 || log10(age/Gyr)), so this option is the displacement in dex at     |
+|                 || an age of 1 Gyr. A star that lies a fixed number of standard      |
+|                 || deviations from the mean of a relationship whose intrinsic        |
+|                 || scatter is sigma(tau) = exp(e + f*(tau - pivot)/scale), with      |
+|                 || tau = log10(age/Gyr), is represented by an offset of z*exp(e -    |
+|                 || f*pivot/scale) and a slope of f/scale. Ages younger than          |
+|                 || dXUVEngleOffsetMinLogAge use the displacement at that age. The    |
+|                 || default of 0 recovers the mean relationship.                      |
++-----------------+--------------------------------------------------------------------+
+| Type            || Double                                                            |
++-----------------+--------------------------------------------------------------------+
+| Dimension(s)    || nd                                                                |
++-----------------+--------------------------------------------------------------------+
+| Modules         || STELLAR                                                           |
++-----------------+--------------------------------------------------------------------+
+| Files           || Any                                                               |
++-----------------+--------------------------------------------------------------------+
+| Default value   || 0                                                                 |
++-----------------+--------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+| **dXUVEngleOffsetMidLate**                                                           |
++-----------------+--------------------------------------------------------------------+
+| Description     || Displaces the star from the mean Engle (2024) age-XUV             |
+|                 || relationship for M2.6-6.5 dwarfs. The quantity added to           |
+|                 || log10(L_XUV/L_bol) is offset * exp(dXUVEngleOffsetSlopeMidLate    |
+|                 || * log10(age/Gyr)), so this option is the displacement in dex at   |
+|                 || an age of 1 Gyr. A star that lies a fixed number of standard      |
+|                 || deviations from the mean of a relationship whose intrinsic        |
+|                 || scatter is sigma(tau) = exp(e + f*(tau - pivot)/scale), with      |
+|                 || tau = log10(age/Gyr), is represented by an offset of z*exp(e -    |
+|                 || f*pivot/scale) and a slope of f/scale. Ages younger than          |
+|                 || dXUVEngleOffsetMinLogAge use the displacement at that age. The    |
+|                 || default of 0 recovers the mean relationship.                      |
++-----------------+--------------------------------------------------------------------+
+| Type            || Double                                                            |
++-----------------+--------------------------------------------------------------------+
+| Dimension(s)    || nd                                                                |
++-----------------+--------------------------------------------------------------------+
+| Modules         || STELLAR                                                           |
++-----------------+--------------------------------------------------------------------+
+| Files           || Any                                                               |
++-----------------+--------------------------------------------------------------------+
+| Default value   || 0                                                                 |
++-----------------+--------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+| **dXUVEngleOffsetMinLogAge**                                                         |
++-----------------+--------------------------------------------------------------------+
+| Description     || Floor on the age used to evaluate the displacements set by        |
+|                 || dXUVEngleOffsetEarly and dXUVEngleOffsetMidLate. When             |
+|                 || log10(age/Gyr) is below this value, the displacement is           |
+|                 || evaluated at this value instead, so the age dependence is not     |
+|                 || extrapolated to ages younger than the stars that calibrated it.   |
+|                 || For example, -1 holds the displacement fixed for ages below 100   |
+|                 || Myr. The default of -100 applies no floor. The mean               |
+|                 || relationship itself is unaffected.                                |
++-----------------+--------------------------------------------------------------------+
+| Type            || Double                                                            |
++-----------------+--------------------------------------------------------------------+
+| Dimension(s)    || nd                                                                |
++-----------------+--------------------------------------------------------------------+
+| Modules         || STELLAR                                                           |
++-----------------+--------------------------------------------------------------------+
+| Files           || Any                                                               |
++-----------------+--------------------------------------------------------------------+
+| Default value   || -100                                                              |
++-----------------+--------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+| **dXUVEngleOffsetSlopeEarly**                                                        |
++-----------------+--------------------------------------------------------------------+
+| Description     || Rate at which the displacement set by dXUVEngleOffsetEarly        |
+|                 || changes with age: the displacement is multiplied by exp(slope *   |
+|                 || log10(age/Gyr)). Positive values make the displacement grow       |
+|                 || with age, negative values make it shrink, and 0 holds it          |
+|                 || constant. It has no effect when dXUVEngleOffsetEarly is 0.        |
++-----------------+--------------------------------------------------------------------+
+| Type            || Double                                                            |
++-----------------+--------------------------------------------------------------------+
+| Dimension(s)    || nd                                                                |
++-----------------+--------------------------------------------------------------------+
+| Modules         || STELLAR                                                           |
++-----------------+--------------------------------------------------------------------+
+| Files           || Any                                                               |
++-----------------+--------------------------------------------------------------------+
+| Default value   || 0                                                                 |
++-----------------+--------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
+| **dXUVEngleOffsetSlopeMidLate**                                                      |
++-----------------+--------------------------------------------------------------------+
+| Description     || Rate at which the displacement set by dXUVEngleOffsetMidLate      |
+|                 || changes with age: the displacement is multiplied by exp(slope *   |
+|                 || log10(age/Gyr)). Positive values make the displacement grow       |
+|                 || with age, negative values make it shrink, and 0 holds it          |
+|                 || constant. It has no effect when dXUVEngleOffsetMidLate is 0.      |
++-----------------+--------------------------------------------------------------------+
+| Type            || Double                                                            |
++-----------------+--------------------------------------------------------------------+
+| Dimension(s)    || nd                                                                |
++-----------------+--------------------------------------------------------------------+
+| Modules         || STELLAR                                                           |
++-----------------+--------------------------------------------------------------------+
+| Files           || Any                                                               |
++-----------------+--------------------------------------------------------------------+
+| Default value   || 0                                                                 |
++-----------------+--------------------------------------------------------------------+
+
++--------------------------------------------------------------------------------------+
 | **iBodyType**                                                                        |
 +-----------------+--------------------------------------------------------------------+
 | Description     || BodyType                                                          |

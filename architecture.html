@@ -365,7 +365,7 @@ a function. For example, consider the following C code that shows how to use a
 <span class="linenos">18</span>
 <span class="linenos">19</span><span class="w">  </span><span class="nv">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>fn<span class="o">(</span>x,y<span class="o">)</span><span class="p">;</span>
 <span class="linenos">20</span>
-<span class="linenos">21</span><span class="w">  </span>printf<span class="o">(</span><span class="s2">&quot;%lf\n&quot;</span>,z<span class="o">)</span><span class="p">;</span>
+<span class="linenos">21</span><span class="w">  </span>printf<span class="o">(</span><span class="s2">"%lf\n"</span>,z<span class="o">)</span><span class="p">;</span>
 <span class="linenos">22</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 <span class="linenos">23</span><span class="o">}</span>
 </pre></div>
@@ -405,10 +405,10 @@ function. Compiling and executing this code prints 16.100000 to the screen.</p>
 <span class="linenos">26</span><span class="w">  </span>fn<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">&amp;</span>bar<span class="p">;</span>
 <span class="linenos">27</span>
 <span class="linenos">28</span><span class="w">  </span><span class="nv">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>fn<span class="o">[</span><span class="m">0</span><span class="o">](</span>x,y<span class="o">)</span><span class="p">;</span>
-<span class="linenos">29</span><span class="w">  </span>printf<span class="o">(</span><span class="s2">&quot;%lf\n&quot;</span>,z<span class="o">)</span><span class="p">;</span>
+<span class="linenos">29</span><span class="w">  </span>printf<span class="o">(</span><span class="s2">"%lf\n"</span>,z<span class="o">)</span><span class="p">;</span>
 <span class="linenos">30</span>
 <span class="linenos">31</span><span class="w">  </span><span class="nv">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>fn<span class="o">[</span><span class="m">1</span><span class="o">](</span>x,y<span class="o">)</span><span class="p">;</span>
-<span class="linenos">32</span><span class="w">  </span>printf<span class="o">(</span><span class="s2">&quot;%lf\n&quot;</span>,z<span class="o">)</span><span class="p">;</span>
+<span class="linenos">32</span><span class="w">  </span>printf<span class="o">(</span><span class="s2">"%lf\n"</span>,z<span class="o">)</span><span class="p">;</span>
 <span class="linenos">33</span>
 <span class="linenos">34</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 <span class="linenos">35</span><span class="o">}</span>

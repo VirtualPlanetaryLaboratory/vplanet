@@ -12730,6 +12730,251 @@ the same order as listed in saOutputOrder.</p>
 </table>
 <table class="docutils align-default">
 <tbody>
+<tr class="row-odd"><td colspan="2"><p><strong>dXUVEngleOffsetEarly</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td><div class="line-block">
+<div class="line">Displaces the star from the mean Engle (2024) age-XUV</div>
+<div class="line">relationship for M0-2 dwarfs. The quantity added to</div>
+<div class="line">log10(L_XUV/L_bol) is offset * exp(dXUVEngleOffsetSlopeEarly *</div>
+<div class="line">log10(age/Gyr)), so this option is the displacement in dex at</div>
+<div class="line">an age of 1 Gyr. A star that lies a fixed number of standard</div>
+<div class="line">deviations from the mean of a relationship whose intrinsic</div>
+<div class="line">scatter is sigma(tau) = exp(e + f*(tau - pivot)/scale), with</div>
+<div class="line">tau = log10(age/Gyr), is represented by an offset of z*exp(e -</div>
+<div class="line">f*pivot/scale) and a slope of f/scale. Ages younger than</div>
+<div class="line">dXUVEngleOffsetMinLogAge use the displacement at that age. The</div>
+<div class="line">default of 0 recovers the mean relationship.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Type</p></td>
+<td><div class="line-block">
+<div class="line">Double</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Dimension(s)</p></td>
+<td><div class="line-block">
+<div class="line">nd</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Modules</p></td>
+<td><div class="line-block">
+<div class="line">STELLAR</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Files</p></td>
+<td><div class="line-block">
+<div class="line">Any</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Default value</p></td>
+<td><div class="line-block">
+<div class="line">0</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td colspan="2"><p><strong>dXUVEngleOffsetMidLate</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td><div class="line-block">
+<div class="line">Displaces the star from the mean Engle (2024) age-XUV</div>
+<div class="line">relationship for M2.6-6.5 dwarfs. The quantity added to</div>
+<div class="line">log10(L_XUV/L_bol) is offset * exp(dXUVEngleOffsetSlopeMidLate</div>
+<div class="line">* log10(age/Gyr)), so this option is the displacement in dex at</div>
+<div class="line">an age of 1 Gyr. A star that lies a fixed number of standard</div>
+<div class="line">deviations from the mean of a relationship whose intrinsic</div>
+<div class="line">scatter is sigma(tau) = exp(e + f*(tau - pivot)/scale), with</div>
+<div class="line">tau = log10(age/Gyr), is represented by an offset of z*exp(e -</div>
+<div class="line">f*pivot/scale) and a slope of f/scale. Ages younger than</div>
+<div class="line">dXUVEngleOffsetMinLogAge use the displacement at that age. The</div>
+<div class="line">default of 0 recovers the mean relationship.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Type</p></td>
+<td><div class="line-block">
+<div class="line">Double</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Dimension(s)</p></td>
+<td><div class="line-block">
+<div class="line">nd</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Modules</p></td>
+<td><div class="line-block">
+<div class="line">STELLAR</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Files</p></td>
+<td><div class="line-block">
+<div class="line">Any</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Default value</p></td>
+<td><div class="line-block">
+<div class="line">0</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td colspan="2"><p><strong>dXUVEngleOffsetMinLogAge</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td><div class="line-block">
+<div class="line">Floor on the age used to evaluate the displacements set by</div>
+<div class="line">dXUVEngleOffsetEarly and dXUVEngleOffsetMidLate. When</div>
+<div class="line">log10(age/Gyr) is below this value, the displacement is</div>
+<div class="line">evaluated at this value instead, so the age dependence is not</div>
+<div class="line">extrapolated to ages younger than the stars that calibrated it.</div>
+<div class="line">For example, -1 holds the displacement fixed for ages below 100</div>
+<div class="line">Myr. The default of -100 applies no floor. The mean</div>
+<div class="line">relationship itself is unaffected.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Type</p></td>
+<td><div class="line-block">
+<div class="line">Double</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Dimension(s)</p></td>
+<td><div class="line-block">
+<div class="line">nd</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Modules</p></td>
+<td><div class="line-block">
+<div class="line">STELLAR</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Files</p></td>
+<td><div class="line-block">
+<div class="line">Any</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Default value</p></td>
+<td><div class="line-block">
+<div class="line">-100</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td colspan="2"><p><strong>dXUVEngleOffsetSlopeEarly</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td><div class="line-block">
+<div class="line">Rate at which the displacement set by dXUVEngleOffsetEarly</div>
+<div class="line">changes with age: the displacement is multiplied by exp(slope *</div>
+<div class="line">log10(age/Gyr)). Positive values make the displacement grow</div>
+<div class="line">with age, negative values make it shrink, and 0 holds it</div>
+<div class="line">constant. It has no effect when dXUVEngleOffsetEarly is 0.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Type</p></td>
+<td><div class="line-block">
+<div class="line">Double</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Dimension(s)</p></td>
+<td><div class="line-block">
+<div class="line">nd</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Modules</p></td>
+<td><div class="line-block">
+<div class="line">STELLAR</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Files</p></td>
+<td><div class="line-block">
+<div class="line">Any</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Default value</p></td>
+<td><div class="line-block">
+<div class="line">0</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td colspan="2"><p><strong>dXUVEngleOffsetSlopeMidLate</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td><div class="line-block">
+<div class="line">Rate at which the displacement set by dXUVEngleOffsetMidLate</div>
+<div class="line">changes with age: the displacement is multiplied by exp(slope *</div>
+<div class="line">log10(age/Gyr)). Positive values make the displacement grow</div>
+<div class="line">with age, negative values make it shrink, and 0 holds it</div>
+<div class="line">constant. It has no effect when dXUVEngleOffsetMidLate is 0.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Type</p></td>
+<td><div class="line-block">
+<div class="line">Double</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Dimension(s)</p></td>
+<td><div class="line-block">
+<div class="line">nd</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Modules</p></td>
+<td><div class="line-block">
+<div class="line">STELLAR</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Files</p></td>
+<td><div class="line-block">
+<div class="line">Any</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Default value</p></td>
+<td><div class="line-block">
+<div class="line">0</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<tbody>
 <tr class="row-odd"><td colspan="2"><p><strong>iBodyType</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>

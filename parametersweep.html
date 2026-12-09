@@ -263,8 +263,8 @@ this:</p>
 ready to extract the data we want to graph, which are the initial values of TCore,
 final values of potassium-40 power, and final values of the inner core radius. Let’s
 start with inner core radius, grabbing its final values and its units:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">RIC</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractColumn</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">&#39;earth:RIC:final&#39;</span><span class="p">)</span>
-<span class="n">RIC_units</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUnits</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">&#39;earth:RIC:final&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">RIC</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractColumn</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">'earth:RIC:final'</span><span class="p">)</span>
+<span class="n">RIC_units</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUnits</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">'earth:RIC:final'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>ExtractColumn returns an array in which each element corresponds to the final
@@ -279,11 +279,11 @@ because a specific value of <em>x</em> and/or <em>y</em> can be repeated multipl
 if we just extracted every value from every simulation and placed it in an array, the
 arrays would be multi-valued and the plot could not be built.  To obtain the values
 needed for the plot, use the <code class="docutils literal notranslate"><span class="pre">ExtractUniqueValues</span></code> function, like so:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">TCore_uniq</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUniqueValues</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">&#39;earth:TCore:initial&#39;</span><span class="p">)</span>
-<span class="n">TCore_units</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUnits</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">&#39;earth:TCore:initial&#39;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">TCore_uniq</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUniqueValues</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">'earth:TCore:initial'</span><span class="p">)</span>
+<span class="n">TCore_units</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUnits</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">'earth:TCore:initial'</span><span class="p">)</span>
 
-<span class="n">K40_uniq</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUniqueValues</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">&#39;earth:40KPowerCore:final&#39;</span><span class="p">)</span>
-<span class="n">K40_units</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUnits</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">&#39;earth:40KPowerCore:final&#39;</span><span class="p">)</span>
+<span class="n">K40_uniq</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUniqueValues</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">'earth:40KPowerCore:final'</span><span class="p">)</span>
+<span class="n">K40_units</span> <span class="o">=</span> <span class="n">bp</span><span class="o">.</span><span class="n">ExtractUnits</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s1">'earth:40KPowerCore:final'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Now we have the values we need for our plot, but the inner core radius is currently
@@ -308,7 +308,7 @@ of Earth’s inner core radius.</p>
 <p>Finally, it’s often convenient to write out ASCII files in which each line contains the meta-data
 for your parameter sweep, e.g. the initial eccentricity, the final semi-major axis, and the maximum
 inclination. <code class="code docutils literal notranslate"><span class="pre">BigPlanet</span></code> facilitates the creation of these files with the <code class="docutils literal notranslate"><span class="pre">ArchiveToCSV</span></code> method:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ArchiveToCSV</span><span class="p">(</span><span class="n">inputfile</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">exportfile</span><span class="p">,</span> <span class="n">delim</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ulysses</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ArchiveToCSV</span><span class="p">(</span><span class="n">inputfile</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">exportfile</span><span class="p">,</span> <span class="n">delim</span><span class="o">=</span><span class="s2">" "</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ulysses</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>where:</p>

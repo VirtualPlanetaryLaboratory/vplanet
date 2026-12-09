@@ -115,14 +115,14 @@ duplicated by another variable name.</p>
 <p>Then add a block of code in the appropriate InitializeOptions function
 (InitializeOptionsGeneral in output.c or InitializeOptionsModuleName, where
 “ModuleName” = AtmEsc, EqTide, etc., in the module’s c file) like this:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cName,<span class="s2">&quot;dStopTime&quot;</span><span class="o">)</span><span class="p">;</span>
-<span class="linenos"> 2</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cDescr,<span class="s2">&quot;Integration Stop Time&quot;</span><span class="o">)</span><span class="p">;</span>
-<span class="linenos"> 3</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cDefault,<span class="s2">&quot;10 years&quot;</span><span class="o">)</span><span class="p">;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cName,<span class="s2">"dStopTime"</span><span class="o">)</span><span class="p">;</span>
+<span class="linenos"> 2</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cDescr,<span class="s2">"Integration Stop Time"</span><span class="o">)</span><span class="p">;</span>
+<span class="linenos"> 3</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cDefault,<span class="s2">"10 years"</span><span class="o">)</span><span class="p">;</span>
 <span class="linenos"> 4</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.dDefault<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span>*YEARSEC<span class="p">;</span>
-<span class="linenos"> 5</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cDimension,<span class="s2">&quot;time&quot;</span><span class="o">)</span><span class="p">;</span>
+<span class="linenos"> 5</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cDimension,<span class="s2">"time"</span><span class="o">)</span><span class="p">;</span>
 <span class="linenos"> 6</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.iType<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">;</span>
 <span class="linenos"> 7</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.bNeg<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
-<span class="linenos"> 8</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cNeg,<span class="s2">&quot;Years&quot;</span><span class="o">)</span><span class="p">;</span>
+<span class="linenos"> 8</span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.cNeg,<span class="s2">"Years"</span><span class="o">)</span><span class="p">;</span>
 <span class="linenos"> 9</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.dNeg<span class="w"> </span><span class="o">=</span><span class="w"> </span>YEARSEC<span class="p">;</span>
 <span class="linenos">10</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.iFileType<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">;</span>
 <span class="linenos">11</span>options<span class="o">[</span>OPT_STOPTIME<span class="o">]</span>.iModuleBit<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
@@ -163,10 +163,10 @@ shown is the cLongDescr field that contains a longer description of the output
 parameter that is used with the -H command line option, e.g. the verbosity
 benefits from a bit more explanation:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sprintf<span class="o">(</span>options<span class="o">[</span>OPT_VERBOSE<span class="o">]</span>.cLongDescr,
-<span class="s2">&quot;Set how much text is written to the screen. 0 = no output, 1 = only\n&quot;</span>
-<span class="s2">&quot;errors, 2 = progress updates, 3 = statements about input choices,  4 =\n&quot;</span>
-<span class="s2">&quot;information about unit choices, 5 = all possible output. Note that levels\n&quot;</span>
-<span class="s2">&quot;0 and 5 can be set at execution with the -q and -v options, respectively.&quot;</span>
+<span class="s2">"Set how much text is written to the screen. 0 = no output, 1 = only\n"</span>
+<span class="s2">"errors, 2 = progress updates, 3 = statements about input choices,  4 =\n"</span>
+<span class="s2">"information about unit choices, 5 = all possible output. Note that levels\n"</span>
+<span class="s2">"0 and 5 can be set at execution with the -q and -v options, respectively."</span>
 </pre></div>
 </div>
 <div class="admonition note">

@@ -44,6 +44,13 @@ void BodyCopyStellar(BODY *dest, BODY *src, int foo, int iNumBodies,
   dest[iBody].dXUVEngleMidLateC = src[iBody].dXUVEngleMidLateC;
   dest[iBody].dXUVEngleMidLateD = src[iBody].dXUVEngleMidLateD;
 
+  dest[iBody].dXUVEngleOffsetEarly      = src[iBody].dXUVEngleOffsetEarly;
+  dest[iBody].dXUVEngleOffsetSlopeEarly = src[iBody].dXUVEngleOffsetSlopeEarly;
+  dest[iBody].dXUVEngleOffsetMidLate    = src[iBody].dXUVEngleOffsetMidLate;
+  dest[iBody].dXUVEngleOffsetSlopeMidLate =
+        src[iBody].dXUVEngleOffsetSlopeMidLate;
+  dest[iBody].dXUVEngleOffsetMinLogAge = src[iBody].dXUVEngleOffsetMinLogAge;
+
   dest[iBody].dRotEngleEarlyA = src[iBody].dRotEngleEarlyA;
   dest[iBody].dRotEngleEarlyB = src[iBody].dRotEngleEarlyB;
   dest[iBody].dRotEngleEarlyC = src[iBody].dRotEngleEarlyC;
@@ -568,6 +575,93 @@ void ReadXUVEngleMidLateD(BODY *body, CONTROL *control, FILES *files,
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
     body[iFile - 1].dXUVEngleMidLateD = options->dDefault;
+  }
+}
+
+void ReadXUVEngleOffsetEarly(BODY *body, CONTROL *control, FILES *files,
+                             OPTIONS *options, SYSTEM *system, int iFile) {
+  int lTmp = -1;
+  double dTmp;
+
+  AddOptionDouble(files->Infile[iFile].cIn, options->cName, &dTmp, &lTmp,
+                  control->Io.iVerbose);
+  if (lTmp >= 0) {
+    NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
+                    control->Io.iVerbose);
+    body[iFile - 1].dXUVEngleOffsetEarly = dTmp;
+    UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
+  } else if (iFile > 0) {
+    body[iFile - 1].dXUVEngleOffsetEarly = options->dDefault;
+  }
+}
+
+void ReadXUVEngleOffsetSlopeEarly(BODY *body, CONTROL *control, FILES *files,
+                                  OPTIONS *options, SYSTEM *system,
+                                  int iFile) {
+  int lTmp = -1;
+  double dTmp;
+
+  AddOptionDouble(files->Infile[iFile].cIn, options->cName, &dTmp, &lTmp,
+                  control->Io.iVerbose);
+  if (lTmp >= 0) {
+    NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
+                    control->Io.iVerbose);
+    body[iFile - 1].dXUVEngleOffsetSlopeEarly = dTmp;
+    UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
+  } else if (iFile > 0) {
+    body[iFile - 1].dXUVEngleOffsetSlopeEarly = options->dDefault;
+  }
+}
+
+void ReadXUVEngleOffsetMidLate(BODY *body, CONTROL *control, FILES *files,
+                               OPTIONS *options, SYSTEM *system, int iFile) {
+  int lTmp = -1;
+  double dTmp;
+
+  AddOptionDouble(files->Infile[iFile].cIn, options->cName, &dTmp, &lTmp,
+                  control->Io.iVerbose);
+  if (lTmp >= 0) {
+    NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
+                    control->Io.iVerbose);
+    body[iFile - 1].dXUVEngleOffsetMidLate = dTmp;
+    UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
+  } else if (iFile > 0) {
+    body[iFile - 1].dXUVEngleOffsetMidLate = options->dDefault;
+  }
+}
+
+void ReadXUVEngleOffsetSlopeMidLate(BODY *body, CONTROL *control, FILES *files,
+                                    OPTIONS *options, SYSTEM *system,
+                                    int iFile) {
+  int lTmp = -1;
+  double dTmp;
+
+  AddOptionDouble(files->Infile[iFile].cIn, options->cName, &dTmp, &lTmp,
+                  control->Io.iVerbose);
+  if (lTmp >= 0) {
+    NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
+                    control->Io.iVerbose);
+    body[iFile - 1].dXUVEngleOffsetSlopeMidLate = dTmp;
+    UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
+  } else if (iFile > 0) {
+    body[iFile - 1].dXUVEngleOffsetSlopeMidLate = options->dDefault;
+  }
+}
+
+void ReadXUVEngleOffsetMinLogAge(BODY *body, CONTROL *control, FILES *files,
+                                 OPTIONS *options, SYSTEM *system, int iFile) {
+  int lTmp = -1;
+  double dTmp;
+
+  AddOptionDouble(files->Infile[iFile].cIn, options->cName, &dTmp, &lTmp,
+                  control->Io.iVerbose);
+  if (lTmp >= 0) {
+    NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
+                    control->Io.iVerbose);
+    body[iFile - 1].dXUVEngleOffsetMinLogAge = dTmp;
+    UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
+  } else if (iFile > 0) {
+    body[iFile - 1].dXUVEngleOffsetMinLogAge = options->dDefault;
   }
 }
 
@@ -1127,6 +1221,134 @@ void InitializeOptionsStellar(OPTIONS *options, fnReadOption fnRead[]) {
   options[iOpt].bNeg       = 0;
   fnRead[iOpt]             = &ReadXUVEngleMidLateD;
 
+  iOpt = OPT_XUVENGLEOFFSETEARLY;
+  fvFormattedString(&options[iOpt].cName, "dXUVEngleOffsetEarly");
+  fvFormattedString(&options[iOpt].cDescr,
+                    "Offset from the Engle (2024) age-XUV relationship "
+                    "for M0-2 dwarfs at an age of 1 Gyr, in dex of "
+                    "L_XUV/L_bol. The offset at other ages is this value "
+                    "times exp(dXUVEngleOffsetSlopeEarly * "
+                    "log10(age/Gyr))");
+  fvFormattedString(
+        &options[iOpt].cLongDescr,
+        "Displaces the star from the mean Engle (2024) age-XUV relationship "
+        "for M0-2 dwarfs. The quantity added to log10(L_XUV/L_bol) is\n"
+        "    offset * exp(dXUVEngleOffsetSlopeEarly * log10(age/Gyr)),\n"
+        "so this option is the displacement in dex at an age of 1 Gyr. A "
+        "star that lies a fixed number of standard deviations from the mean "
+        "of a relationship whose intrinsic scatter is sigma(tau) = exp(e + "
+        "f*(tau - pivot)/scale), with tau = log10(age/Gyr), is represented "
+        "by an offset of z*exp(e - f*pivot/scale) and a slope of f/scale. "
+        "Ages younger than dXUVEngleOffsetMinLogAge use the displacement at "
+        "that age. The default of 0 recovers the mean relationship.\n");
+  fvFormattedString(&options[iOpt].cDefault, "0");
+  fvFormattedString(&options[iOpt].cDimension, "nd");
+  options[iOpt].dDefault   = 0;
+  options[iOpt].iType      = 2;
+  options[iOpt].bMultiFile = 1;
+  options[iOpt].iModuleBit = STELLAR;
+  options[iOpt].bNeg       = 0;
+  fnRead[iOpt]             = &ReadXUVEngleOffsetEarly;
+
+  iOpt = OPT_XUVENGLEOFFSETSLOPEEARLY;
+  fvFormattedString(&options[iOpt].cName, "dXUVEngleOffsetSlopeEarly");
+  fvFormattedString(&options[iOpt].cDescr,
+                    "e-folding rate, per dex of age, of the offset from "
+                    "the Engle (2024) age-XUV relationship for M0-2 "
+                    "dwarfs. Zero gives a constant offset");
+  fvFormattedString(
+        &options[iOpt].cLongDescr,
+        "Rate at which the displacement set by dXUVEngleOffsetEarly changes "
+        "with age: "
+        "the displacement is multiplied by exp(slope * log10(age/Gyr)). "
+        "Positive values make the displacement grow with age, negative "
+        "values make it shrink, and 0 holds it constant. It has no effect "
+        "when dXUVEngleOffsetEarly is 0.\n");
+  fvFormattedString(&options[iOpt].cDefault, "0");
+  fvFormattedString(&options[iOpt].cDimension, "nd");
+  options[iOpt].dDefault   = 0;
+  options[iOpt].iType      = 2;
+  options[iOpt].bMultiFile = 1;
+  options[iOpt].iModuleBit = STELLAR;
+  options[iOpt].bNeg       = 0;
+  fnRead[iOpt]             = &ReadXUVEngleOffsetSlopeEarly;
+
+  iOpt = OPT_XUVENGLEOFFSETMIDLATE;
+  fvFormattedString(&options[iOpt].cName, "dXUVEngleOffsetMidLate");
+  fvFormattedString(&options[iOpt].cDescr,
+                    "Offset from the Engle (2024) age-XUV relationship "
+                    "for M2.6-6.5 dwarfs at an age of 1 Gyr, in dex of "
+                    "L_XUV/L_bol. The offset at other ages is this value "
+                    "times exp(dXUVEngleOffsetSlopeMidLate * "
+                    "log10(age/Gyr))");
+  fvFormattedString(
+        &options[iOpt].cLongDescr,
+        "Displaces the star from the mean Engle (2024) age-XUV relationship "
+        "for M2.6-6.5 dwarfs. The quantity added to log10(L_XUV/L_bol) is\n"
+        "    offset * exp(dXUVEngleOffsetSlopeMidLate * log10(age/Gyr)),\n"
+        "so this option is the displacement in dex at an age of 1 Gyr. A "
+        "star that lies a fixed number of standard deviations from the mean "
+        "of a relationship whose intrinsic scatter is sigma(tau) = exp(e + "
+        "f*(tau - pivot)/scale), with tau = log10(age/Gyr), is represented "
+        "by an offset of z*exp(e - f*pivot/scale) and a slope of f/scale. "
+        "Ages younger than dXUVEngleOffsetMinLogAge use the displacement at "
+        "that age. The default of 0 recovers the mean relationship.\n");
+  fvFormattedString(&options[iOpt].cDefault, "0");
+  fvFormattedString(&options[iOpt].cDimension, "nd");
+  options[iOpt].dDefault   = 0;
+  options[iOpt].iType      = 2;
+  options[iOpt].bMultiFile = 1;
+  options[iOpt].iModuleBit = STELLAR;
+  options[iOpt].bNeg       = 0;
+  fnRead[iOpt]             = &ReadXUVEngleOffsetMidLate;
+
+  iOpt = OPT_XUVENGLEOFFSETSLOPEMIDLATE;
+  fvFormattedString(&options[iOpt].cName, "dXUVEngleOffsetSlopeMidLate");
+  fvFormattedString(&options[iOpt].cDescr,
+                    "e-folding rate, per dex of age, of the offset from "
+                    "the Engle (2024) age-XUV relationship for M2.6-6.5 "
+                    "dwarfs. Zero gives a constant offset");
+  fvFormattedString(
+        &options[iOpt].cLongDescr,
+        "Rate at which the displacement set by dXUVEngleOffsetMidLate changes "
+        "with age: "
+        "the displacement is multiplied by exp(slope * log10(age/Gyr)). "
+        "Positive values make the displacement grow with age, negative "
+        "values make it shrink, and 0 holds it constant. It has no effect "
+        "when dXUVEngleOffsetMidLate is 0.\n");
+  fvFormattedString(&options[iOpt].cDefault, "0");
+  fvFormattedString(&options[iOpt].cDimension, "nd");
+  options[iOpt].dDefault   = 0;
+  options[iOpt].iType      = 2;
+  options[iOpt].bMultiFile = 1;
+  options[iOpt].iModuleBit = STELLAR;
+  options[iOpt].bNeg       = 0;
+  fnRead[iOpt]             = &ReadXUVEngleOffsetSlopeMidLate;
+
+  iOpt = OPT_XUVENGLEOFFSETMINLOGAGE;
+  fvFormattedString(&options[iOpt].cName, "dXUVEngleOffsetMinLogAge");
+  fvFormattedString(&options[iOpt].cDescr,
+                    "Value of log10(age/Gyr) below which the offsets from "
+                    "the Engle (2024) age-XUV relationships are held at "
+                    "their value at that age");
+  fvFormattedString(
+        &options[iOpt].cLongDescr,
+        "Floor on the age used to evaluate the displacements set by "
+        "dXUVEngleOffsetEarly and dXUVEngleOffsetMidLate. When log10(age/Gyr) "
+        "is below this value, the displacement is evaluated at this value "
+        "instead, so the age dependence is not extrapolated to ages younger "
+        "than the stars that calibrated it. For example, -1 holds the "
+        "displacement fixed for ages below 100 Myr. The default of -100 "
+        "applies no floor. The mean relationship itself is unaffected.\n");
+  fvFormattedString(&options[iOpt].cDefault, "-100");
+  fvFormattedString(&options[iOpt].cDimension, "nd");
+  options[iOpt].dDefault   = -100;
+  options[iOpt].iType      = 2;
+  options[iOpt].bMultiFile = 1;
+  options[iOpt].iModuleBit = STELLAR;
+  options[iOpt].bNeg       = 0;
+  fnRead[iOpt]             = &ReadXUVEngleOffsetMinLogAge;
+
   iOpt = OPT_ROTENGLEEARLYA;
   fvFormattedString(&options[iOpt].cName, "dRotEngleEarlyA");
   fvFormattedString(&options[iOpt].cDescr,
@@ -1674,21 +1896,29 @@ void fnPropsAuxStellar(BODY *body, EVOLVE *evolve, IO *io, UPDATE *update,
   } else if (body[iBody].iXUVModel == STELLAR_MODEL_ENGLE24EARLY) {
     body[iBody].dLXUV = fdLXUVEngle(
           body, body[iBody].dXUVEngleEarlyA, body[iBody].dXUVEngleEarlyB,
-          body[iBody].dXUVEngleEarlyC, body[iBody].dXUVEngleEarlyD, iBody);
+          body[iBody].dXUVEngleEarlyC, body[iBody].dXUVEngleEarlyD,
+            body[iBody].dXUVEngleOffsetEarly,
+            body[iBody].dXUVEngleOffsetSlopeEarly, iBody);
   } else if (body[iBody].iXUVModel == STELLAR_MODEL_ENGLE24MIDLATE) {
     body[iBody].dLXUV = fdLXUVEngle(
           body, body[iBody].dXUVEngleMidLateA, body[iBody].dXUVEngleMidLateB,
-          body[iBody].dXUVEngleMidLateC, body[iBody].dXUVEngleMidLateD, iBody);
+          body[iBody].dXUVEngleMidLateC, body[iBody].dXUVEngleMidLateD,
+            body[iBody].dXUVEngleOffsetMidLate,
+            body[iBody].dXUVEngleOffsetSlopeMidLate, iBody);
   } else if (body[iBody].iXUVModel == STELLAR_MODEL_ENGLE24AUTO) {
     /* Per-timestep dispatch on stellar mass.  Boundary at 0.4 Msun. */
     if (body[iBody].dMass >= 0.4 * MSUN) {
       body[iBody].dLXUV = fdLXUVEngle(
             body, body[iBody].dXUVEngleEarlyA, body[iBody].dXUVEngleEarlyB,
-            body[iBody].dXUVEngleEarlyC, body[iBody].dXUVEngleEarlyD, iBody);
+            body[iBody].dXUVEngleEarlyC, body[iBody].dXUVEngleEarlyD,
+            body[iBody].dXUVEngleOffsetEarly,
+            body[iBody].dXUVEngleOffsetSlopeEarly, iBody);
     } else {
       body[iBody].dLXUV = fdLXUVEngle(
             body, body[iBody].dXUVEngleMidLateA, body[iBody].dXUVEngleMidLateB,
-            body[iBody].dXUVEngleMidLateC, body[iBody].dXUVEngleMidLateD, iBody);
+            body[iBody].dXUVEngleMidLateC, body[iBody].dXUVEngleMidLateD,
+            body[iBody].dXUVEngleOffsetMidLate,
+            body[iBody].dXUVEngleOffsetSlopeMidLate, iBody);
     }
   } else {
 
@@ -3032,18 +3262,47 @@ double fdRotationPeriodEngle(BODY *body, int iBody) {
   return dRotationPeriod;
 }
 
+/**
+  Offset of a star from the mean Engle (2024) age-XUV relationship, in dex.
+  The offset is dOffset at 1 Gyr and scales as exp(dSlope * log10(age/Gyr)),
+  which is a star at a fixed number of standard deviations from the mean of a
+  relation whose intrinsic scatter is log-linear in log-age. Below dMinLogAge
+  the offset is held at its value there, so the scatter law is not
+  extrapolated to ages younger than its calibration.
+
+  @param dOffset Offset at 1 Gyr [dex]
+  @param dSlope e-folding rate of the offset per dex of age
+  @param dMinLogAge log10(age/Gyr) below which the offset is held fixed
+  @param dLogAge log10(age/Gyr)
+
+  @return Offset in log10(L_XUV/L_bol)
+*/
+double fdXUVEngleOffset(double dOffset, double dSlope, double dMinLogAge,
+                        double dLogAge) {
+  if (dOffset == 0) {
+    return 0;
+  }
+  if (dLogAge < dMinLogAge) {
+    dLogAge = dMinLogAge;
+  }
+  return dOffset * exp(dSlope * dLogAge);
+}
+
 double fdLXUVEngle(BODY *body, double dA, double dB, double dC, double dD,
-                   int iBody) {
-  double dLXUV;
+                   double dOffset, double dOffsetSlope, int iBody) {
+  double dLXUV, dLogLXUVFrac;
 
   double dAgeInGyr = body[iBody].dAge / (1.e9 * YEARSEC);
   double dLogAge   = log10(dAgeInGyr);
   if (dLogAge >= dD) {
-    dLXUV = pow(10., (dA * dLogAge + dB + dC * (dLogAge - dD)));
+    dLogLXUVFrac = dA * dLogAge + dB + dC * (dLogAge - dD);
   } else {
-    dLXUV = pow(10., (dA * dLogAge + dB));
+    dLogLXUVFrac = dA * dLogAge + dB;
   }
-  dLXUV *= body[iBody].dLuminosity;
+  dLogLXUVFrac += fdXUVEngleOffset(dOffset, dOffsetSlope,
+                                   body[iBody].dXUVEngleOffsetMinLogAge,
+                                   dLogAge);
+  dLXUV = pow(10., dLogLXUVFrac) * body[iBody].dLuminosity;
 
   return dLXUV;
 }

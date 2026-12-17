@@ -324,6 +324,23 @@ void PrintFileTypes(int iFileType, int bPadString) {
   }
 }
 
+/**
+  Print the spaces that pad a field of the long help's table to its width. A
+  text as wide as the field or wider gets none and overflows the column; the
+  width is not subtracted as an unsigned length, which wrapped around and
+  printed spaces without end.
+
+  @param cText Text already printed in the field
+  @param iFieldWidth Width of the field in characters
+*/
+static void fnPrintFieldPadding(const char *cText, int iFieldWidth) {
+  int iSpaces = iFieldWidth - (int)strlen(cText);
+
+  if (iSpaces > 0) {
+    printf("%*s", iSpaces, "");
+  }
+}
+
 void WriteDescription(char cLongDescr[], char cDescr[], int iMaxChars) {
   int bFoo;
   int iCharsLeft, iWord, iLineWord, iLine, iNumWords, iLineWordNow, iChar;
@@ -393,11 +410,8 @@ void WriteDescription(char cLongDescr[], char cDescr[], int iMaxChars) {
 
 
 void WriteHelpOption(OPTIONS *options, int bLong) {
-  int iChar, iCharsLeft, iPosChar;
   int iMaxChars      = 65; // Max # of chars in value field
   int iMaxHeaderChar = 80; // Max # of chars in header
-  int iWord, iNumWords, iLineWord, iDescrWord, iLineWordNow, iLine;
-  int bFoo; // Dummy for "bContinue" in GetWords
 
 
   if (memcmp(options->cName, "null", 4)) {
@@ -460,10 +474,7 @@ void WriteHelpOption(OPTIONS *options, int bLong) {
       printf("+----------------------------------------------------------------"
              "----------------------+\n");
       printf("| **%s**", options->cName);
-      for (iPosChar = 0; iPosChar < (iMaxHeaderChar - strlen(options->cName));
-           iPosChar++) {
-        printf(" ");
-      }
+      fnPrintFieldPadding(options->cName, iMaxHeaderChar);
       printf(" |\n");
       // printf("+=================+====================================================================+\n");
       printf("+-----------------+----------------------------------------------"
@@ -472,7 +483,6 @@ void WriteHelpOption(OPTIONS *options, int bLong) {
       WriteDescription(options->cLongDescr, options->cDescr, iMaxChars);
 
       // Type
-      int typelen;
       char *typestr;
       if (options->iType == 0) {
         typestr = "Bool";
@@ -496,20 +506,14 @@ void WriteHelpOption(OPTIONS *options, int bLong) {
         exit(EXIT_UNITS);
       }
       printf("| Type            || %s", typestr);
-      for (typelen = 0; typelen < (iMaxChars - strlen(typestr)); typelen++) {
-        printf(" ");
-      }
+      fnPrintFieldPadding(typestr, iMaxChars);
       printf(" |\n+-----------------+------------------------------------------"
              "--------------------------+\n");
 
       // Custom Unit
       if (options->bNeg == 1) {
         printf("| Custom unit     || %s", options->cNeg);
-        int unitlen;
-        for (unitlen = 0; unitlen < (iMaxChars - strlen(options->cNeg));
-             unitlen++) {
-          printf(" ");
-        }
+        fnPrintFieldPadding(options->cNeg, iMaxChars);
         printf(" |\n");
         printf("+-----------------+--------------------------------------------"
                "------------------------+\n");
@@ -518,11 +522,7 @@ void WriteHelpOption(OPTIONS *options, int bLong) {
 
       if (options->iType == 2) {
         printf("| Dimension(s)    || %s", options->cDimension);
-        int dimlen;
-        for (dimlen = 0; dimlen < (iMaxChars - strlen(options->cDimension));
-             dimlen++) {
-          printf(" ");
-        }
+        fnPrintFieldPadding(options->cDimension, iMaxChars);
         printf(" |\n");
         printf("+-----------------+--------------------------------------------"
                "------------------------+\n");
@@ -550,21 +550,14 @@ void WriteHelpOption(OPTIONS *options, int bLong) {
 
       // Default Value
       printf("| Default value   || %s", options->cDefault);
-      for (iChar = 0; iChar < (iMaxChars - strlen(options->cDefault));
-           iChar++) {
-        printf(" ");
-      }
+      fnPrintFieldPadding(options->cDefault, iMaxChars);
       printf(" |\n+-----------------+------------------------------------------"
              "--------------------------+\n");
 
       // Allowed Values
       if (memcmp(options->cValues, "null", 4)) {
         printf("| Allowed values  || %s", options->cValues);
-        int alvalen;
-        for (alvalen = 0; alvalen < (iMaxChars - strlen(options->cValues));
-             alvalen++) {
-          printf(" ");
-        }
+        fnPrintFieldPadding(options->cValues, iMaxChars);
         printf(" |\n+-----------------+----------------------------------------"
                "----------------------------+"
                "\n\n");
@@ -597,10 +590,7 @@ void WriteHelpOutput(OUTPUT *output, int bLong) {
       printf("+----------------------------------------------------------------"
              "----------------------+\n");
       printf("| **%s**", output->cName);
-      int i;
-      for (i = 0; i < (iMaxHeaderChar - strlen(output->cName)); i++) {
-        printf(" ");
-      }
+      fnPrintFieldPadding(output->cName, iMaxHeaderChar);
       printf(" |\n");
       printf("+=================+=============================================="
              "======================+\n");
@@ -619,11 +609,7 @@ void WriteHelpOutput(OUTPUT *output, int bLong) {
       // Negative Option
       if (output->bNeg != 0) {
         printf("| Custom unit     || %s", output->cNeg);
-        int unitlen;
-        for (unitlen = 0; unitlen < (iMaxChars - strlen(output->cNeg));
-             unitlen++) {
-          printf(" ");
-        }
+        fnPrintFieldPadding(output->cNeg, iMaxChars);
         printf(" |\n");
         printf("+-----------------+--------------------------------------------"
                "------------------------+\n");

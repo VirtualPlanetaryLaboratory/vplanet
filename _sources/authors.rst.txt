@@ -48,6 +48,9 @@ data.
 
 **Sean Matt (U. of Oklahoma)** added the Briemann stellar torque model.
 
+**Scott Engle** provided the Engle et al. M-dwarf rotation-period and XUV-age
+relations and their first implementation in STELLAR.
+
 **Pramod Gupta (UW)** ported VPLanet to Windows 10.
 
 **Diego McDonald (UW, Berkeley)** added the Lehmer-Catling model to AtmEsc.

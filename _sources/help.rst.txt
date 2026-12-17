@@ -5870,7 +5870,17 @@ Input Options
 +--------------------------------------------------------------------------------------+
 | **sMagBrakingModel**                                                                 |
 +-----------------+--------------------------------------------------------------------+
-| Description     || Magnetic braking model.                                           |
+| Description     || If REINERS is selected, the stellar magnetic braking model of     |
+|                 || Reiners & Mohanty (2012, ApJ, 746, 43) is used to modify the      |
+|                 || rotation rate. SKUMANICH uses the model from Skumanich, A.        |
+|                 || (1972, ApJ, 171, 565). MATT uses the model from Matt, S. et al.   |
+|                 || (2015, ApJ, 799, 23). BREIMANN21 uses the torque of Breimann et   |
+|                 || al. (2021). ENGLE23EARLY, ENGLE23MID and ENGLE23LATE set the      |
+|                 || rotation period to the empirical period-age relation of Engle &   |
+|                 || Guinan (2023) for early, mid and late M dwarfs, evaluated at      |
+|                 || the star\'s age at every step, so the initial rotation period is   |
+|                 || that of the relation and dRotPeriod is not used. NONE applies     |
+|                 || no magnetic torque.                                               |
 +-----------------+--------------------------------------------------------------------+
 | Type            || String                                                            |
 +-----------------+--------------------------------------------------------------------+
@@ -5880,7 +5890,7 @@ Input Options
 +-----------------+--------------------------------------------------------------------+
 | Default value   || REINERS                                                           |
 +-----------------+--------------------------------------------------------------------+
-| Allowed values  || REINERS, SKUMANICH, MATT, NONE                                    |
+| Allowed values  || REINERS, SKUMANICH, MATT, BREIMANN21, ENGLE23EARLY/MID/LATE, NONE |
 +-----------------+--------------------------------------------------------------------+
 
 +--------------------------------------------------------------------------------------+
@@ -5992,11 +6002,12 @@ Input Options
 +--------------------------------------------------------------------------------------+
 | **sStellarModel**                                                                    |
 +-----------------+--------------------------------------------------------------------+
-| Description     || If REINERS is selected, the stellar magnetic braking model of     |
-|                 || Reiners & Mohanty (2012, ApJ, 746, 43) is used to modify the      |
-|                 || rotation rate. SKUMANICH uses the model from Skumanich, A.        |
-|                 || (1972, ApJ, 171, 565). MATT uses the model from Matt, S. et al.   |
-|                 || (2015, ApJ, 799, 23). NONE applies no magnetic torque.            |
+| Description     || If BARAFFE is selected, luminosity, effective temperature,        |
+|                 || radius, and radius of gyration will follow the model of           |
+|                 || Baraffe, I. et al. (2015, A&A, 577, 42). PROXIMA will employ      |
+|                 || the model from Barnes, R. et al. (2016, arXiv:1608.06919).        |
+|                 || SINEWAVE produces oscillatory luminosity. NONE will leave them    |
+|                 || constant.                                                         |
 +-----------------+--------------------------------------------------------------------+
 | Type            || String                                                            |
 +-----------------+--------------------------------------------------------------------+

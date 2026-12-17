@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="halt" href="halt.html" />
-    <link rel="prev" title="C API" href="../src.html" /> 
+    <link rel="next" title="control" href="control.html" />
+    <link rel="prev" title="evolve" href="evolve.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,6 +51,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../help.html">Options and Outputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../src.html">C API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">stellar</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#stellar-c">stellar.c</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv415BodyCopyStellarP4BODYP4BODYiii"><code class="docutils literal notranslate"><span class="pre">BodyCopyStellar()</span></code></a></li>
@@ -108,6 +114,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv412VerifyRadiusP4BODYP7CONTROLP7OPTIONSP6UPDATEdi"><code class="docutils literal notranslate"><span class="pre">VerifyRadius()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv413VerifyRadGyraP4BODYP7CONTROLP7OPTIONSP6UPDATEdi"><code class="docutils literal notranslate"><span class="pre">VerifyRadGyra()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv417VerifyTemperatureP4BODYP7CONTROLP7OPTIONSP6UPDATEdi"><code class="docutils literal notranslate"><span class="pre">VerifyTemperature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv414fbEngleBrakingP4BODYi"><code class="docutils literal notranslate"><span class="pre">fbEngleBraking()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv417fnPropsAuxStellarP4BODYP6EVOLVEP2IOP6UPDATEi"><code class="docutils literal notranslate"><span class="pre">fnPropsAuxStellar()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv422fnForceBehaviorStellarP4BODYP6MODULEP6EVOLVEP2IOP6SYSTEMP6UPDATEPPP16fnUpdateVariableii"><code class="docutils literal notranslate"><span class="pre">fnForceBehaviorStellar()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv424AssignStellarDerivativesP4BODYP6EVOLVEP6UPDATEPPP16fnUpdateVariablei"><code class="docutils literal notranslate"><span class="pre">AssignStellarDerivatives()</span></code></a></li>
@@ -280,29 +287,23 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
-<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
 <li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
-<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
-<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
-<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
-<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
 <li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
 <li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../vplot.html">VPLOT</a></li>
@@ -640,6 +641,23 @@ and a simple wind/magnetic braking model.</p>
 <dt class="sig sig-object cpp" id="_CPPv417VerifyTemperatureP4BODYP7CONTROLP7OPTIONSP6UPDATEdi">
 <span id="_CPPv317VerifyTemperatureP4BODYP7CONTROLP7OPTIONSP6UPDATEdi"></span><span id="_CPPv217VerifyTemperatureP4BODYP7CONTROLP7OPTIONSP6UPDATEdi"></span><span id="VerifyTemperature__BODYP.CONTROLP.OPTIONSP.UPDATEP.double.i"></span><span class="target" id="stellar_8c_1a6c235372306c49c2c015ad1c746cb5ca"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VerifyTemperature</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46UPDATE" title="UPDATE"><span class="n"><span class="pre">UPDATE</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">update</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dAge</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417VerifyTemperatureP4BODYP7CONTROLP7OPTIONSP6UPDATEdi" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv414fbEngleBrakingP4BODYi">
+<span id="_CPPv314fbEngleBrakingP4BODYi"></span><span id="_CPPv214fbEngleBrakingP4BODYi"></span><span id="fbEngleBraking__BODYP.i"></span><span class="target" id="stellar_8c_1a227519b75d9557550841e44f4ba3010f"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fbEngleBraking</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414fbEngleBrakingP4BODYi" title="Link to this definition"></a><br /></dt>
+<dd><p>Does the star spin down by one of the Engle &amp; Guinan (2023) period-age laws?</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body</strong> – Body struct </p></li>
+<li><p><strong>iBody</strong> – Index of body</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>1 for engle23early, engle23mid or engle23late braking, else 0 </p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv417fnPropsAuxStellarP4BODYP6EVOLVEP2IOP6UPDATEi">
@@ -1556,8 +1574,8 @@ and a simple wind/magnetic braking model.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../src.html" class="btn btn-neutral float-left" title="C API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="halt.html" class="btn btn-neutral float-right" title="halt" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="evolve.html" class="btn btn-neutral float-left" title="evolve" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="control.html" class="btn btn-neutral float-right" title="control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -13944,48 +13944,6 @@ the same order as listed in saOutputOrder.</p>
 </table>
 <table class="docutils align-default">
 <tbody>
-<tr class="row-odd"><td colspan="2"><p><strong>sMagBrakingModel</strong></p></td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><div class="line-block">
-<div class="line">Magnetic braking model.</div>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p>Type</p></td>
-<td><div class="line-block">
-<div class="line">String</div>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p>Modules</p></td>
-<td><div class="line-block">
-<div class="line">ALL</div>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p>Files</p></td>
-<td><div class="line-block">
-<div class="line">Any</div>
-</div>
-</td>
-</tr>
-<tr class="row-even"><td><p>Default value</p></td>
-<td><div class="line-block">
-<div class="line">REINERS</div>
-</div>
-</td>
-</tr>
-<tr class="row-odd"><td><p>Allowed values</p></td>
-<td><div class="line-block">
-<div class="line">REINERS, SKUMANICH, MATT, NONE</div>
-</div>
-</td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default">
-<tbody>
 <tr class="row-odd"><td colspan="2"><p><strong>sMagmOcAtmModel</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
@@ -14218,11 +14176,12 @@ the same order as listed in saOutputOrder.</p>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
 <td><div class="line-block">
-<div class="line">If REINERS is selected, the stellar magnetic braking model of</div>
-<div class="line">Reiners &amp; Mohanty (2012, ApJ, 746, 43) is used to modify the</div>
-<div class="line">rotation rate. SKUMANICH uses the model from Skumanich, A.</div>
-<div class="line">(1972, ApJ, 171, 565). MATT uses the model from Matt, S. et al.</div>
-<div class="line">(2015, ApJ, 799, 23). NONE applies no magnetic torque.</div>
+<div class="line">If BARAFFE is selected, luminosity, effective temperature,</div>
+<div class="line">radius, and radius of gyration will follow the model of</div>
+<div class="line">Baraffe, I. et al. (2015, A&amp;A, 577, 42). PROXIMA will employ</div>
+<div class="line">the model from Barnes, R. et al. (2016, arXiv:1608.06919).</div>
+<div class="line">SINEWAVE produces oscillatory luminosity. NONE will leave them</div>
+<div class="line">constant.</div>
 </div>
 </td>
 </tr>

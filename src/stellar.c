@@ -964,18 +964,26 @@ void InitializeOptionsStellar(OPTIONS *options, fnReadOption fnRead[]) {
   fvFormattedString(&options[OPT_MAGBRAKINGMODEL].cDescr,
                     "Magnetic braking model.");
   fvFormattedString(&options[OPT_MAGBRAKINGMODEL].cDefault, "REINERS");
-  fvFormattedString(&options[OPT_MAGBRAKINGMODEL].cValues,
-                    "REINERS, SKUMANICH, MATT, NONE");
+  fvFormattedString(
+        &options[OPT_MAGBRAKINGMODEL].cValues,
+        "REINERS, SKUMANICH, MATT, BREIMANN21, ENGLE23EARLY/MID/LATE, "
+        "NONE");
   options[OPT_MAGBRAKINGMODEL].iType      = 3;
   options[OPT_MAGBRAKINGMODEL].bMultiFile = 1;
   fnRead[OPT_MAGBRAKINGMODEL]             = &ReadMagBrakingModel;
   fvFormattedString(
-        &options[OPT_STELLARMODEL].cLongDescr,
+        &options[OPT_MAGBRAKINGMODEL].cLongDescr,
         "If REINERS is selected, the stellar magnetic braking model of\n"
         "Reiners & Mohanty (2012, ApJ, 746, 43) is used to modify the "
         "rotation rate.\n"
         "SKUMANICH uses the model from Skumanich, A. (1972, ApJ, 171, 565).\n"
         "MATT uses the model from Matt, S. et al. (2015, ApJ, 799, 23).\n"
+        "BREIMANN21 uses the torque of Breimann et al. (2021).\n"
+        "ENGLE23EARLY, ENGLE23MID and ENGLE23LATE set the rotation period "
+        "to the empirical period-age relation of Engle & Guinan (2023) for "
+        "early, mid and late M dwarfs, evaluated at the star's age at every "
+        "step, so the initial rotation period is that of the relation and "
+        "dRotPeriod is not used.\n"
         "NONE applies no magnetic torque.\n");
 
   fvFormattedString(&options[OPT_WINDMODEL].cName, "sWindModel");

@@ -12,47 +12,47 @@ directory of the :code:`VPLanet` repository.
 
 
 
-   examples/FfdProxCen
-   examples/MagneticBraking
-   examples/TideLock
-   examples/IoHeat
-   examples/VenusApproxInterior
-   examples/MiniNeptuneEvap
-   examples/CassiniMulti
-   examples/WaterLossTides
-   examples/DiffLimWaterEscape
-   examples/AtmEscRegimes
-   examples/LuminosityCycle
-   examples/RadHeat
    examples/HabEvapCore
+   examples/AbioticO2
+   examples/MiniNeptuneEvap
+   examples/StellarEvol
+   examples/DampedCBP
+   examples/EarthInterior
    examples/NBodyAtmEsc
-   examples/MagmOc_GJ1132b
-   examples/HabitableZone
-   examples/CircumbinaryOrbit
-   examples/AtmEscKepler-36
-   examples/MagmOc_Trappist1g
-   examples/AtmEscFlareProxCen
+   examples/IceBelts
    examples/HLossTides
+   examples/MDwarfLuminosity
+   examples/GalaxyEffects
+   examples/ParameterSweep
+   examples/CircumbinaryOrbit
+   examples/RadHeat
+   examples/IoHeat
+   examples/HabitableZone
+   examples/CassiniStates
+   examples/CosmicShoreline
+   examples/ChaoticResonances
+   examples/MagmOc_GJ1132b
+   examples/ApseLock
+   examples/EarthClimate
+   examples/MagneticBraking
+   examples/MagmOc_Earth
+   examples/TideLock
+   examples/FfdProxCen
+   examples/AtmEscFlareProxCen
+   examples/AtmEscRegimes
+   examples/VenusApproxInterior
+   examples/BinaryTides
    examples/TidalEarth
+   examples/LuminosityCycle
+   examples/SSDistOrbDistRot
+   examples/STEEP
+   examples/DiffLimWaterEscape
+   examples/WaterLossTides
+   examples/MagmOc_Trappist1g
    examples/SS_NBody
    examples/VenusWaterLoss
-   examples/AbioticO2
-   examples/EarthInterior
-   examples/EarthClimate
-   examples/SSDistOrbDistRot
-   examples/ParameterSweep
-   examples/DampedCBP
-   examples/ApseLock
-   examples/CosmicShoreline
-   examples/StellarEvol
-   examples/GalaxyEffects
-   examples/IceBelts
-   examples/STEEP
-   examples/MagmOc_Earth
-   examples/CassiniStates
-   examples/MDwarfLuminosity
-   examples/ChaoticResonances
-   examples/BinaryTides
+   examples/CassiniMulti
+   examples/AtmEscKepler-36
 
 
 Broken

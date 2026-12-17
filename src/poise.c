@@ -657,7 +657,13 @@ void ReadInitIceHeight(BODY *body, CONTROL *control, FILES *files,
   if (lTmp >= 0) {
     NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
                     control->Io.iVerbose);
-    body[iFile - 1].dInitIceHeight = dTmp;
+    if (dTmp < 0) {
+      body[iFile - 1].dInitIceHeight =
+            dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
+                                   control->Io.iVerbose);
+    } else {
+      body[iFile - 1].dInitIceHeight = dTmp;
+    }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {
@@ -1328,6 +1334,9 @@ void InitializeOptionsPoise(OPTIONS *options, fnReadOption fnRead[]) {
   options[OPT_INITICEHEIGHT].dDefault   = 50.0;
   options[OPT_INITICEHEIGHT].iType      = 2;
   options[OPT_INITICEHEIGHT].bMultiFile = 1;
+  options[OPT_INITICEHEIGHT].dNeg       = 1; // Convert to SI
+  fvFormattedString(&options[OPT_INITICEHEIGHT].cNeg, "meters");
+  options[OPT_INITICEHEIGHT].bNeg       = 1;
   fnRead[OPT_INITICEHEIGHT]             = &ReadInitIceHeight;
 
   fvFormattedString(&options[OPT_CLIMATEMODEL].cName, "sClimateModel");
@@ -1670,6 +1679,7 @@ void InitializeOptionsPoise(OPTIONS *options, fnReadOption fnRead[]) {
   options[OPT_MINICEHEIGHT].bMultiFile = 1;
   options[OPT_MINICEHEIGHT].dNeg       = 1; // Convert to SI
   fvFormattedString(&options[OPT_MINICEHEIGHT].cNeg, "meters");
+  options[OPT_MINICEHEIGHT].bNeg       = 1;
   fnRead[OPT_MINICEHEIGHT] = &ReadMinIceSheetHeight;
   fvFormattedString(
         &options[OPT_MINICEHEIGHT].cLongDescr,

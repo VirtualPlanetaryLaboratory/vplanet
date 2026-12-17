@@ -964,18 +964,26 @@ void InitializeOptionsStellar(OPTIONS *options, fnReadOption fnRead[]) {
   fvFormattedString(&options[OPT_MAGBRAKINGMODEL].cDescr,
                     "Magnetic braking model.");
   fvFormattedString(&options[OPT_MAGBRAKINGMODEL].cDefault, "REINERS");
-  fvFormattedString(&options[OPT_MAGBRAKINGMODEL].cValues,
-                    "REINERS, SKUMANICH, MATT, NONE");
+  fvFormattedString(
+        &options[OPT_MAGBRAKINGMODEL].cValues,
+        "REINERS, SKUMANICH, MATT, BREIMANN21, ENGLE23EARLY/MID/LATE, "
+        "NONE");
   options[OPT_MAGBRAKINGMODEL].iType      = 3;
   options[OPT_MAGBRAKINGMODEL].bMultiFile = 1;
   fnRead[OPT_MAGBRAKINGMODEL]             = &ReadMagBrakingModel;
   fvFormattedString(
-        &options[OPT_STELLARMODEL].cLongDescr,
+        &options[OPT_MAGBRAKINGMODEL].cLongDescr,
         "If REINERS is selected, the stellar magnetic braking model of\n"
         "Reiners & Mohanty (2012, ApJ, 746, 43) is used to modify the "
         "rotation rate.\n"
         "SKUMANICH uses the model from Skumanich, A. (1972, ApJ, 171, 565).\n"
         "MATT uses the model from Matt, S. et al. (2015, ApJ, 799, 23).\n"
+        "BREIMANN21 uses the torque of Breimann et al. (2021).\n"
+        "ENGLE23EARLY, ENGLE23MID and ENGLE23LATE set the rotation period "
+        "to the empirical period-age relation of Engle & Guinan (2023) for "
+        "early, mid and late M dwarfs, evaluated at the star's age at every "
+        "step, so the initial rotation period is that of the relation and "
+        "dRotPeriod is not used.\n"
         "NONE applies no magnetic torque.\n");
 
   fvFormattedString(&options[OPT_WINDMODEL].cName, "sWindModel");
@@ -1846,11 +1854,31 @@ void VerifyTemperature(BODY *body, CONTROL *control, OPTIONS *options,
                                        // temperature
 }
 
+/**
+  Does the star spin down by one of the Engle & Guinan (2023) period-age laws?
+
+  @param body Body struct
+  @param iBody Index of body
+
+  @return 1 for engle23early, engle23mid or engle23late braking, else 0
+*/
+int fbEngleBraking(BODY *body, int iBody) {
+  return body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23EARLY ||
+         body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23MID ||
+         body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23LATE;
+}
+
 void fnPropsAuxStellar(BODY *body, EVOLVE *evolve, IO *io, UPDATE *update,
                        int iBody) {
 
-  // Set rotation period for rossby number calculations
-  body[iBody].dRotPer = fdFreqToPer(body[iBody].dRotRate);
+  // Set rotation period for rossby number calculations. The Engle period is a
+  // function of age, so it is set here, after each step's age is known.
+  if (fbEngleBraking(body, iBody)) {
+    body[iBody].dRotPer  = fdRotationPeriodEngle(body, iBody);
+    body[iBody].dRotRate = fdPerToFreq(body[iBody].dRotPer);
+  } else {
+    body[iBody].dRotPer = fdFreqToPer(body[iBody].dRotRate);
+  }
 
   // Update LXUV
   if (body[iBody].iXUVModel == STELLAR_MODEL_REINERS) {
@@ -1934,13 +1962,8 @@ void fnForceBehaviorStellar(BODY *body, MODULE *module, EVOLVE *evolve, IO *io,
   if (body[iBody].iStellarModel == STELLAR_MODEL_SINEWAVE) {
     body[iBody].dLXUV = body[iBody].dSatXUVFrac * body[iBody].dLuminosity;
   }
-
-  if (body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23EARLY ||
-      body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23MID ||
-      body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23LATE) {
-    body[iBody].dRotPer  = fdRotationPeriodEngle(body, iBody);
-    body[iBody].dRotRate = fdPerToFreq(body[iBody].dRotPer);
-  }
+  /* The Engle rotation period is a function of age, set with the auxiliary
+     properties after each step's age is known (fnPropsAuxStellar). */
 }
 
 void AssignStellarDerivatives(BODY *body, EVOLVE *evolve, UPDATE *update,
@@ -3225,13 +3248,13 @@ double fdRotationPeriodEngleGeneral(BODY *body, double dA, double dB, double dC,
   double dRotationPeriod;
 
   double dMinRotPerInDays = 0.5;
-  double dRotPerInDays    = body[iBody].dRotPer / DAYSEC;
   double dLogAgeInGyr     = log10(body[iBody].dAge / (1e9 * YEARSEC));
-  /* D is negative; -D is the rotation-period threshold (days) that selects
-     the two-branch fit in Engle & Guinan (2023). */
-  if (dRotPerInDays < -dD) {
-    dRotationPeriod = (dLogAgeInGyr - dB) / dA;
-  } else {
+
+  /* D is negative; -D is the rotation period (days) at which the two branches
+     of the Engle & Guinan (2023) fit meet, so the branch follows from the
+     fast-rotator branch alone, independent of the previous period. */
+  dRotationPeriod = (dLogAgeInGyr - dB) / dA;
+  if (dRotationPeriod >= -dD) {
     dRotationPeriod = (dLogAgeInGyr - (dB + dC * dD)) / (dA + dC);
   }
 

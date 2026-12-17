@@ -1,0 +1,24 @@
+# Engle23 late-M braking and Engle24 mid/late-M XUV, every coefficient changed from its default.
+# Constant luminosity and radius (sStellarModel none), so the run is one step and its values do not
+# depend on the platform's floating-point contraction; the period follows the Engle law from the age alone.
+# dXUVEngleMidLateA is 0 (a flat saturated slope): non-negative values were once ignored by the reader.
+sName                     star
+saModules                 stellar
+dAge                      2e6
+dMass                     0.15
+sStellarModel             none
+dLuminosity               -0.0026
+dRadius                   -17.0
+sMagBrakingModel          engle23late
+sWindModel                reiners
+sXUVModel                 engle24midlate
+dRadGyra                  0.4
+dRotEngleLateA            0.0270
+dRotEngleLateB            -0.1500
+dRotEngleLateC            -0.0200
+dRotEngleLateD            -25.0
+dXUVEngleMidLateA         0.0
+dXUVEngleMidLateB         -2.9500
+dXUVEngleMidLateC         -1.7000
+dXUVEngleMidLateD         0.4000
+saOutputOrder Time -RotPer -Luminosity -Radius Temperature -LXUVTot RadGyra

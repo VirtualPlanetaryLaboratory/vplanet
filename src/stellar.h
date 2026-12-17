@@ -234,6 +234,7 @@ double fdDEDtRotBrakeStellar(BODY *, SYSTEM *, int *);
 double fdDEDtStellar(BODY *, SYSTEM *, int *);
 double fdCranmerSaar2011TauCZ(double);
 double fdRotationPeriodEngle(BODY *, int);
+int fbEngleBraking(BODY *, int);
 double fdLXUVEngle(BODY *, double, double, double, double, double, double,
                    int);
 double fdXUVEngleOffset(double, double, double, double);

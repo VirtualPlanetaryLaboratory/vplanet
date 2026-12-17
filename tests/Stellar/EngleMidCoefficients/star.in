@@ -1,0 +1,19 @@
+# Engle23 mid-M braking with every coefficient changed from its default
+# Constant luminosity and radius (sStellarModel none), so the run is one step and its values do not
+# depend on the platform's floating-point contraction; the period follows the Engle law from the age alone.
+sName                     star
+saModules                 stellar
+dAge                      2e6
+dMass                     0.25
+sStellarModel             none
+dLuminosity               -0.007
+dRadius                   -27.0
+sMagBrakingModel          engle23mid
+sWindModel                reiners
+sXUVModel                 engle24midlate
+dRadGyra                  0.4
+dRotEngleMidA             0.0590
+dRotEngleMidB             -0.8500
+dRotEngleMidC             -0.0500
+dRotEngleMidD             -24.5
+saOutputOrder Time -RotPer -Luminosity -Radius Temperature -LXUVTot RadGyra

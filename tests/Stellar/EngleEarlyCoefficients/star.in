@@ -1,0 +1,20 @@
+# Engle23 early-M braking and Engle24 early-M XUV, every coefficient changed from its default
+sName                     star
+saModules                 stellar
+dAge                      2e6
+dMass                     0.5
+sStellarModel             baraffe
+sMagBrakingModel          engle23early
+sWindModel                reiners
+sXUVModel                 engle24early
+dRadGyra                  0.4
+bEvolveRG                 1
+dRotEngleEarlyA           0.0650
+dRotEngleEarlyB           -1.0000
+dRotEngleEarlyC           -0.0500
+dRotEngleEarlyD           -23.0
+dXUVEngleEarlyA           -0.4500
+dXUVEngleEarlyB           -3.1000
+dXUVEngleEarlyC           -0.4000
+dXUVEngleEarlyD           -0.2500
+saOutputOrder Time -RotPer -Luminosity -Radius Temperature -LXUVTot RadGyra

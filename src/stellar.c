@@ -1846,11 +1846,31 @@ void VerifyTemperature(BODY *body, CONTROL *control, OPTIONS *options,
                                        // temperature
 }
 
+/**
+  Does the star spin down by one of the Engle & Guinan (2023) period-age laws?
+
+  @param body Body struct
+  @param iBody Index of body
+
+  @return 1 for engle23early, engle23mid or engle23late braking, else 0
+*/
+int fbEngleBraking(BODY *body, int iBody) {
+  return body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23EARLY ||
+         body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23MID ||
+         body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23LATE;
+}
+
 void fnPropsAuxStellar(BODY *body, EVOLVE *evolve, IO *io, UPDATE *update,
                        int iBody) {
 
-  // Set rotation period for rossby number calculations
-  body[iBody].dRotPer = fdFreqToPer(body[iBody].dRotRate);
+  // Set rotation period for rossby number calculations. The Engle period is a
+  // function of age, so it is set here, after each step's age is known.
+  if (fbEngleBraking(body, iBody)) {
+    body[iBody].dRotPer  = fdRotationPeriodEngle(body, iBody);
+    body[iBody].dRotRate = fdPerToFreq(body[iBody].dRotPer);
+  } else {
+    body[iBody].dRotPer = fdFreqToPer(body[iBody].dRotRate);
+  }
 
   // Update LXUV
   if (body[iBody].iXUVModel == STELLAR_MODEL_REINERS) {
@@ -1934,13 +1954,8 @@ void fnForceBehaviorStellar(BODY *body, MODULE *module, EVOLVE *evolve, IO *io,
   if (body[iBody].iStellarModel == STELLAR_MODEL_SINEWAVE) {
     body[iBody].dLXUV = body[iBody].dSatXUVFrac * body[iBody].dLuminosity;
   }
-
-  if (body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23EARLY ||
-      body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23MID ||
-      body[iBody].iMagBrakingModel == STELLAR_DJDT_ENGLE23LATE) {
-    body[iBody].dRotPer  = fdRotationPeriodEngle(body, iBody);
-    body[iBody].dRotRate = fdPerToFreq(body[iBody].dRotPer);
-  }
+  /* The Engle rotation period is a function of age, set with the auxiliary
+     properties after each step's age is known (fnPropsAuxStellar). */
 }
 
 void AssignStellarDerivatives(BODY *body, EVOLVE *evolve, UPDATE *update,
@@ -3225,13 +3240,13 @@ double fdRotationPeriodEngleGeneral(BODY *body, double dA, double dB, double dC,
   double dRotationPeriod;
 
   double dMinRotPerInDays = 0.5;
-  double dRotPerInDays    = body[iBody].dRotPer / DAYSEC;
   double dLogAgeInGyr     = log10(body[iBody].dAge / (1e9 * YEARSEC));
-  /* D is negative; -D is the rotation-period threshold (days) that selects
-     the two-branch fit in Engle & Guinan (2023). */
-  if (dRotPerInDays < -dD) {
-    dRotationPeriod = (dLogAgeInGyr - dB) / dA;
-  } else {
+
+  /* D is negative; -D is the rotation period (days) at which the two branches
+     of the Engle & Guinan (2023) fit meet, so the branch follows from the
+     fast-rotator branch alone, independent of the previous period. */
+  dRotationPeriod = (dLogAgeInGyr - dB) / dA;
+  if (dRotationPeriod >= -dD) {
     dRotationPeriod = (dLogAgeInGyr - (dB + dC * dD)) / (dA + dC);
   }
 

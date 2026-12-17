@@ -1,14 +1,17 @@
 # Engle23 early-M braking and Engle24 early-M XUV, every coefficient changed from its default
+# Constant luminosity and radius (sStellarModel none), so the run is one step and its values do not
+# depend on the platform's floating-point contraction; the period follows the Engle law from the age alone.
 sName                     star
 saModules                 stellar
 dAge                      2e6
 dMass                     0.5
-sStellarModel             baraffe
+sStellarModel             none
+dLuminosity               -0.035
+dRadius                   -50.0
 sMagBrakingModel          engle23early
 sWindModel                reiners
 sXUVModel                 engle24early
 dRadGyra                  0.4
-bEvolveRG                 1
 dRotEngleEarlyA           0.0650
 dRotEngleEarlyB           -1.0000
 dRotEngleEarlyC           -0.0500

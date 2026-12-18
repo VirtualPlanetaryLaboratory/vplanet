@@ -922,6 +922,7 @@ void InitializeBodyModules(BODY **body, int iNumBodies) {
     (*body)[iBody].dFXUV           = 0;
     (*body)[iBody].dFXUVLast       = 0;
     (*body)[iBody].dFXUVCumulative = 0;
+    (*body)[iBody].dImK2           = 0;
     (*body)[iBody].bAtmEsc   = 0;
     (*body)[iBody].bBinary   = 0;
     (*body)[iBody].bDistOrb  = 0;

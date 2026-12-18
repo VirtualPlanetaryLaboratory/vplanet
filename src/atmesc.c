@@ -56,6 +56,7 @@ void BodyCopyAtmEsc(BODY *dest, BODY *src, int foo, int iNumBodies, int iBody) {
   dest[iBody].dRadSolid            = src[iBody].dRadSolid;
   dest[iBody].dPresXUV             = src[iBody].dPresXUV;
   dest[iBody].dPresSurf            = src[iBody].dPresSurf;
+  dest[iBody].dGravAccel           = src[iBody].dGravAccel;
   dest[iBody].dScaleHeight         = src[iBody].dScaleHeight;
   dest[iBody].dThermTemp           = src[iBody].dThermTemp;
   dest[iBody].dFlowTemp            = src[iBody].dFlowTemp;

@@ -2027,6 +2027,18 @@ void DampTemp(BODY *body, double dTGlobalTmp, int iBody) {
 }
 
 
+/* Meridional distance across the cell boundary iLat. At a pole it is
+   infinite, so no ice flows through the pole. */
+double fdLatitudeBoundarySpacing(BODY *body, int iBody, int iLat) {
+  double dSinLatitude = body[iBody].daXBoundary[iLat];
+
+  if (fabs(dSinLatitude) == 1.0) {
+    return HUGE_VAL;
+  }
+  return body[iBody].dRadius * body[iBody].dSeasDeltax /
+         sqrt(1.0 - dSinLatitude * dSinLatitude);
+}
+
 void InitializeClimateParams(BODY *body, int iBody, int iVerbose) {
   int iLat, jLat, count, iRun;
   double Toffset, dXBoundary, RunningMeanTmp;
@@ -2479,10 +2491,8 @@ void InitializeClimateParams(BODY *body, int iBody, int iVerbose) {
       }
 
       body[iBody].daXBoundary[iLat] = -1.0 + iLat * 2.0 / body[iBody].iNumLats;
-      body[iBody].daYBoundary[iLat] =
-            body[iBody].dRadius * body[iBody].dSeasDeltax /
-            sqrt(1.0 -
-                 body[iBody].daXBoundary[iLat] * body[iBody].daXBoundary[iLat]);
+      body[iBody].daYBoundary[iLat] = fdLatitudeBoundarySpacing(body, iBody,
+                                                                 iLat);
       if (body[iBody].bHadley) {
         // XXX not self-consistent with rotation rate!
         body[iBody].daDiffusionSea[iLat] +=

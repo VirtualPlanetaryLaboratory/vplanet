@@ -105,12 +105,14 @@ void WriteDeltaTime(BODY *body, CONTROL *control, OUTPUT *output,
                     double *dTmp, char **cUnit) {
 
   if (control->Evolve.bVarDt) {
-    if (control->Evolve.dTime > 0) {
+    if (control->Evolve.dTime > 0 &&
+        control->Evolve.iStepsSinceLastOutput > 0) {
       *dTmp = control->Io.dOutputTime / control->Evolve.iStepsSinceLastOutput;
     } else {
       if (control->Io.iVerbose >= VERBINPUT && !control->Io.bDeltaTimeMessage) {
-        fprintf(stderr, "INFO: DeltaTime output for first step is defined to "
-                        "be 0 when bVarDt = 1.\n");
+        fprintf(stderr, "INFO: DeltaTime output is defined to be 0 when no "
+                        "step has finished since the last output and "
+                        "bVarDt = 1.\n");
         control->Io.bDeltaTimeMessage = 1;
       }
       *dTmp = 0;

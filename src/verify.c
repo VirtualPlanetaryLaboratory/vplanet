@@ -553,20 +553,26 @@ void VerifyOutputTime(CONTROL *control, FILES *files, OPTIONS *options) {
   }
 }
 
-void StopTimeFromAge(CONTROL *control, FILES *files, OPTIONS *options,
-                     SYSTEM *system, int iFileStopAge) {
-  int iFile, iFileAge = -1;
+int fiFileWithOption(OPTIONS *option, int iNumFiles) {
+  int iFile, iFileWithOption = -1;
 
-  for (iFile = 0; iFile < files->iNumInputs; iFile++) {
-    if (options[OPT_AGE].iLine[iFile] > 0) {
-      iFileAge = iFile;
+  for (iFile = 0; iFile < iNumFiles; iFile++) {
+    if (option->iLine[iFile] >= 0) {
+      iFileWithOption = iFile;
     }
   }
-  if (iFileAge == -1) {
-    DoubleLineExit(options[OPT_STOPAGE].cFile[iFileStopAge],
-                   options[OPT_AGE].cFile[iFileAge],
-                   options[OPT_STOPAGE].iLine[iFileStopAge],
-                   options[OPT_AGE].iLine[iFileAge]);
+  return iFileWithOption;
+}
+
+void StopTimeFromAge(CONTROL *control, FILES *files, OPTIONS *options,
+                     SYSTEM *system, int iFileStopAge) {
+  if (fiFileWithOption(&options[OPT_AGE], files->iNumInputs) == -1 &&
+      fiFileWithOption(&options[OPT_SYSTEMAGE], files->iNumInputs) == -1) {
+    fprintf(stderr, "ERROR: %s requires %s or %s.\n",
+            options[OPT_STOPAGE].cName, options[OPT_AGE].cName,
+            options[OPT_SYSTEMAGE].cName);
+    LineExit(options[OPT_STOPAGE].cFile[iFileStopAge],
+             options[OPT_STOPAGE].iLine[iFileStopAge]);
   }
 
   control->Evolve.dStopTime = fabs(control->Evolve.dStopAge - system->dAge);
@@ -574,16 +580,9 @@ void StopTimeFromAge(CONTROL *control, FILES *files, OPTIONS *options,
 
 void AssignStopTime(CONTROL *control, FILES *files, OPTIONS *options,
                     SYSTEM *system) {
-  int iFile, iFileStopTime = -1, iFileStopAge = -1;
-
-  for (iFile = 0; iFile < files->iNumInputs; iFile++) {
-    if (options[OPT_STOPTIME].iLine[iFile] > 0) {
-      iFileStopTime = iFile;
-    }
-    if (options[OPT_STOPAGE].iLine[iFile] > 0) {
-      iFileStopAge = iFile;
-    }
-  }
+  int iFileStopTime =
+        fiFileWithOption(&options[OPT_STOPTIME], files->iNumInputs);
+  int iFileStopAge = fiFileWithOption(&options[OPT_STOPAGE], files->iNumInputs);
 
   if (iFileStopTime >= 0 && iFileStopAge == -1) {
     return; // control->Evolve.dStopTime assigned in ReadStopTime
@@ -597,7 +596,7 @@ void AssignStopTime(CONTROL *control, FILES *files, OPTIONS *options,
   }
 
   if (iFileStopTime == -1 && iFileStopAge == -1) {
-    control->Evolve.dStopTime = options->dDefault;
+    control->Evolve.dStopTime = options[OPT_STOPTIME].dDefault;
   }
 
   if (iFileStopTime == -1 && iFileStopAge >= 0) {
@@ -605,10 +604,16 @@ void AssignStopTime(CONTROL *control, FILES *files, OPTIONS *options,
   }
 }
 
+/* With dSystemAge, bodies without their own dAge take the system's age.
+   Without it, the system takes the age VerifyAge gave every body. */
 void AssignBodyAges(BODY *body, CONTROL *control, FILES *files,
                     OPTIONS *options, SYSTEM *system) {
   int iBody;
 
+  if (fiFileWithOption(&options[OPT_SYSTEMAGE], files->iNumInputs) == -1) {
+    system->dAge = body[0].dAge;
+    return;
+  }
   for (iBody = 0; iBody < files->iNumInputs - 1; iBody++) {
     if (options[OPT_AGE].iLine[iBody + 1] == -1) {
       body[iBody].dAge = system->dAge;
@@ -626,11 +631,11 @@ void VerifyIntegration(BODY *body, CONTROL *control, FILES *files,
   }
 
   PrintIntegrationWarnings(control, files, options);
+  AssignBodyAges(body, control, files, options, system);
   AssignStopTime(control, files, options, system);
   VerifyOutputTime(control, files, options);
   AssignIntegrationMethod(control, options, fnOneStep);
   InitializeIntegrationFiles(body, control, files, options, system);
-  AssignBodyAges(body, control, files, options, system);
 }
 
 /*

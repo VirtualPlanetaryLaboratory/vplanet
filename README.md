@@ -26,20 +26,19 @@
   </a>
   
   <br>
-  <img src="https://img.shields.io/badge/Unit%20Tests-19,667-darkblue.svg">
+  <img src="https://img.shields.io/badge/Unit%20Tests-20,450-darkblue.svg">
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/tests-linux.yml/badge.svg">
-  <img src="https://img.shields.io/badge/Ubuntu%2020-Python%203.6--3.12-7d93c7.svg">
-  <img src="https://img.shields.io/badge/Ubuntu%2022-Python%203.7--3.12-7d93c7.svg">
+  <img src="https://img.shields.io/badge/Ubuntu%2022--24-Python%203.9--3.14-7d93c7.svg">
   <a href="https://codecov.io/gh/VirtualPlanetaryLaboratory/vplanet">
     <img src="https://codecov.io/gh/VirtualPlanetaryLaboratory/vplanet/branch/main/graph/badge.svg?token=3LFJQO1M6H">
   </a>
   <br>
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/tests-macos-intel.yml/badge.svg">
-  <img src="https://img.shields.io/badge/MacOS%2012--13-Python%203.6--3.12-7d93c7.svg">
+  <img src="https://img.shields.io/badge/MacOS%2015-Python%203.9--3.14-7d93c7.svg">
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/tests-macos-silicon.yml/badge.svg">
-  <img src="https://img.shields.io/badge/MacOS%2014-Python%203.8--3.12-7d93c7.svg">  
+  <img src="https://img.shields.io/badge/MacOS%2015--26-Python%203.9--3.14-7d93c7.svg">  
   <br>
-  <img src="https://img.shields.io/badge/Test%20Sims-70-darkblue.svg">
+  <img src="https://img.shields.io/badge/Test%20Sims-83-darkblue.svg">
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/memcheck.yml/badge.svg">
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/floatingpoint.yml/badge.svg">
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/sanitizer.yml/badge.svg">
@@ -48,7 +47,7 @@
     <img src="https://img.shields.io/badge/Examples-41-darkblue.svg">
   </a>
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/examples.yml/badge.svg">
-  <img src="https://img.shields.io/badge/Ubuntu%2022-3.6%20--%203.11-7d93c7.svg">
+  <img src="https://img.shields.io/badge/Ubuntu%2024-3.9--%203.14-7d93c7.svg">
   <img src="https://github.com/VirtualPlanetaryLaboratory/vplanet/actions/workflows/pip-install.yml/badge.svg">
 </p>
 

@@ -262,6 +262,9 @@ void InitializeControlEvolve(BODY *body, CONTROL *control, MODULE *module,
     }
   }
 
+  control->Evolve.daExplicitRate =
+        malloc(control->Evolve.iNumBodies * sizeof(double *));
+
   /* Currently this only matters for RK4 integration. This should
      be generalized for any integration method. */
   if (control->Evolve.iOneStep == RUNGEKUTTA) {

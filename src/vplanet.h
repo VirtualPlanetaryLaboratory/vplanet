@@ -1795,6 +1795,8 @@ struct EVOLVE {
   int iNumBodies;    /**< Number of Bodies to be Integrated */
   int iOneStep;      /**< Integration Method number */
   double dCurrentDt; /**< Current timestep */
+  double **daExplicitRate; /**< Rate at which each explicit variable changed
+                               over the last step, per body and variable */
 
   // These are to store midpoint derivative info in RK4.
   BODY *tmpBody;     /**< Temporary BODY struct */

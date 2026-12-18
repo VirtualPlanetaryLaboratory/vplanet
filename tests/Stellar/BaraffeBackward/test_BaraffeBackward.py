@@ -50,7 +50,7 @@ import astropy.units as u
        "log.final.a.RotAngMom": {"value": 2.163865e+44, "unit": (u.kg * u.m ** 2) / u.sec, "rtol": 1e-4}, 
        "log.final.a.RotVel": {"value": 5.404076e+05, "unit": u.m / u.sec, "rtol": 1e-4}, 
        "log.final.a.BodyType": {"value": 0.000000, "rtol": 1e-4}, 
-       "log.final.a.RotRate": {"value": 0.000542, "unit": 1 / u.sec, "rtol": 1e-4}, 
+       "log.final.a.RotRate": {"value": 0.000548, "unit": 1 / u.sec, "rtol": 1e-4}, 
        "log.final.a.RotPer": {"value": 0.134239, "unit": u.day, "rtol": 1e-4}, 
        "log.final.a.Density": {"value": 478.205113, "unit": u.kg / u.m ** 3, "rtol": 1e-4}, 
        "log.final.a.HZLimitDryRunaway": {"value": 1.084529e+11, "unit": u.m, "rtol": 1e-4}, 

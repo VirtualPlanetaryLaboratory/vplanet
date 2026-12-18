@@ -26,10 +26,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.star.FlareYIntOUT": {"value": 22.1173920000},
         "log.final.system.Age": {"value": 3.4713360000e15, "unit": u.sec},
         "log.final.system.TotAngMom": {
-            "value": 3.7295966219e41,
+            "value": 3.73744323e+41,
             "unit": (u.kg * u.m**2) / u.sec,
         },
-        "log.final.system.TotEnergy": {"value": -7.1816302434e39, "unit": u.Joule},
+        "log.final.system.TotEnergy": {"value": -7.17443884e+39, "unit": u.Joule},
         "log.final.star.Luminosity": {
             "value": 1.1827853786e24,
             "unit": (u.kg * u.m**2) / u.sec**3,

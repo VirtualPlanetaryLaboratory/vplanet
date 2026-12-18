@@ -146,8 +146,7 @@ double fdGetTimeStep(BODY *body, CONTROL *control, SYSTEM *system,
   int iBody, iVar, iEqn; // Dummy counting variables
   EVOLVE
   integr; // Dummy EVOLVE struct so we don't have to dereference control a lot
-  double dVarNow, dMinNow, dMin = dHUGE,
-                           dVarTotal; // Intermediate storage variables
+  double dVarNow, dMinNow, dMin = dHUGE; // Intermediate storage variables
 
   integr = control->Evolve;
 
@@ -172,19 +171,12 @@ double fdGetTimeStep(BODY *body, CONTROL *control, SYSTEM *system,
           if (control->Evolve.bFirstStep) {
             dMin                       = integr.dTimeStep;
             control->Evolve.bFirstStep = 0;
-          } else {
-            /* Sum over all equations giving new value of the variable */
-            dVarTotal = 0.;
-            for (iEqn = 0; iEqn < update[iBody].iNumEqns[iVar]; iEqn++) {
-              dVarTotal += update[iBody].daDerivProc[iVar][iEqn];
-            }
-            // Prevent division by zero
-            if (dVarNow != dVarTotal) {
-              dMinNow =
-                    fabs(dVarNow / ((dVarNow - dVarTotal) / integr.dTimeStep));
-              if (dMinNow < dMin) {
-                dMin = dMinNow;
-              }
+          } else if (integr.daExplicitRate[iBody][iVar] != 0) {
+            /* The rate at which the variable changed over the last step
+               (fvUpdateExplicitVariables) */
+            dMinNow = fabs(dVarNow / integr.daExplicitRate[iBody][iVar]);
+            if (dMinNow < dMin) {
+              dMin = dMinNow;
             }
           }
           /* Equations that are integrated in the matrix but are NOT allowed to
@@ -214,7 +206,6 @@ double fdGetTimeStep(BODY *body, CONTROL *control, SYSTEM *system,
             explicitly as a function of age and is a sinusoidal quantity
             (e.g. h,k,p,q in DistOrb) */
         } else if (update[iBody].iaType[iVar][0] == 3) {
-          dVarNow = *update[iBody].pdVar[iVar];
           for (iEqn = 0; iEqn < update[iBody].iNumEqns[iVar]; iEqn++) {
             update[iBody].daDerivProc[iVar][iEqn] = fnUpdate[iBody][iVar][iEqn](
                   body, system, update[iBody].iaBody[iVar][iEqn]);
@@ -222,18 +213,12 @@ double fdGetTimeStep(BODY *body, CONTROL *control, SYSTEM *system,
           if (control->Evolve.bFirstStep) {
             dMin                       = integr.dTimeStep;
             control->Evolve.bFirstStep = 0;
-          } else {
-            /* Sum over all equations giving new value of the variable */
-            dVarTotal = 0.;
-            for (iEqn = 0; iEqn < update[iBody].iNumEqns[iVar]; iEqn++) {
-              dVarTotal += update[iBody].daDerivProc[iVar][iEqn];
-            }
-            // Prevent division by zero
-            if (dVarNow != dVarTotal) {
-              dMinNow = fabs(1.0 / ((dVarNow - dVarTotal) / integr.dTimeStep));
-              if (dMinNow < dMin) {
-                dMin = dMinNow;
-              }
+          } else if (integr.daExplicitRate[iBody][iVar] != 0) {
+            /* The rate at which the variable changed over the last step
+               (fvUpdateExplicitVariables) */
+            dMinNow = fabs(1.0 / integr.daExplicitRate[iBody][iVar]);
+            if (dMinNow < dMin) {
+              dMin = dMinNow;
             }
           }
           /* The parameter is a "polar/sinusoidal quantity" and
@@ -384,6 +369,7 @@ void EulerStep(BODY *body, CONTROL *control, SYSTEM *system, UPDATE *update,
     *dDt = AssignDt(*dDt, (control->Io.dNextOutput - control->Evolve.dTime),
                     control->Evolve.dEta);
   }
+  control->Evolve.dCurrentDt = *dDt;
 
   for (iBody = 0; iBody < control->Evolve.iNumBodies; iBody++) {
     for (iVar = 0; iVar < update[iBody].iNumVars; iVar++) {
@@ -631,6 +617,59 @@ void RungeKutta4Step(BODY *body, CONTROL *control, SYSTEM *system,
   }
 }
 
+/**
+  Is the variable one that its module computes directly from the state, such
+  as a function of age (iaType 0, 3 and 10), rather than integrates?
+
+  @param update Update struct
+  @param iBody Index of body
+  @param iVar Index of the variable
+
+  @return 1 if explicit
+*/
+static int fbExplicitVariable(UPDATE *update, int iBody, int iVar) {
+  int iType = update[iBody].iaType[iVar][0];
+
+  return iType == 0 || iType == 3 || iType == 10;
+}
+
+/**
+  Set every explicit variable to its value at the end of the step just taken,
+  and record the rate at which it changed over the step, which chooses the
+  next step (fdGetTimeStep). The integrators carry an explicit variable
+  through a step at its value at the step's start, because the age advances
+  only once the step is done.
+
+  @param body Body struct, with the age at the end of the step
+  @param control Control struct
+  @param system System struct
+  @param update Update struct
+  @param fnUpdate Functions that give the variables
+  @param dDt Length of the step [s]
+*/
+static void fvUpdateExplicitVariables(BODY *body, CONTROL *control,
+                                      SYSTEM *system, UPDATE *update,
+                                      fnUpdateVariable ***fnUpdate,
+                                      double dDt) {
+  int iBody, iVar, iEqn;
+  double dValue;
+
+  for (iBody = 0; iBody < control->Evolve.iNumBodies; iBody++) {
+    for (iVar = 0; iVar < update[iBody].iNumVars; iVar++) {
+      if (fbExplicitVariable(update, iBody, iVar)) {
+        dValue = 0;
+        for (iEqn = 0; iEqn < update[iBody].iNumEqns[iVar]; iEqn++) {
+          dValue += fnUpdate[iBody][iVar][iEqn](
+                body, system, update[iBody].iaBody[iVar][iEqn]);
+        }
+        control->Evolve.daExplicitRate[iBody][iVar] =
+              (dValue - *(update[iBody].pdVar[iVar])) / dDt;
+        *(update[iBody].pdVar[iVar]) = dValue;
+      }
+    }
+  }
+}
+
 /*
  * Evolution Subroutine
  */
@@ -718,6 +757,7 @@ void Evolve(BODY *body, CONTROL *control, FILES *files, MODULE *module,
 
     control->Evolve.dTime += dDt;
     control->Evolve.iStepsSinceLastOutput++;
+    fvUpdateExplicitVariables(body, control, system, update, fnUpdate, dDt);
 
     /* Time for Output? */
     if (control->Evolve.dTime >= control->Io.dNextOutput) {

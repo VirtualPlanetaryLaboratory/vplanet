@@ -1326,7 +1326,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.bondi.LostEnergy": {
-            "value": 3.022858e31,
+            "value": 3.011382e+31,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
@@ -1386,7 +1386,7 @@ from benchmark import Benchmark, benchmark
             "unit": 1 / u.sec,
             "rtol": 1e-4,
         },
-        "log.final.bondi.LockTime": {"value": 4.919130e12, "unit": u.sec, "rtol": 1e-4},
+        "log.final.bondi.LockTime": {"value": 4.919772e+12, "unit": u.sec, "rtol": 1e-4},
         "log.final.bondi.BodyDsemiDtEqtide": {"value": -1.000000, "rtol": 1e-4},
         "log.final.bondi.BodyDeccDt": {"value": -1.000000, "rtol": 1e-4},
         "log.final.bondi.DOblDtEqtide": {

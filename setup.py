@@ -20,6 +20,7 @@ class BuildExt(build_ext):
                 ext.extra_compile_args = ["/EHsc"]
             else:
                 ext.extra_compile_args = [
+                    "-ffp-contract=off",
                     "-Wno-unused-variable",
                     "-Wno-missing-braces",
                     "-Wno-strict-prototypes",

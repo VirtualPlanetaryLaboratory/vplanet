@@ -15,7 +15,7 @@ import vplanet
 path = pathlib.Path(__file__).parents[0].absolute()
 sys.path.insert(1, str(path.parents[0]))
 
-output = vplanet.run(units = False)
+output = vplanet.run(path / "vpl.in", units=False)
 
 # Plot!
 fig = plt.figure(figsize=(8.5, 6))

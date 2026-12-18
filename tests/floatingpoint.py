@@ -3,7 +3,8 @@ operation, overflow and division by zero on x86-64) and report the tests whose s
 
 Usage: python floatingpoint.py   (from the tests directory)
 A trapped exception kills vplanet with SIGFPE. When gdb is available, the failing test is rerun under gdb and the
-backtrace, which names the source line of the exception, is printed.
+backtrace, which names the source line of the exception, is printed with the SSE status register, whose flags
+(IE invalid, ZE divide-by-zero, OE overflow) name the exception.
 """
 import os
 import shutil
@@ -50,10 +51,11 @@ def fnPrintBacktrace(sTestDir):
     if shutil.which("gdb") is None:
         print("    (install gdb to see where the exception occurred)")
         return
-    listCommand = ["gdb", "-batch", "-ex", "run", "-ex", "bt", "--args", sBinary, "vpl.in"]
+    listCommand = ["gdb", "-batch", "-ex", "run", "-ex", "bt", "-ex", "info registers mxcsr", "--args", sBinary,
+                   "vpl.in"]
     processGdb = subprocess.run(listCommand, cwd=os.path.join(sTestsDir, sTestDir), capture_output=True, text=True)
     for sLine in processGdb.stdout.splitlines():
-        if sLine.startswith("#") or "SIGFPE" in sLine:
+        if sLine.startswith("#") or "SIGFPE" in sLine or sLine.startswith("mxcsr"):
             print("    " + sLine)
 
 

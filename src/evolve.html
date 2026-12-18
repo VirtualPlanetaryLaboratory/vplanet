@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="body" href="body.html" />
-    <link rel="prev" title="options" href="options.html" /> 
+    <link rel="next" title="spinbody" href="spinbody.html" />
+    <link rel="prev" title="eqtide" href="eqtide.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,15 +51,15 @@
 <li class="toctree-l1"><a class="reference internal" href="../help.html">Options and Outputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../src.html">C API</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
-<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
 <li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
-<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">evolve</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#evolve-c">evolve.c</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#c.NUM_THREADS"><code class="docutils literal notranslate"><span class="pre">NUM_THREADS</span></code></a></li>
@@ -73,7 +73,10 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv413fdGetTimeStepP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariable"><code class="docutils literal notranslate"><span class="pre">fdGetTimeStep()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv415fdGetUpdateInfoP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariable"><code class="docutils literal notranslate"><span class="pre">fdGetUpdateInfo()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv49EulerStepP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariablePdi"><code class="docutils literal notranslate"><span class="pre">EulerStep()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv418fbExplicitVariableP6UPDATEii"><code class="docutils literal notranslate"><span class="pre">fbExplicitVariable()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv422fvMoveCopyToSubstepAgeP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabledi"><code class="docutils literal notranslate"><span class="pre">fvMoveCopyToSubstepAge()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv415RungeKutta4StepP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariablePdi"><code class="docutils literal notranslate"><span class="pre">RungeKutta4Step()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv425fvUpdateExplicitVariablesP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabled"><code class="docutils literal notranslate"><span class="pre">fvUpdateExplicitVariables()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv46EvolveP4BODYP7CONTROLP5FILESP6MODULEP6OUTPUTP6SYSTEMP6UPDATEPPP16fnUpdateVariableP13fnWriteOutput11fnIntegrate"><code class="docutils literal notranslate"><span class="pre">Evolve()</span></code></a></li>
 </ul>
 </li>
@@ -87,20 +90,20 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
-<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
-<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
-<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
-<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
-<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
 <li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
 <li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../vplot.html">VPLOT</a></li>
@@ -218,9 +221,64 @@
 <dd></dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv418fbExplicitVariableP6UPDATEii">
+<span id="_CPPv318fbExplicitVariableP6UPDATEii"></span><span id="_CPPv218fbExplicitVariableP6UPDATEii"></span><span id="fbExplicitVariable__UPDATEP.i.i"></span><span class="target" id="evolve_8c_1a1a184b7d7415618780a0fdd176e347c7"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fbExplicitVariable</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv46UPDATE" title="UPDATE"><span class="n"><span class="pre">UPDATE</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">update</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iVar</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418fbExplicitVariableP6UPDATEii" title="Link to this definition"></a><br /></dt>
+<dd><p>Is the variable one that its module computes directly from the state, such as a function of age (iaType 0, 3 and 10), rather than integrates?</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>update</strong> – Update struct </p></li>
+<li><p><strong>iBody</strong> – Index of body </p></li>
+<li><p><strong>iVar</strong> – Index of the variable</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>1 if explicit </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv422fvMoveCopyToSubstepAgeP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabledi">
+<span id="_CPPv322fvMoveCopyToSubstepAgeP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabledi"></span><span id="_CPPv222fvMoveCopyToSubstepAgeP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabledi"></span><span id="fvMoveCopyToSubstepAge__BODYP.CONTROLP.SYSTEMP.UPDATEP.fnUpdateVariablePPP.double.i"></span><span class="target" id="evolve_8c_1aab219c60601d8d3df2cffad7e4519f49"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fvMoveCopyToSubstepAge</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46UPDATE" title="UPDATE"><span class="n"><span class="pre">UPDATE</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">update</span></span>, <a class="reference internal" href="vplanet.html#_CPPv416fnUpdateVariable" title="fnUpdateVariable"><span class="n"><span class="pre">fnUpdateVariable</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fnUpdate</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dOffset</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iDir</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv422fvMoveCopyToSubstepAgeP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabledi" title="Link to this definition"></a><br /></dt>
+<dd><p>Move the Runge-Kutta copy of the bodies to the age dOffset after the step’s start, and give its explicit variables their values at that age, so that the derivatives at a substep see the age-dependent quantities, such as a stellar track’s radius, at the substep’s time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body</strong> – Body struct at the step’s start </p></li>
+<li><p><strong>control</strong> – Control struct, whose tmpBody and tmpUpdate are the copy </p></li>
+<li><p><strong>system</strong> – System struct </p></li>
+<li><p><strong>update</strong> – Update struct of the bodies </p></li>
+<li><p><strong>fnUpdate</strong> – Functions that give the variables </p></li>
+<li><p><strong>dOffset</strong> – Time since the step’s start [s] </p></li>
+<li><p><strong>iDir</strong> – Direction of integration </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv415RungeKutta4StepP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariablePdi">
 <span id="_CPPv315RungeKutta4StepP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariablePdi"></span><span id="_CPPv215RungeKutta4StepP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariablePdi"></span><span id="RungeKutta4Step__BODYP.CONTROLP.SYSTEMP.UPDATEP.fnUpdateVariablePPP.doubleP.i"></span><span class="target" id="evolve_8c_1a985265ec2d18e36f2ca28669ebf0b8a0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RungeKutta4Step</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46UPDATE" title="UPDATE"><span class="n"><span class="pre">UPDATE</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">update</span></span>, <a class="reference internal" href="vplanet.html#_CPPv416fnUpdateVariable" title="fnUpdateVariable"><span class="n"><span class="pre">fnUpdateVariable</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fnUpdate</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dDt</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iDir</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415RungeKutta4StepP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariablePdi" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425fvUpdateExplicitVariablesP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabled">
+<span id="_CPPv325fvUpdateExplicitVariablesP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabled"></span><span id="_CPPv225fvUpdateExplicitVariablesP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabled"></span><span id="fvUpdateExplicitVariables__BODYP.CONTROLP.SYSTEMP.UPDATEP.fnUpdateVariablePPP.double"></span><span class="target" id="evolve_8c_1a522d21111008aad6bde40aada7b9e469"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fvUpdateExplicitVariables</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46SYSTEM" title="SYSTEM"><span class="n"><span class="pre">SYSTEM</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">system</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46UPDATE" title="UPDATE"><span class="n"><span class="pre">UPDATE</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">update</span></span>, <a class="reference internal" href="vplanet.html#_CPPv416fnUpdateVariable" title="fnUpdateVariable"><span class="n"><span class="pre">fnUpdateVariable</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">fnUpdate</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dDt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425fvUpdateExplicitVariablesP4BODYP7CONTROLP6SYSTEMP6UPDATEPPP16fnUpdateVariabled" title="Link to this definition"></a><br /></dt>
+<dd><p>Set every explicit variable to its value at the end of the step just taken, and record the rate at which it changed over the step, which chooses the next step (fdGetTimeStep). The integrators carry an explicit variable through a step at its value at the step’s start, because the age advances only once the step is done.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body</strong> – Body struct, with the age at the end of the step </p></li>
+<li><p><strong>control</strong> – Control struct </p></li>
+<li><p><strong>system</strong> – System struct </p></li>
+<li><p><strong>update</strong> – Update struct </p></li>
+<li><p><strong>fnUpdate</strong> – Functions that give the variables </p></li>
+<li><p><strong>dDt</strong> – Length of the step [s] </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv46EvolveP4BODYP7CONTROLP5FILESP6MODULEP6OUTPUTP6SYSTEMP6UPDATEPPP16fnUpdateVariableP13fnWriteOutput11fnIntegrate">
@@ -274,8 +332,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="options.html" class="btn btn-neutral float-left" title="options" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="body.html" class="btn btn-neutral float-right" title="body" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="eqtide.html" class="btn btn-neutral float-left" title="eqtide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="spinbody.html" class="btn btn-neutral float-right" title="spinbody" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

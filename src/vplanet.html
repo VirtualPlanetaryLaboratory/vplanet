@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="eqtide" href="eqtide.html" />
-    <link rel="prev" title="output" href="output.html" /> 
+    <link rel="next" title="atmesc" href="atmesc.html" />
+    <link rel="prev" title="galhabit" href="galhabit.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,21 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../help.html">Options and Outputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../src.html">C API</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
-<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
-<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
-<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
-<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
-<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
-<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">vplanet</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#vplanet-c">vplanet.c</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv49main_impliA_Pc"><code class="docutils literal notranslate"><span class="pre">main_impl()</span></code></a></li>
@@ -1457,6 +1443,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6EVOLVE10iNumBodiesE"><code class="docutils literal notranslate"><span class="pre">iNumBodies</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6EVOLVE8iOneStepE"><code class="docutils literal notranslate"><span class="pre">iOneStep</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6EVOLVE10dCurrentDtE"><code class="docutils literal notranslate"><span class="pre">dCurrentDt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6EVOLVE14daExplicitRateE"><code class="docutils literal notranslate"><span class="pre">daExplicitRate</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6EVOLVE7tmpBodyE"><code class="docutils literal notranslate"><span class="pre">tmpBody</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6EVOLVE9tmpUpdateE"><code class="docutils literal notranslate"><span class="pre">tmpUpdate</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N6EVOLVE7daDerivE"><code class="docutils literal notranslate"><span class="pre">daDeriv</span></code></a></li>
@@ -1649,14 +1636,28 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
 <li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../vplot.html">VPLOT</a></li>
@@ -9686,6 +9687,12 @@
 </dd></dl>
 
 <dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N6EVOLVE14daExplicitRateE">
+<span id="_CPPv3N6EVOLVE14daExplicitRateE"></span><span id="_CPPv2N6EVOLVE14daExplicitRateE"></span><span id="EVOLVE::daExplicitRate__doublePP"></span><span class="target" id="struct_e_v_o_l_v_e_1a39ec2195d450a2b6dab2f88cccbb4a21"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">daExplicitRate</span></span></span><a class="headerlink" href="#_CPPv4N6EVOLVE14daExplicitRateE" title="Link to this definition"></a><br /></dt>
+<dd><p>Rate at which each explicit variable changed over the last step, per body and variable </p>
+</dd></dl>
+
+<dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N6EVOLVE7tmpBodyE">
 <span id="_CPPv3N6EVOLVE7tmpBodyE"></span><span id="_CPPv2N6EVOLVE7tmpBodyE"></span><span id="EVOLVE::tmpBody__BODYP"></span><span class="target" id="struct_e_v_o_l_v_e_1a70fd04796e33a379267dd079e657195f"></span><a class="reference internal" href="#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">tmpBody</span></span></span><a class="headerlink" href="#_CPPv4N6EVOLVE7tmpBodyE" title="Link to this definition"></a><br /></dt>
 <dd><p>Temporary <a class="reference internal" href="#struct_b_o_d_y"><span class="std std-ref">BODY</span></a> struct </p>
@@ -10838,8 +10845,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="output.html" class="btn btn-neutral float-left" title="output" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="eqtide.html" class="btn btn-neutral float-right" title="eqtide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="galhabit.html" class="btn btn-neutral float-left" title="galhabit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="atmesc.html" class="btn btn-neutral float-right" title="atmesc" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

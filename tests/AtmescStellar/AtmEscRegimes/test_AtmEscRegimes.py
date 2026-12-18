@@ -157,7 +157,7 @@ import astropy.units as u
        "log.final.star.CriticalSemiMajorAxis": {"value": -1.000000, "unit": u.m, "rtol": 1e-4}, 
        "log.final.star.LXUVTot": {"value": 6.948891e+23, "unit": u.kg / u.sec ** 3, "rtol": 1e-4}, 
        "log.final.star.LostEnergy": {"value": 2.887849e+39, "unit": u.Joule, "rtol": 1e-4}, 
-       "log.final.star.LostAngMom": {"value": 8.445465e+40, "unit": (u.kg * u.m ** 2) / u.sec, "rtol": 1e-4}, 
+       "log.final.star.LostAngMom": {"value": 8.44336e+40, "unit": (u.kg * u.m ** 2) / u.sec, "rtol": 1e-4}, 
        "log.final.star.Luminosity": {"value": 6.948891e+26, "unit": u.W, "rtol": 1e-4}, 
        "log.final.star.LXUVStellar": {"value": 6.948891e+23, "unit": u.W, "rtol": 1e-4}, 
        "log.final.star.Temperature": {"value": 4373.437515, "unit": u.K, "rtol": 1e-4}, 

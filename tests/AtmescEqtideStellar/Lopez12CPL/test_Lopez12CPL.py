@@ -1326,7 +1326,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.bondi.LostEnergy": {
-            "value": 3.011382e+31,
+            "value": 3.007344e+31,
             "unit": u.Joule,
             "rtol": 1e-4,
         },

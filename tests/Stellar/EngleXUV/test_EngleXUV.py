@@ -20,17 +20,17 @@ from benchmark import Benchmark, benchmark
         "log.initial.star.LXUVStellar": {"value": 4.906221e-6, "unit": u.LSUN},
         "log.initial.star.LXUVTot": {"value": 4.906221e-6, "unit": u.LSUN},
         "log.initial.star.Temperature": {"value": 3212.579977, "unit": u.K},
-        "log.final.system.Age": {"value": 3.127153e+17, "unit": u.sec},
+        "log.final.system.Age": {"value": 3.127608e+17, "unit": u.sec},
         "log.final.system.TotAngMom": {
-            "value": 8.932856e+38,
+            "value": 8.930704e+38,
             "unit": (u.kg * u.m**2) / u.sec,
         },
-        "log.final.system.TotEnergy": {"value": -3.698552e+40, "unit": u.Joule},
+        "log.final.system.TotEnergy": {"value": -3.699034e+40, "unit": u.Joule},
         "log.final.star.Luminosity": {"value": 0.003957, "unit": u.LSUN},
         "log.final.star.LXUVStellar": {"value": 2.529287e-7, "unit": u.LSUN},
         "log.final.star.LXUVTot": {"value": 2.529287e-7, "unit": u.LSUN},
         "log.final.star.Temperature": {"value": 3219.534123, "unit": u.K},
-        "log.final.star.RotPer": {"value": 11940380., "unit": u.sec},
+        "log.final.star.RotPer": {"value": 11943100., "unit": u.sec},
     }
 )
 class Test_EngleXUV(Benchmark):

@@ -267,7 +267,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.system.KinEnergy": {
-            "value": 1.490798e+38,
+            "value": 1.491091e+38,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
@@ -289,7 +289,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.primary.RotKinEnergy": {
-            "value": 1.490798e+38,
+            "value": 1.491091e+38,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
@@ -311,7 +311,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.primary.SurfEnFluxTotal": {
-            "value": 213501.7,
+            "value": 213918.5,
             "unit": u.W / u.m**2,
             "rtol": 1e-4,
         },
@@ -397,7 +397,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.primary.TotOrbEnergy": {
-            "value": -1.529178e40,
+            "value": -1.529402e+40,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
@@ -450,7 +450,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.primary.EqRotPerCont": {
-            "value": 3.031466e05,
+            "value": 303080.3,
             "unit": u.sec,
             "rtol": 1e-4,
         },
@@ -478,12 +478,12 @@ from benchmark import Benchmark, benchmark
         "log.final.primary.EnvK2": {"value": 0.010000, "rtol": 1e-4},
         "log.final.primary.OblTimeEqtide": {"value": -1.000000, "rtol": 1e-4},
         "log.final.primary.PowerEqtide": {
-            "value": 4.779295e+24,
+            "value": 4.788626e+24,
             "unit": u.W,
             "rtol": 1e-4,
         },
         "log.final.primary.SurfEnFluxEqtide": {
-            "value": 213501.7,
+            "value": 213918.5,
             "unit": u.kg / u.sec**3,
             "rtol": 1e-4,
         },
@@ -503,7 +503,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.primary.LXUVFrac": {"value": 0.001000, "rtol": 1e-4},
-        "log.final.primary.RossbyNumber": {"value": 0.105783, "rtol": 1e-4},
+        "log.final.primary.RossbyNumber": {"value": 0.105772, "rtol": 1e-4},
         "log.final.primary.DRotPerDtStellar": {"value": -3.122954e-09, "rtol": 1e-4},
         "log.final.secondary.Mass": {"value": 1.988416e30, "unit": u.kg, "rtol": 1e-4},
         "log.final.secondary.Obliquity": {
@@ -527,7 +527,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.RotKinEnergy": {
-            "value": 1.490798e+38,
+            "value": 1.491091e+38,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
@@ -549,7 +549,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.SurfEnFluxTotal": {
-            "value": 213501.7,
+            "value": 213918.5,
             "unit": u.W / u.m**2,
             "rtol": 1e-4,
         },
@@ -591,14 +591,14 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.Instellation": {
-            "value": 487575.4,
+            "value": 487640.1,
             "unit": u.kg / u.sec**3,
             "rtol": 1e-4,
         },
-        "log.final.secondary.KEcc": {"value": 0.04545, "rtol": 1e-4},
-        "log.final.secondary.Eccentricity": {"value": 0.04545, "rtol": 1e-4},
+        "log.final.secondary.KEcc": {"value": 0.045483, "rtol": 1e-4},
+        "log.final.secondary.Eccentricity": {"value": 0.045483, "rtol": 1e-4},
         "log.final.secondary.OrbEnergy": {
-            "value": -1.529178e40,
+            "value": -1.529402e+40,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
@@ -613,7 +613,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.SemiMajorAxis": {
-            "value": 0.057677,
+            "value": 0.057669,
             "unit": u.au,
             "rtol": 1e-4,
         },
@@ -635,12 +635,12 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.TotOrbEnergy": {
-            "value": -1.529178e40,
+            "value": -1.529402e+40,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
         "log.final.secondary.OrbPotEnergy": {
-            "value": -3.058356e40,
+            "value": -3.058804e+40,
             "unit": u.Joule,
             "rtol": 1e-4,
         },
@@ -744,7 +744,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.EqRotPerCont": {
-            "value": 3.031466e05,
+            "value": 303080.3,
             "unit": u.sec,
             "rtol": 1e-4,
         },
@@ -754,7 +754,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.EqTidePower": {
-            "value": 3.002202e+24,
+            "value": 3.00821e+24,
             "unit": 1 / u.sec,
             "rtol": 1e-4,
         },
@@ -780,12 +780,12 @@ from benchmark import Benchmark, benchmark
         "log.final.secondary.EnvK2": {"value": 0.010000, "rtol": 1e-4},
         "log.final.secondary.OblTimeEqtide": {"value": -1.000000, "rtol": 1e-4},
         "log.final.secondary.PowerEqtide": {
-            "value": 4.779295e+24,
+            "value": 4.788626e+24,
             "unit": u.W,
             "rtol": 1e-4,
         },
         "log.final.secondary.SurfEnFluxEqtide": {
-            "value": 213501.7,
+            "value": 213918.5,
             "unit": u.kg / u.sec**3,
             "rtol": 1e-4,
         },
@@ -805,7 +805,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.secondary.LXUVFrac": {"value": 0.001000, "rtol": 1e-4},
-        "log.final.secondary.RossbyNumber": {"value": 0.105783, "rtol": 1e-4},
+        "log.final.secondary.RossbyNumber": {"value": 0.105772, "rtol": 1e-4},
         "log.final.secondary.DRotPerDtStellar": {"value": -3.122954e-09, "rtol": 1e-4},
     }
 )

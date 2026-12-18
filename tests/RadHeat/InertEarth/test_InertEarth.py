@@ -41,13 +41,13 @@ import astropy.units as u
        "log.final.system.TotEnergy": {"value": -2.237790e+32, "unit": u.Joule}, 
        "log.final.system.PotEnergy": {"value": -2.239397e+32, "unit": u.Joule}, 
        "log.final.system.KinEnergy": {"value": 1.606047e+29, "unit": u.Joule}, 
-       "log.final.system.DeltaTime": {"value": 2.874680e+14, "unit": u.sec}, 
+       "log.final.system.DeltaTime": {"value": 3.198405e+14, "unit": u.sec}, 
        "log.final.earth.Mass": {"value": 5.972186e+24, "unit": u.kg}, 
        "log.final.earth.Radius": {"value": 6.378100e+06, "unit": u.m}, 
        "log.final.earth.RadGyra": {"value": 0.500000}, 
        "log.final.earth.BodyType": {"value": 0.000000}, 
        "log.final.earth.Density": {"value": 5495.038549, "unit": u.kg / u.m ** 3}, 
-       "log.final.earth.SurfEnFluxTotal": {"value": 0.047491, "unit": u.kg / u.sec ** 3}, 
+       "log.final.earth.SurfEnFluxTotal": {"value": 0.047492, "unit": u.kg / u.sec ** 3}, 
        "log.final.earth.HZLimitDryRunaway": {"value": -1.000000, "unit": u.m}, 
        "log.final.earth.HZLimRecVenus": {"value": -1.000000, "unit": u.m}, 
        "log.final.earth.HZLimRunaway": {"value": -1.000000, "unit": u.m}, 
@@ -65,8 +65,8 @@ import astropy.units as u
        "log.final.earth.RadPowerMan": {"value": 14.306031, "unit": u.TW}, 
        "log.final.earth.RadPowerCore": {"value": 3.030301, "unit": u.TW}, 
        "log.final.earth.RadPowerCrust": {"value": 6.926660, "unit": u.TW}, 
-       "log.final.earth.RadPowerTotal": {"value": 24.277332, "unit": u.TW}, 
-       "log.final.earth.SurfEnFluxRadTotal": {"value": 0.047491, "unit": u.kg / u.sec ** 3}, 
+       "log.final.earth.RadPowerTotal": {"value": 24.278154, "unit": u.TW}, 
+       "log.final.earth.SurfEnFluxRadTotal": {"value": 0.047492, "unit": u.kg / u.sec ** 3}, 
    } 
 )
 class Test_InertEarth(Benchmark): 

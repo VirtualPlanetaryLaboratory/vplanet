@@ -386,6 +386,61 @@ void EulerStep(BODY *body, CONTROL *control, SYSTEM *system, UPDATE *update,
   }
 }
 
+/**
+  Is the variable one that its module computes directly from the state, such
+  as a function of age (iaType 0, 3 and 10), rather than integrates?
+
+  @param update Update struct
+  @param iBody Index of body
+  @param iVar Index of the variable
+
+  @return 1 if explicit
+*/
+static int fbExplicitVariable(UPDATE *update, int iBody, int iVar) {
+  int iType = update[iBody].iaType[iVar][0];
+
+  return iType == 0 || iType == 3 || iType == 10;
+}
+
+/**
+  Move the Runge-Kutta copy of the bodies to the age dOffset after the step's
+  start, and give its explicit variables their values at that age, so that the
+  derivatives at a substep see the age-dependent quantities, such as a stellar
+  track's radius, at the substep's time.
+
+  @param body Body struct at the step's start
+  @param control Control struct, whose tmpBody and tmpUpdate are the copy
+  @param system System struct
+  @param update Update struct of the bodies
+  @param fnUpdate Functions that give the variables
+  @param dOffset Time since the step's start [s]
+  @param iDir Direction of integration
+*/
+static void fvMoveCopyToSubstepAge(BODY *body, CONTROL *control,
+                                   SYSTEM *system, UPDATE *update,
+                                   fnUpdateVariable ***fnUpdate,
+                                   double dOffset, int iDir) {
+  int iBody, iVar, iEqn;
+  double dValue;
+  EVOLVE *evolve = &control->Evolve;
+
+  for (iBody = 0; iBody < evolve->iNumBodies; iBody++) {
+    evolve->tmpBody[iBody].dAge = body[iBody].dAge + iDir * dOffset;
+  }
+  for (iBody = 0; iBody < evolve->iNumBodies; iBody++) {
+    for (iVar = 0; iVar < update[iBody].iNumVars; iVar++) {
+      if (fbExplicitVariable(update, iBody, iVar)) {
+        dValue = 0;
+        for (iEqn = 0; iEqn < update[iBody].iNumEqns[iVar]; iEqn++) {
+          dValue += fnUpdate[iBody][iVar][iEqn](
+                evolve->tmpBody, system, update[iBody].iaBody[iVar][iEqn]);
+        }
+        *(evolve->tmpUpdate[iBody].pdVar[iVar]) = dValue;
+      }
+    }
+  }
+}
+
 void RungeKutta4Step(BODY *body, CONTROL *control, SYSTEM *system,
                      UPDATE *update, fnUpdateVariable ***fnUpdate, double *dDt,
                      int iDir) {
@@ -459,6 +514,8 @@ void RungeKutta4Step(BODY *body, CONTROL *control, SYSTEM *system,
   }
 
   /* First midpoint derivative.*/
+  fvMoveCopyToSubstepAge(body, control, system, update, fnUpdate, 0.5 * (*dDt),
+                         iDir);
   PropertiesAuxiliary(evolve->tmpBody, control, system, update);
 
   fdGetUpdateInfo(evolve->tmpBody, control, system, evolve->tmpUpdate,
@@ -507,6 +564,8 @@ void RungeKutta4Step(BODY *body, CONTROL *control, SYSTEM *system,
   }
 
   /* Second midpoint derivative */
+  fvMoveCopyToSubstepAge(body, control, system, update, fnUpdate, 0.5 * (*dDt),
+                         iDir);
   PropertiesAuxiliary(evolve->tmpBody, control, system, update);
 
   fdGetUpdateInfo(evolve->tmpBody, control, system, evolve->tmpUpdate,
@@ -555,6 +614,7 @@ void RungeKutta4Step(BODY *body, CONTROL *control, SYSTEM *system,
   }
 
   /* Full step derivative */
+  fvMoveCopyToSubstepAge(body, control, system, update, fnUpdate, *dDt, iDir);
   PropertiesAuxiliary(evolve->tmpBody, control, system, update);
 
   fdGetUpdateInfo(evolve->tmpBody, control, system, evolve->tmpUpdate,
@@ -615,22 +675,6 @@ void RungeKutta4Step(BODY *body, CONTROL *control, SYSTEM *system,
       }
     }
   }
-}
-
-/**
-  Is the variable one that its module computes directly from the state, such
-  as a function of age (iaType 0, 3 and 10), rather than integrates?
-
-  @param update Update struct
-  @param iBody Index of body
-  @param iVar Index of the variable
-
-  @return 1 if explicit
-*/
-static int fbExplicitVariable(UPDATE *update, int iBody, int iVar) {
-  int iType = update[iBody].iaType[iVar][0];
-
-  return iType == 0 || iType == 3 || iType == 10;
 }
 
 /**

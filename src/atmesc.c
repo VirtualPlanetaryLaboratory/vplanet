@@ -3108,6 +3108,7 @@ void WritePresXUV(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "Pa");
     //*dTmp /= fdUnitsPressure(units->iLength);
     // fsUnitsLength(units->iLength,cUnit);
   }
@@ -3189,6 +3190,7 @@ void WriteAtmGasConst(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "J/(kg*K)");
   }
 }
 

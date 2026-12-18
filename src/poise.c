@@ -2027,6 +2027,18 @@ void DampTemp(BODY *body, double dTGlobalTmp, int iBody) {
 }
 
 
+/* Meridional distance across the cell boundary iLat. At a pole it is
+   infinite, so no ice flows through the pole. */
+double fdLatitudeBoundarySpacing(BODY *body, int iBody, int iLat) {
+  double dSinLatitude = body[iBody].daXBoundary[iLat];
+
+  if (fabs(dSinLatitude) == 1.0) {
+    return HUGE_VAL;
+  }
+  return body[iBody].dRadius * body[iBody].dSeasDeltax /
+         sqrt(1.0 - dSinLatitude * dSinLatitude);
+}
+
 void InitializeClimateParams(BODY *body, int iBody, int iVerbose) {
   int iLat, jLat, count, iRun;
   double Toffset, dXBoundary, RunningMeanTmp;
@@ -2479,10 +2491,8 @@ void InitializeClimateParams(BODY *body, int iBody, int iVerbose) {
       }
 
       body[iBody].daXBoundary[iLat] = -1.0 + iLat * 2.0 / body[iBody].iNumLats;
-      body[iBody].daYBoundary[iLat] =
-            body[iBody].dRadius * body[iBody].dSeasDeltax /
-            sqrt(1.0 -
-                 body[iBody].daXBoundary[iLat] * body[iBody].daXBoundary[iLat]);
+      body[iBody].daYBoundary[iLat] = fdLatitudeBoundarySpacing(body, iBody,
+                                                                 iLat);
       if (body[iBody].bHadley) {
         // XXX not self-consistent with rotation rate!
         body[iBody].daDiffusionSea[iLat] +=
@@ -3335,6 +3345,7 @@ void WriteAreaIceCov(BODY *body, CONTROL *control, OUTPUT *output,
   //     *dTmp /= fdUnitsMass(units->iMass);
   //     fsUnitsMass(units->iMass,cUnit);
   //   }
+  fvFormattedString(cUnit, "");
 }
 
 void WriteIceBalanceTot(BODY *body, CONTROL *control, OUTPUT *output,
@@ -3816,6 +3827,7 @@ void WriteIceMass(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     fvFormattedString(cUnit, output->cNeg);
 
   } else {
+    fvFormattedString(cUnit, "kg/m^2");
     //*dTmp /= fdUnitsMass(units->iMass)/pow(fdUnitsLength(units->iLength),2);
     // fsUnitsEnergyFlux(units,cUnit);
   }
@@ -3873,6 +3885,7 @@ void WritePlanckBAvg(BODY *body, CONTROL *control, OUTPUT *output,
   //     *dTmp /= fdUnitsLength(units->iLength);
   //     fsUnitsLength(units->iLength,cUnit);
   //   }
+  fvFormattedString(cUnit, "W/m^2/K");
 }
 
 void WriteDIceMassDt(BODY *body, CONTROL *control, OUTPUT *output,
@@ -3911,6 +3924,7 @@ void WriteIceAccum(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
   //     *dTmp /= fdUnitsLength(units->iLength);
   //     fsUnitsLength(units->iLength,cUnit);
   //   }
+  fvFormattedString(cUnit, "m");
 }
 
 void WriteIceAblate(BODY *body, CONTROL *control, OUTPUT *output,
@@ -3930,6 +3944,7 @@ void WriteIceAblate(BODY *body, CONTROL *control, OUTPUT *output,
   //     *dTmp /= fdUnitsLength(units->iLength);
   //     fsUnitsLength(units->iLength,cUnit);
   //   }
+  fvFormattedString(cUnit, "m");
 }
 
 
@@ -3947,6 +3962,7 @@ void WriteDIceMassDtFlow(BODY *body, CONTROL *control, OUTPUT *output,
   if (output->bDoNeg[iBody]) {
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m/s");
     // *dTmp /= fdUnitsMass(units->iMass)/pow(fdUnitsLength(units->iLength),2);
     // fsUnitsEnergyFlux(units,cUnit);
   }

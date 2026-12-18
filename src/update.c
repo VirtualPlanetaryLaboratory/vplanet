@@ -265,6 +265,9 @@ void InitializeUpdate(BODY *body, CONTROL *control, MODULE *module,
               malloc(update[iBody].iNumVars * sizeof(double *));
       }
     }
+    /* No explicit variable has changed before the first step */
+    control->Evolve.daExplicitRate[iBody] =
+          calloc(update[iBody].iNumVars, sizeof(double));
 
 
     /* Now we malloc some pointers, and perform some initializations for the

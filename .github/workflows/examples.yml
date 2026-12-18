@@ -3,6 +3,7 @@ name: examples
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 jobs:
   examples:

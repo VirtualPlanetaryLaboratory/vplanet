@@ -258,6 +258,7 @@ void ForceBehaviorPoise(BODY *, MODULE *, EVOLVE *, IO *, SYSTEM *, UPDATE *,
 void fvAlbedoAnnual(BODY *, int);
 void fvAlbedoSeasonal(BODY *, int, int);
 void fvAnnualInsolation(BODY *, int);
+double fdLatitudeBoundarySpacing(BODY *, int, int);
 double fdOLRdTwk97(BODY *, int, int, int);
 double fdOLRwk97(BODY *, int, int, int);
 double fdOLRdThm16(BODY *, int, int, int);

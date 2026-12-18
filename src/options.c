@@ -2913,10 +2913,10 @@ void fvAssignOutputData(FILES *files, OUTPUT *output, char **saOutput,
                         int iFile) {
   int iArg;
 
+  *iNumOut = iNumArgs;
   for (iArg = 0; iArg < iNumArgs; iArg++) {
     saOutput[iArg] = NULL;
     fvFormattedString(&saOutput[iArg], output[iaMatch[iArg]].cName);
-    *iNumOut = iNumArgs;
     if (baNeg[iArg]) {
       output[iaMatch[iArg]].bDoNeg[iFile - 1] = 1;
     } else {

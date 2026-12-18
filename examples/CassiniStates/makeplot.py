@@ -57,7 +57,7 @@ p = np.sin(out.b.Inc / 2 * np.pi / 180) * np.sin(out.b.LongA * np.pi / 180)
 q = np.sin(out.b.Inc / 2 * np.pi / 180) * np.cos(out.b.LongA * np.pi / 180)
 pq = q + 1j * p
 f, pow = sig.periodogram(pq, fs=1 / out.b.Time[1])
-g = f[np.where(np.abs(pow) == np.max(np.abs(pow)))[0]] * 360
+g = f[np.argmax(np.abs(pow))] * 360
 eps = -g / alpha
 
 X = np.linspace(-0.99, 0.99, 250)

@@ -8,7 +8,6 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 import vplot
-from scipy.interpolate import interp2d
 from tqdm import tqdm
 
 import vplanet

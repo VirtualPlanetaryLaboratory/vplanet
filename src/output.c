@@ -105,12 +105,14 @@ void WriteDeltaTime(BODY *body, CONTROL *control, OUTPUT *output,
                     double *dTmp, char **cUnit) {
 
   if (control->Evolve.bVarDt) {
-    if (control->Evolve.dTime > 0) {
+    if (control->Evolve.dTime > 0 &&
+        control->Evolve.iStepsSinceLastOutput > 0) {
       *dTmp = control->Io.dOutputTime / control->Evolve.iStepsSinceLastOutput;
     } else {
       if (control->Io.iVerbose >= VERBINPUT && !control->Io.bDeltaTimeMessage) {
-        fprintf(stderr, "INFO: DeltaTime output for first step is defined to "
-                        "be 0 when bVarDt = 1.\n");
+        fprintf(stderr, "INFO: DeltaTime output is defined to be 0 when no "
+                        "step has finished since the last output and "
+                        "bVarDt = 1.\n");
         control->Io.bDeltaTimeMessage = 1;
       }
       *dTmp = 0;
@@ -204,165 +206,62 @@ void WriteHZLimitDryRunaway(BODY *body, CONTROL *control, OUTPUT *output,
   }
 }
 
+/* Kopparapu et al. (2013) habitable-zone limit iLimit: 0 recent Venus,
+   1 runaway greenhouse, 2 moist greenhouse, 3 maximum greenhouse, 4 early
+   Mars. Without a star inside the body's orbit the limit is written as -1. */
+void fvWriteHabitableZoneLimit(BODY *body, CONTROL *control, OUTPUT *output,
+                               UNITS *units, int iBody, int iLimit,
+                               double *dTmp, char **cUnit) {
+  double daHZLimits[6] = {0};
+
+  fdHabitableZoneKopparapu2013(body, control->Evolve.iNumBodies, daHZLimits);
+  if (output->bDoNeg[iBody]) {
+    fvFormattedString(cUnit, output->cNeg);
+  } else {
+    fsUnitsLength(units->iLength, cUnit);
+  }
+  if (daHZLimits[0] <= 0) {
+    *dTmp = -1;
+  } else if (output->bDoNeg[iBody]) {
+    *dTmp = daHZLimits[iLimit] * output->dNeg;
+  } else {
+    *dTmp = daHZLimits[iLimit] / fdUnitsLength(units->iLength);
+  }
+}
+
 void WriteHZLimitRecentVenus(BODY *body, CONTROL *control, OUTPUT *output,
                              SYSTEM *system, UNITS *units, UPDATE *update,
                              int iBody, double *dTmp, char **cUnit) {
-  int iLim;
-  double *daHZLimits; // Array of HZ limits
-
-  /*  for (iLim=0;iLim<6;iLim++) {
-    daHZLimits[iLim] = 0;
-  }
-  */
-  daHZLimits = malloc(6 * sizeof(double));
-  for (iLim = 0; iLim < 6; iLim++) {
-    daHZLimits[iLim] = 0;
-  }
-
-  // Get limits
-  fdHabitableZoneKopparapu2013(body, control->Evolve.iNumBodies, daHZLimits);
-
-
-  // RB: Make all these limits #define's, e.g. HZRECVENUS
-  if (daHZLimits[0] > 0) {
-    *dTmp = daHZLimits[0];
-  } else { // Means no stars inside body's orbit
-    *dTmp = -1;
-    free(daHZLimits);
-    return;
-  }
-
-  // Recent Venus limit is index 0
-  *dTmp = daHZLimits[0];
-  if (output->bDoNeg[iBody]) {
-    *dTmp *= output->dNeg;
-    fvFormattedString(cUnit, output->cNeg);
-  } else {
-    *dTmp /= fdUnitsLength(units->iLength);
-    fsUnitsLength(units->iLength, cUnit);
-  }
-  free(daHZLimits);
+  fvWriteHabitableZoneLimit(body, control, output, units, iBody, 0, dTmp,
+                            cUnit);
 }
 
 void WriteHZLimitRunawayGreenhouse(BODY *body, CONTROL *control, OUTPUT *output,
                                    SYSTEM *system, UNITS *units, UPDATE *update,
                                    int iBody, double *dTmp, char **cUnit) {
-
-  double *daHZLimits; // Array of HZ limits
-  daHZLimits = malloc(6 * sizeof(double));
-
-
-  // Get limits
-  fdHabitableZoneKopparapu2013(body, control->Evolve.iNumBodies, daHZLimits);
-
-  if (daHZLimits[0] > 0) {
-    *dTmp = daHZLimits[0];
-  } else { // Means no stars inside body's orbit
-    *dTmp = -1;
-    free(daHZLimits);
-    return;
-  }
-
-  // Runaway greenhouse limit is index 1
-  *dTmp = daHZLimits[1];
-  if (output->bDoNeg[iBody]) {
-    *dTmp *= output->dNeg;
-    fvFormattedString(cUnit, output->cNeg);
-  } else {
-    *dTmp /= fdUnitsLength(units->iLength);
-    fsUnitsLength(units->iLength, cUnit);
-  }
-  free(daHZLimits);
+  fvWriteHabitableZoneLimit(body, control, output, units, iBody, 1, dTmp,
+                            cUnit);
 }
 
 void WriteHZLimitMoistGreenhouse(BODY *body, CONTROL *control, OUTPUT *output,
                                  SYSTEM *system, UNITS *units, UPDATE *update,
                                  int iBody, double *dTmp, char **cUnit) {
-
-  double *daHZLimits; // Array of HZ limits
-  daHZLimits = malloc(6 * sizeof(double));
-
-  // Get limits
-  fdHabitableZoneKopparapu2013(body, control->Evolve.iNumBodies, daHZLimits);
-
-  if (daHZLimits[0] > 0) {
-    *dTmp = daHZLimits[0];
-  } else { // Means no stars inside body's orbit
-    *dTmp = -1;
-    free(daHZLimits);
-    return;
-  }
-
-  // Moist greenhouse limit is index 2
-  *dTmp = daHZLimits[2];
-  if (output->bDoNeg[iBody]) {
-    *dTmp *= output->dNeg;
-    fvFormattedString(cUnit, output->cNeg);
-  } else {
-    *dTmp /= fdUnitsLength(units->iLength);
-    fsUnitsLength(units->iLength, cUnit);
-  }
-  free(daHZLimits);
+  fvWriteHabitableZoneLimit(body, control, output, units, iBody, 2, dTmp,
+                            cUnit);
 }
 
 void WriteHZLimitMaxGreenhouse(BODY *body, CONTROL *control, OUTPUT *output,
                                SYSTEM *system, UNITS *units, UPDATE *update,
                                int iBody, double *dTmp, char **cUnit) {
-
-  double *daHZLimits; // Array of HZ limits
-  daHZLimits = malloc(6 * sizeof(double));
-
-  // Get limits
-  fdHabitableZoneKopparapu2013(body, control->Evolve.iNumBodies, daHZLimits);
-
-  if (daHZLimits[0] > 0) {
-    *dTmp = daHZLimits[0];
-  } else { // Means no stars inside body's orbit
-    *dTmp = -1;
-    free(daHZLimits);
-    return;
-  }
-
-  // Maximum greenhouse limit is index 3
-  *dTmp = daHZLimits[3];
-  if (output->bDoNeg[iBody]) {
-    *dTmp *= output->dNeg;
-    fvFormattedString(cUnit, output->cNeg);
-  } else {
-    *dTmp /= fdUnitsLength(units->iLength);
-    fsUnitsLength(units->iLength, cUnit);
-  }
-  free(daHZLimits);
+  fvWriteHabitableZoneLimit(body, control, output, units, iBody, 3, dTmp,
+                            cUnit);
 }
 
 void WriteHZLimitEarlyMars(BODY *body, CONTROL *control, OUTPUT *output,
                            SYSTEM *system, UNITS *units, UPDATE *update,
                            int iBody, double *dTmp, char **cUnit) {
-
-  double *daHZLimits; // Array of HZ limits
-  daHZLimits = malloc(6 * sizeof(double));
-
-  // Get limits
-  fdHabitableZoneKopparapu2013(body, control->Evolve.iNumBodies, daHZLimits);
-
-  if (daHZLimits[0] > 0) {
-    *dTmp = daHZLimits[0];
-  } else { // Means no stars inside body's orbit
-    *dTmp = -1;
-    free(daHZLimits);
-    return;
-  }
-
-  // Early Mars limit is index 4
-  *dTmp = daHZLimits[4];
-  if (output->bDoNeg[iBody]) {
-    *dTmp *= output->dNeg;
-    fvFormattedString(cUnit, output->cNeg);
-  } else {
-    *dTmp /= fdUnitsLength(units->iLength);
-    fsUnitsLength(units->iLength, cUnit);
-  }
-  free(daHZLimits);
+  fvWriteHabitableZoneLimit(body, control, output, units, iBody, 4, dTmp,
+                            cUnit);
 }
 
 /*

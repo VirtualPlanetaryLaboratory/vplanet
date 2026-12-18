@@ -4383,6 +4383,7 @@ void fvWrite232ThTimescale(BODY *body, CONTROL *control, OUTPUT *output,
                            SYSTEM *system, UNITS *units, UPDATE *update,
                            int iBody, double *dTmp, char **cUnit) {
   *dTmp = -1;
+  fvFormattedString(cUnit, "");
 }
 /**
    Write radiogenic 232Th mantle power.

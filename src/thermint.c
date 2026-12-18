@@ -2165,10 +2165,7 @@ void fvWriteTMan(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    /*      *dTmp /= fdUnitsTemp(body[iBody].dTman,0,units->iTemp);  //set
-    "iOldType" to 0, second input var, arbitarily.
-    fsUnitsTemp(units->iTemp,cUnit);
-      */
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2193,6 +2190,7 @@ void fvWriteTUMan(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2217,6 +2215,7 @@ void fvWriteTsolUMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2241,6 +2240,7 @@ void fvWriteTLMan(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2265,6 +2265,7 @@ void fvWriteTJumpUMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2289,6 +2290,7 @@ void fvWriteTJumpLMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2363,6 +2365,7 @@ void fvWriteTCMB(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2387,6 +2390,7 @@ void fvWriteTCore(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2545,6 +2549,7 @@ void fvWriteViscJumpMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "");
   }
 }
 /**
@@ -2568,6 +2573,7 @@ void fvWriteBLUMan(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m");
   }
 }
 /**
@@ -2591,6 +2597,7 @@ void fvWriteBLLMan(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m");
   }
 }
 /**
@@ -2614,6 +2621,7 @@ void fvWriteShmodUMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "Pa");
   }
 }
 /**
@@ -2733,6 +2741,7 @@ void fvWriteDepthMeltMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m");
   }
 }
 /**
@@ -2756,6 +2765,7 @@ void fvWriteTDepthMeltMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2779,6 +2789,7 @@ void fvWriteTJumpMeltMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -2802,6 +2813,7 @@ void fvWriteMeltMassFluxMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "kg/s");
   }
 }
 /**
@@ -2825,6 +2837,7 @@ void fvWriteRayleighMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "");
   }
 }
 /**
@@ -2874,6 +2887,7 @@ void fvWriteRIC(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m");
   }
 }
 /**
@@ -2897,6 +2911,7 @@ void fvWriteDRICDTCMB(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m/K");
   }
 }
 /**
@@ -2921,6 +2936,7 @@ void fvWriteChiOC(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "");
   }
 }
 /**
@@ -2944,6 +2960,7 @@ void fvWriteChiIC(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "");
   }
 }
 /**
@@ -2967,6 +2984,7 @@ void fvWriteMassOC(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "kg");
   }
 }
 /**
@@ -2990,6 +3008,7 @@ void fvWriteMassIC(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "kg");
   }
 }
 /**
@@ -3013,6 +3032,7 @@ void fvWriteMassChiOC(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "kg");
   }
 }
 /**
@@ -3036,6 +3056,7 @@ void fvWriteMassChiIC(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "kg");
   }
 }
 /**
@@ -3059,6 +3080,7 @@ void fvWriteDTChi(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 /**
@@ -3082,6 +3104,7 @@ void fvWriteThermConductOC(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W/m/K");
   }
 }
 /**
@@ -3105,6 +3128,7 @@ void fvWriteCoreBuoyTherm(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m^2/s^3");
   }
 }
 /**
@@ -3128,6 +3152,7 @@ void fvWriteCoreBuoyCompo(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m^2/s^3");
   }
 }
 /**
@@ -3151,6 +3176,7 @@ void fvWriteCoreBuoyTotal(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m^2/s^3");
   }
 }
 /**
@@ -3174,6 +3200,7 @@ void fvWriteGravICB(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m/s^2");
   }
 }
 /**
@@ -3197,6 +3224,7 @@ void fvWriteMagMom(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "A*m^2");
   }
 }
 /**
@@ -3220,6 +3248,7 @@ void fvWriteRICDot(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m/s");
   }
 }
 /**
@@ -3243,6 +3272,7 @@ void fvWritePresSWind(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "Pa");
   }
 }
 /**
@@ -3266,6 +3296,7 @@ void fvWriteMagPauseRad(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "m");
   }
 }
 
@@ -3291,6 +3322,7 @@ void fvWriteHfluxUMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W/m^2");
   }
 }
 /**
@@ -3314,6 +3346,7 @@ void fvWriteHfluxLMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W/m^2");
   }
 }
 /**
@@ -3337,6 +3370,7 @@ void fvWriteHfluxCMB(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W/m^2");
   }
 }
 /**
@@ -3360,6 +3394,7 @@ void fvWriteHfluxCMBAd(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W/m^2");
   }
 }
 /**
@@ -3383,6 +3418,7 @@ void fvWriteHfluxCMBConv(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W/m^2");
   }
 }
 /**
@@ -3406,6 +3442,7 @@ void fvWriteHflowUMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3429,6 +3466,7 @@ void fvWriteHflowSurf(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3452,6 +3490,7 @@ void fvWriteHflowLMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3475,6 +3514,7 @@ void fvWriteHflowCMB(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3498,6 +3538,7 @@ void fvWriteHflowLatentMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3521,6 +3562,7 @@ void fvWriteHflowMeltMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3544,6 +3586,7 @@ void fvWriteHflowSecMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 
@@ -3568,6 +3611,7 @@ void fvWriteHflowLatentIC(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3591,6 +3635,7 @@ void fvWritePowerGravIC(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W");
   }
 }
 /**
@@ -3615,12 +3660,7 @@ void fvWriteTDotMan(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    /*
-      *dTmp /=
-      fdUnitsTemp(body[iBody].dTman,0,units->iTemp)/fdUnitsTime(units->iTime);
-      fsUnitsTempRate(units->iTemp,cUnit);  // only handles Temp/s, need to add
-      yr and Gyr options.
-      */
+    fvFormattedString(cUnit, "K/s");
   }
 }
 /**
@@ -3645,12 +3685,7 @@ void fvWriteTDotCore(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    /*
-      *dTmp /=
-      fdUnitsTemp(body[iBody].dTman,0,units->iTemp)/fdUnitsTime(units->iTime);
-      fsUnitsTempRate(units->iTemp,cUnit);  // only handles Temp/s, need to add
-      yr and Gyr options.
-      */
+    fvFormattedString(cUnit, "K/s");
   }
 }
 /** Write Constants. */
@@ -3675,6 +3710,7 @@ void fvWriteTrefLind(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "K");
   }
 }
 

@@ -7,7 +7,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 import vplot
-from scipy.interpolate import interp2d
+from scipy.interpolate import bisplev, bisplrep
 from tqdm import tqdm
 
 import vplanet
@@ -39,10 +39,10 @@ for i, dir in tqdm(enumerate(dirs), total=len(dirs)):
     heat[i] = output.log.initial.io.SurfEnFluxEqtide
 
 # Transform onto a 2d grid
-f = interp2d(ecc, obl, heat)
+tck = bisplrep(ecc, obl, heat, kx=1, ky=1, s=0.0)
 ecc = np.linspace(ecc.min(), ecc.max(), necc)
 obl = np.linspace(obl.min(), obl.max(), nobl)
-heat = f(ecc, obl)
+heat = bisplev(ecc, obl, tck).T
 
 fig = plt.figure(figsize=(10, 8))
 

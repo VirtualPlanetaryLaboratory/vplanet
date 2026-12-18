@@ -1122,6 +1122,7 @@ void fvCumulativeXUVFlux(BODY *body,EVOLVE *evolve,SYSTEM *system,double dDt,int
     if (body[iBody].bCalcFXUV) {
       body[iBody].dFXUV = fdXUVFlux(body, iBody);
     }
+    body[iBody].dFXUVLast = body[iBody].dFXUV;
   } else {
     if (body[iBody].bCalcFXUV) {
       body[iBody].dFXUV = fdXUVFlux(body, iBody);

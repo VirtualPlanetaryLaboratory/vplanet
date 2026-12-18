@@ -2348,6 +2348,7 @@ void WritePressWaterAtm(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "Pa");
   }
 }
 
@@ -2359,6 +2360,7 @@ void WritePressCO2Atm(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "Pa");
   }
 }
 
@@ -2370,6 +2372,7 @@ void WritePressOxygenAtm(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "Pa");
   }
 }
 
@@ -2419,6 +2422,7 @@ void WriteNetFluxAtmo(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
+    fvFormattedString(cUnit, "W/m^2");
   }
 }
 

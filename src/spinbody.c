@@ -744,6 +744,9 @@ void Bary2OrbElems(BODY *body, int iBody) {
       } else if (f < 0.0) {
         f += 2. * PI;
       }
+      /* For a nearly circular orbit the ratio that gives cosfAngle can exceed
+         1 in magnitude, which would make acos(cosE) below NaN. */
+      cosfAngle = cos(f);
 
       // Calculate Mean anomaly
       cosE = (cosfAngle + body[iBody].dEcc) /

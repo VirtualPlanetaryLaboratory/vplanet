@@ -168,6 +168,7 @@ double fdFlareYIntOUT(BODY *, int);
 double fdFFD(BODY *, int, double, double, double);
 double fdBandPassKepler(BODY *, int, double);
 double fdBandPassXUV(BODY *, int, double);
+double fdBandPassXUVFromKepler(double);
 double fdEnergyJoulesXUV(double);
 
 /* @endcond */

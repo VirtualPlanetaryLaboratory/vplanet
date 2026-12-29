@@ -111,12 +111,14 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv412LogBodyFlareP4BODYP7CONTROLP6OUTPUTP6SYSTEMP6UPDATEA_13fnWriteOutputP4FILEi"><code class="docutils literal notranslate"><span class="pre">LogBodyFlare()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv414AddModuleFlareP7CONTROLP6MODULEii"><code class="docutils literal notranslate"><span class="pre">AddModuleFlare()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv413fdBandPassXUVP4BODYid"><code class="docutils literal notranslate"><span class="pre">fdBandPassXUV()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv423fdBandPassXUVFromKeplerd"><code class="docutils literal notranslate"><span class="pre">fdBandPassXUVFromKepler()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv416fdBandPassKeplerP4BODYid"><code class="docutils literal notranslate"><span class="pre">fdBandPassKepler()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv411fdDavenportddddd"><code class="docutils literal notranslate"><span class="pre">fdDavenport()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv415fdFlareSlopeOUTP4BODYi"><code class="docutils literal notranslate"><span class="pre">fdFlareSlopeOUT()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv414fdFlareYIntOUTP4BODYi"><code class="docutils literal notranslate"><span class="pre">fdFlareYIntOUT()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv45fdFFDP4BODYiddd"><code class="docutils literal notranslate"><span class="pre">fdFFD()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv417fdEnergyJoulesXUVd"><code class="docutils literal notranslate"><span class="pre">fdEnergyJoulesXUV()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv430fdFlarePowerFromCumulativeRatePKdPKdPdi"><code class="docutils literal notranslate"><span class="pre">fdFlarePowerFromCumulativeRate()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv411fdLXUVFlareP4BODYdi"><code class="docutils literal notranslate"><span class="pre">fdLXUVFlare()</span></code></a></li>
 </ul>
 </li>
@@ -518,6 +520,11 @@
 <dd></dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423fdBandPassXUVFromKeplerd">
+<span id="_CPPv323fdBandPassXUVFromKeplerd"></span><span id="_CPPv223fdBandPassXUVFromKeplerd"></span><span id="fdBandPassXUVFromKepler__double"></span><span class="target" id="flare_8c_1aaa108c81596042f63cf3b26ad3bc4b99"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fdBandPassXUVFromKepler</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dKeplerEnergy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423fdBandPassXUVFromKeplerd" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv416fdBandPassKeplerP4BODYid">
 <span id="_CPPv316fdBandPassKeplerP4BODYid"></span><span id="_CPPv216fdBandPassKeplerP4BODYid"></span><span id="fdBandPassKepler__BODYP.i.double"></span><span class="target" id="flare_8c_1a4d0ba13731823e56bf259d88630f4ede"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fdBandPassKepler</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dInputEnergy</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv416fdBandPassKeplerP4BODYid" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -546,6 +553,25 @@
 <dt class="sig sig-object cpp" id="_CPPv417fdEnergyJoulesXUVd">
 <span id="_CPPv317fdEnergyJoulesXUVd"></span><span id="_CPPv217fdEnergyJoulesXUVd"></span><span id="fdEnergyJoulesXUV__double"></span><span class="target" id="flare_8c_1ab66657b512136be0b9ebb22a353fd561"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fdEnergyJoulesXUV</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dLogEnergyXUV</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417fdEnergyJoulesXUVd" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430fdFlarePowerFromCumulativeRatePKdPKdPdi">
+<span id="_CPPv330fdFlarePowerFromCumulativeRatePKdPKdPdi"></span><span id="_CPPv230fdFlarePowerFromCumulativeRatePKdPKdPdi"></span><span id="fdFlarePowerFromCumulativeRate__doubleCP.doubleCP.doubleP.i"></span><span class="target" id="flare_8c_1acdfca3d9e98e0ba56d34df8c930110e1"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fdFlarePowerFromCumulativeRate</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">daEnergy</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">daRate</span></span>, <span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">daBinPower</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iNumBins</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430fdFlarePowerFromCumulativeRatePKdPKdPdi" title="Link to this definition"></a><br /></dt>
+<dd><p>Time-averaged power of the flares between the first and the last energy of a grid, from their cumulative rate N(&gt;E). The power is the integral of E (-dN/dE) dE, which integration by parts turns into E_min N(E_min) - E_max N(E_max) + integral of N dE; the integral is evaluated with the trapezoidal rule. The integral of N dE alone, which this replaces, is 1/|a| of the power for a power law of cumulative slope a.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>daEnergy</strong> – Flare energies, increasing [J] </p></li>
+<li><p><strong>daRate</strong> – Cumulative rate of flares above each energy [1/s] </p></li>
+<li><p><strong>daBinPower</strong> – Receives the trapezoid of each interval [W] </p></li>
+<li><p><strong>iNumBins</strong> – Number of intervals (the grid has one more energy)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Power [W] </p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv411fdLXUVFlareP4BODYdi">

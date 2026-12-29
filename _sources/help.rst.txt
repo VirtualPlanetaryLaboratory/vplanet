@@ -5771,7 +5771,12 @@ Input Options
 +--------------------------------------------------------------------------------------+
 | **sFlareBandPass**                                                                   |
 +-----------------+--------------------------------------------------------------------+
-| Description     || Currently suppressed due to execution errors.                     |
+| Description     || With DAVENPORT, dFlareMinEnergy and dFlareMaxEnergy are           |
+|                 || energies in the Kepler band (400-900 nm), where Davenport et      |
+|                 || al. (2019) calibrated the FFD, and SXR and KEPLER both convert    |
+|                 || them to the SXR band (E_SXR = 1.875 E_Kepler, Osten & Wolk        |
+|                 || 2015). The FFD is evaluated at the Kepler energy of each flare.   |
+|                 || With LACY, this option names the band of the input energies.      |
 +-----------------+--------------------------------------------------------------------+
 | Type            || String                                                            |
 +-----------------+--------------------------------------------------------------------+

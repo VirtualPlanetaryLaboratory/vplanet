@@ -1920,6 +1920,37 @@ double fdEnergyJoulesXUV(double dLogEnergyXUV) {
 }
 
 
+/**
+  Time-averaged power of the flares between the first and the last energy of a
+  grid, from their cumulative rate N(>E). The power is the integral of
+  E (-dN/dE) dE, which integration by parts turns into
+  E_min N(E_min) - E_max N(E_max) + integral of N dE; the integral is
+  evaluated with the trapezoidal rule. The integral of N dE alone, which this
+  replaces, is 1/|a| of the power for a power law of cumulative slope a.
+
+  @param daEnergy Flare energies, increasing [J]
+  @param daRate Cumulative rate of flares above each energy [1/s]
+  @param daBinPower Receives the trapezoid of each interval [W]
+  @param iNumBins Number of intervals (the grid has one more energy)
+
+  @return Power [W]
+*/
+static double fdFlarePowerFromCumulativeRate(const double *daEnergy,
+                                             const double *daRate,
+                                             double *daBinPower,
+                                             int iNumBins) {
+  double dPower =
+        daEnergy[0] * daRate[0] - daEnergy[iNumBins] * daRate[iNumBins];
+  int iBin;
+
+  for (iBin = 0; iBin < iNumBins; iBin++) {
+    daBinPower[iBin] = (daEnergy[iBin + 1] - daEnergy[iBin]) *
+                       (daRate[iBin + 1] + daRate[iBin]) * 0.5;
+    dPower += daBinPower[iBin];
+  }
+  return dPower;
+}
+
 double fdLXUVFlare(BODY *body, double dDeltaTime, int iBody) {
   double dFlareSlope = 0.0;
   double dFlareYInt  = 0.0;
@@ -2035,15 +2066,12 @@ double fdLXUVFlare(BODY *body, double dDeltaTime, int iBody) {
     // ########################################################################
     //  double daLXUVFlare[iEnergyBin];
 
-    // Calculating the luminosity by flares for DAVENPORT or LACY mode
-    // if the user select to calculate the luminosity using a FFD model
-    for (i = 0; i < body[iBody].iEnergyBin; i++) {
-      body[iBody].daLXUVFlare[i] =
-            (body[iBody].daEnergyJOUXUV[i + 1] -
-             body[iBody].daEnergyJOUXUV[i]) *
-            ((body[iBody].daFFD[i + 1] + body[iBody].daFFD[i]) / 2);
-      dLXUVFlare += body[iBody].daLXUVFlare[i];
-    }
+    // Calculating the luminosity by flares for DAVENPORT or LACY mode.
+    // daFFD[i] is the cumulative rate of flares at least as energetic as the
+    // flare whose XUV energy is daEnergyJOUXUV[i].
+    dLXUVFlare = fdFlarePowerFromCumulativeRate(
+          body[iBody].daEnergyJOUXUV, body[iBody].daFFD,
+          body[iBody].daLXUVFlare, body[iBody].iEnergyBin);
   }
   // If the FFD model is set to NONE, the luminosity remains constant over the
   // time evolution of the system and receives the value given by the user in

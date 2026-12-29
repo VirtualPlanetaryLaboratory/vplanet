@@ -679,7 +679,8 @@ void InitializeOptionsFlare(OPTIONS *options, fnReadOption fnRead[]) {
 
   fvFormattedString(&options[OPT_FLAREBANDPASS].cName, "sFlareBandPass");
   fvFormattedString(&options[OPT_FLAREBANDPASS].cDescr,
-          "Options of band pass of the input energy of flares");
+          "Band pass of the flare energies (LACY), or the band to which "
+          "Kepler-band energies are converted (DAVENPORT)");
   fvFormattedString(&options[OPT_FLAREBANDPASS].cDefault, "KEPLER");
   fvFormattedString(&options[OPT_FLAREBANDPASS].cValues,
           "KEPLER UV GOES SXR BOLOMETRIC TESSUV");
@@ -710,7 +711,12 @@ void InitializeOptionsFlare(OPTIONS *options, fnReadOption fnRead[]) {
           "energy of flares using the conversion values are taken \n"
           "from Osten and Wolk (2015) (doi:10.1088/0004-637X/809/1/79).\n"
           */
-          "Currently suppressed due to execution errors."
+          "With DAVENPORT, dFlareMinEnergy and dFlareMaxEnergy are energies "
+          "in the Kepler band (400-900 nm), where Davenport et al. (2019) "
+          "calibrated the FFD, and SXR and KEPLER both convert them to the "
+          "SXR band (E_SXR = 1.875 E_Kepler, Osten & Wolk 2015). The FFD is "
+          "evaluated at the Kepler energy of each flare. With LACY, this "
+          "option names the band of the input energies."
   );
   /*
     fvFormattedString(options[OPT_FLARESLOPEUNITS].cName, "sFlareSlopeUnits");
@@ -947,6 +953,18 @@ void VerifyFlare(BODY *body,
             MINMASSFLARE,
             MAXMASSFLARE);
     LineExit(files->Infile[iBody + 1].cIn, options[OPT_MASS].iLine[iBody + 1]);
+  }
+
+  /* Davenport's energies are Kepler-band energies, and only their conversion
+     to SXR is calibrated (see fdBandPassXUVFromKepler). */
+  if (body[iBody].iFlareFFD == FLARE_FFD_DAVENPORT &&
+      body[iBody].iFlareBandPass != FLARE_SXR &&
+      body[iBody].iFlareBandPass != FLARE_KEPLER) {
+    fprintf(stderr,
+            "ERROR: %s must be SXR or KEPLER when %s is DAVENPORT. The energy "
+            "limits are Kepler-band energies, converted to the SXR band.\n",
+            options[OPT_FLAREBANDPASS].cName, options[OPT_FLAREFFD].cName);
+    LineExit(files->Infile[iFile].cIn, options[OPT_FLAREBANDPASS].iLine[iFile]);
   }
 
 
@@ -1823,6 +1841,17 @@ double fdBandPassXUV(BODY *body, int iBody, double dInputEnergy) {
 }
 
 
+/* Davenport et al. (2019) fit Kepler flares, so for DAVENPORT the energy
+   limits are Kepler-band energies and sFlareBandPass names the band they are
+   converted to, as in vplanet v3.0. SXR and KEPLER both give the SXR energy:
+   Osten & Wolk (2015, Table 2) find the SXR band carries 30% of a flare's
+   bolometric energy and the Kepler band 16%, so E_SXR = 1.875 E_Kepler.
+   VerifyFlare refuses the other bands. */
+double fdBandPassXUVFromKepler(double dKeplerEnergy) {
+  return log10(dKeplerEnergy * 1.875);
+}
+
+
 double fdBandPassKepler(BODY *body, int iBody, double dInputEnergy) {
   double dLogEnergy = 0.0;
 
@@ -1920,6 +1949,37 @@ double fdEnergyJoulesXUV(double dLogEnergyXUV) {
 }
 
 
+/**
+  Time-averaged power of the flares between the first and the last energy of a
+  grid, from their cumulative rate N(>E). The power is the integral of
+  E (-dN/dE) dE, which integration by parts turns into
+  E_min N(E_min) - E_max N(E_max) + integral of N dE; the integral is
+  evaluated with the trapezoidal rule. The integral of N dE alone, which this
+  replaces, is 1/|a| of the power for a power law of cumulative slope a.
+
+  @param daEnergy Flare energies, increasing [J]
+  @param daRate Cumulative rate of flares above each energy [1/s]
+  @param daBinPower Receives the trapezoid of each interval [W]
+  @param iNumBins Number of intervals (the grid has one more energy)
+
+  @return Power [W]
+*/
+static double fdFlarePowerFromCumulativeRate(const double *daEnergy,
+                                             const double *daRate,
+                                             double *daBinPower,
+                                             int iNumBins) {
+  double dPower =
+        daEnergy[0] * daRate[0] - daEnergy[iNumBins] * daRate[iNumBins];
+  int iBin;
+
+  for (iBin = 0; iBin < iNumBins; iBin++) {
+    daBinPower[iBin] = (daEnergy[iBin + 1] - daEnergy[iBin]) *
+                       (daRate[iBin + 1] + daRate[iBin]) * 0.5;
+    dPower += daBinPower[iBin];
+  }
+  return dPower;
+}
+
 double fdLXUVFlare(BODY *body, double dDeltaTime, int iBody) {
   double dFlareSlope = 0.0;
   double dFlareYInt  = 0.0;
@@ -1964,17 +2024,24 @@ double fdLXUVFlare(BODY *body, double dDeltaTime, int iBody) {
     // ################# 2. Calculating the XUV energy (SXR 1.24 - 1239.85
     // Å)#######################################################
 
-    dLogEnergyMinXUV = fdBandPassXUV(body, iBody, body[iBody].dFlareMinEnergy);
-
-    // Declaring the XUV Energy arrays of size dEnergyBin
-    // double daEnergyJOUXUV[iEnergyBin + 1], daLogEnerXUV[iEnergyBin + 1],
-    //      daEnergyERGXUV[iEnergyBin + 1];
-
     // ################# 3. Calculating the energy in the Kepler band pass (4000
     // – 9000 Å) ##############################################
 
-    dLogEnergyMin = fdBandPassKepler(body, iBody, body[iBody].dFlareMinEnergy);
-    dLogEnergyMax = fdBandPassKepler(body, iBody, body[iBody].dFlareMaxEnergy);
+    /* The FFD is evaluated at Kepler-band energies (daLogEner), and each
+       flare's XUV energy (daEnergyJOUXUV) is converted from the same Kepler
+       energy, so the two grids describe the same flares. */
+    if (body[iBody].iFlareFFD == FLARE_FFD_DAVENPORT) {
+      dLogEnergyMinXUV = fdBandPassXUVFromKepler(body[iBody].dFlareMinEnergy);
+      dLogEnergyMin    = log10(body[iBody].dFlareMinEnergy);
+      dLogEnergyMax    = log10(body[iBody].dFlareMaxEnergy);
+    } else {
+      dLogEnergyMinXUV =
+            fdBandPassXUV(body, iBody, body[iBody].dFlareMinEnergy);
+      dLogEnergyMin =
+            fdBandPassKepler(body, iBody, body[iBody].dFlareMinEnergy);
+      dLogEnergyMax =
+            fdBandPassKepler(body, iBody, body[iBody].dFlareMaxEnergy);
+    }
 
     // 1.0 J = 1.0e7 ergs, but this is in log, so we have to sum 7.0, not
     // multiply by 1.0e7 Convert the units of the energy from Joules to ergs
@@ -2035,15 +2102,12 @@ double fdLXUVFlare(BODY *body, double dDeltaTime, int iBody) {
     // ########################################################################
     //  double daLXUVFlare[iEnergyBin];
 
-    // Calculating the luminosity by flares for DAVENPORT or LACY mode
-    // if the user select to calculate the luminosity using a FFD model
-    for (i = 0; i < body[iBody].iEnergyBin; i++) {
-      body[iBody].daLXUVFlare[i] =
-            (body[iBody].daEnergyJOUXUV[i + 1] -
-             body[iBody].daEnergyJOUXUV[i]) *
-            ((body[iBody].daFFD[i + 1] + body[iBody].daFFD[i]) / 2);
-      dLXUVFlare += body[iBody].daLXUVFlare[i];
-    }
+    // Calculating the luminosity by flares for DAVENPORT or LACY mode.
+    // daFFD[i] is the cumulative rate of flares at least as energetic as the
+    // flare whose XUV energy is daEnergyJOUXUV[i].
+    dLXUVFlare = fdFlarePowerFromCumulativeRate(
+          body[iBody].daEnergyJOUXUV, body[iBody].daFFD,
+          body[iBody].daLXUVFlare, body[iBody].iEnergyBin);
   }
   // If the FFD model is set to NONE, the luminosity remains constant over the
   // time evolution of the system and receives the value given by the user in

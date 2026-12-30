@@ -2154,7 +2154,7 @@ double fndD0(BODY *body, int iBody) {
 double fndDk0(int k, BODY *body, int iBody) {
   double n    = fndn(body[iBody].dR0, body);
   double tmp1 = 2.0 * fndC0k(k, body, iBody);
-  double Dk   = -fndPot0(0, k, body[iBody].dR0, body) /
+  double Dk   = fndPot0(0, k, body[iBody].dR0, body) /
               (body[iBody].dR0 * body[iBody].dR0);
   Dk /= (n * (n - body[1].dMeanMotion));
 

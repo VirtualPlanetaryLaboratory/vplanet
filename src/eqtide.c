@@ -2844,8 +2844,8 @@ void WriteEqTidePower(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsRate(units->iTime, cUnit);
+    *dTmp /= fdUnitsPower(units->iTime, units->iMass, units->iLength);
+    fsUnitsPower(units, cUnit);
   }
 }
 
@@ -4126,7 +4126,7 @@ double fdCPLTidePowerEq(double dTidalZ, double dEccSq, double dMeanMotion,
 
   /* Must reset spin rate in order to get the phase lags correctly */
 
-  dRotRateEq = fdCPLEqRotRate(dMeanMotion, dEccSq, bDiscrete);
+  dRotRateEq = fdCPLEqRotRate(dEccSq, dMeanMotion, bDiscrete);
 
   fiaCPLEpsilon(dRotRateEq, dMeanMotion, dObliquity, iEpsilon);
 
@@ -4134,7 +4134,7 @@ double fdCPLTidePowerEq(double dTidalZ, double dEccSq, double dMeanMotion,
   dGammaOrb = fdGammaOrb(dEccSq, dObliquity, iEpsilon);
 
   free(iEpsilon);
-  return dTidalZ / 8 * ((1 + 9.5 * dEccSq) * dGammaRot - dGammaOrb);
+  return dTidalZ / 8 * (dRotRateEq / dMeanMotion * dGammaRot - dGammaOrb);
 }
 
 double fdCPLEqRotRateCont(double dMeanMotion, double dEccSq) {

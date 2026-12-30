@@ -233,3 +233,18 @@ def test_eqtide_power_matches_equilibrium(tmp_path):
     )
     assert log["b"]["EqTidePower"] == pytest.approx(log["b"]["PowerEqtide"], rel=1e-6)
     assert units["b"]["EqTidePower"] == units["b"]["PowerEqtide"]
+
+
+def test_star_dobl_dt_eqtide_outputs(tmp_path):
+    star = (
+        TSTAR
+        + "saTidePerts b\ndObliquity 20\n"
+        + "saOutputOrder Time DOblDtEqtide DXoblDtEqtide DYoblDtEqtide DZoblDtEqtide\n"
+    )
+    _, fw, _ = vplanet(
+        tmp_path,
+        dict(star=star, b=TPLANET.format(a=0.05)),
+        stop=1.0,
+    )
+    row = fw["star"][0]
+    assert row[4] == pytest.approx(-sin(radians(20.0)) * radians(row[1]), rel=1e-4)

@@ -1057,7 +1057,7 @@ void VerifyRotationEqtide(BODY *body, CONTROL *control, UPDATE *update,
   body[iBody].bTideLock = 0;
   body[iBody].dLockTime = -1;
 
-  if (options[OPT_FORCEEQSPIN].iLine[iBody + 1] >= 0) {
+  if (control->Evolve.bForceEqSpin[iBody]) {
 
     if (iBody > 0) {
       // If ForceEqSpin, tidally locked to begin the simulation

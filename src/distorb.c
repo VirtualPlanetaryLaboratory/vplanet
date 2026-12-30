@@ -498,7 +498,7 @@ void VerifyOrbitModel(CONTROL *control, FILES *files, OPTIONS *options) {
   }
 
   if (iFound == 0) {
-    char *cTmp;
+    char *cTmp = NULL;
     fvFormattedString(&cTmp, options[OPT_ORBITMODEL].cDefault);
     if (!memcmp(sLower(cTmp), "ll2", 3)) {
       control->Evolve.iDistOrbModel = LL2;
@@ -1753,7 +1753,7 @@ int fbCheckMutualIncDistorb(BODY *body, EVOLVE *evolve, HALT *halt, IO *io,
 /************* DISTORB Outputs ******************/
 
 void WriteEigen(CONTROL *control, SYSTEM *system) {
-  char *sEccEigFile, *sIncEigFile;
+  char *sEccEigFile = NULL, *sIncEigFile = NULL;
   int iBody;
   FILE *fecc, *finc;
 

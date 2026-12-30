@@ -111,7 +111,7 @@ void ReadLL13N0(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dLL13N0 = dTmp;
+    body[iFile - 1].dLL13N0 = dTmp / fdUnitsTime(control->Units[iFile].iTime);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {
@@ -139,7 +139,7 @@ void ReadLL13K0(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dLL13K0 = dTmp;
+    body[iFile - 1].dLL13K0 = dTmp / fdUnitsTime(control->Units[iFile].iTime);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {
@@ -167,7 +167,7 @@ void ReadLL13V0(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dLL13V0 = dTmp;
+    body[iFile - 1].dLL13V0 = dTmp / fdUnitsTime(control->Units[iFile].iTime);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {

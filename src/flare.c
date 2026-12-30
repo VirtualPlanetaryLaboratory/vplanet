@@ -513,9 +513,9 @@ void ReadLXUVFlareConst(BODY *body,
                                    control->Io.iVerbose);
     } else {
       body[iFile - 1].dLXUVFlareConst =
-            dTmp * fdUnitsEnergyFlux(control->Units[iFile].iTime,
-                                     control->Units[iFile].iMass,
-                                     control->Units[iFile].iLength);
+            dTmp * fdUnitsPower(control->Units[iFile].iTime,
+                                control->Units[iFile].iMass,
+                                control->Units[iFile].iLength);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {

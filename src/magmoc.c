@@ -129,7 +129,8 @@ void ReadWaterMassAtm(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dWaterMassAtm = fdUnitsMass(dTmp);
+      body[iFile - 1].dWaterMassAtm =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
@@ -157,7 +158,8 @@ void ReadCO2MassMOAtm(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dCO2MassMOAtm = fdUnitsMass(dTmp);
+      body[iFile - 1].dCO2MassMOAtm =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {

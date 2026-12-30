@@ -228,3 +228,28 @@ def test_timescales_magmoc_poise_radheat_units(tmp_path):
     )
     _, fw4, _, _ = vplanet(d4, dict(e=e_rh), stop=1.0)
     assert fw4["e"][0][1] == pytest.approx(1.0, rel=0.01)
+
+
+def test_cumulative_xuv_flux_starts_at_zero(tmp_path):
+    star = (
+        "dMass 1.988416e30\ndRadius 6.957e8\ndRotPeriod 1e6\n"
+        "saModules stellar\nsStellarModel none\ndLuminosity -1\n"
+        "sXUVModel none\ndSatXUVFrac 1e-3\n"
+    )
+    planet = (
+        "dMass -1\ndRadius -1\ndRotPeriod 86400\ndSemi -1\n"
+        "saModules atmesc\ndSurfWaterMass -1\n"
+        "saOutputOrder Time CumulativeXUVFlux FXUV\n"
+    )
+    _, fw, _, log_final = vplanet(
+        tmp_path,
+        dict(star=star, b=planet),
+        stop=1e6,
+        out=1e5,
+        umass="kg",
+        ulen="m",
+        utime="sec",
+    )
+    assert fw["b"][0][1] == pytest.approx(0.0, abs=1e-12)
+    fxuv = fw["b"][0][2]
+    assert log_final["b"]["CumulativeXUVFlux"] == pytest.approx(fxuv * 1e6, rel=1e-4)

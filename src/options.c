@@ -3132,8 +3132,8 @@ void ReadOverwrite(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
     } else {
       control->Io.bOverwrite = bTmp;
-      UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
     }
+    UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (control->Io.bOverwrite == -1) {
     AssignDefaultInt(options, &control->Io.bOverwrite, files->iNumInputs);
   }

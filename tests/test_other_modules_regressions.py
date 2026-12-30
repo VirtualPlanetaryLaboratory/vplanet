@@ -201,3 +201,7 @@ def test_bondi_radius_semi_scaling(tmp_path):
         rb[a] = log["b"]["BondiRadius"]
     assert rb[0.4] / rb[0.1] == pytest.approx(2.0, rel=0.01)
     assert rb[0.025] / rb[0.1] == pytest.approx(0.5, rel=0.01)
+
+
+def test_force_flag(tmp_path):
+    vplanet(tmp_path, dict(star=SUN), args=("-q", "-f"))

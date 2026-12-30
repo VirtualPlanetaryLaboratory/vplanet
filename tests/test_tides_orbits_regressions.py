@@ -220,3 +220,16 @@ def test_ctl_power_is_additive(tmp_path):
         return log["star"]["PowerEqtide"]
 
     assert power(["b", "c"]) == pytest.approx(power(["b"]) + power(["c"]), rel=1e-6)
+
+
+def test_eqtide_power_matches_equilibrium(tmp_path):
+    log, _, units = vplanet(
+        tmp_path,
+        dict(
+            star=TSTAR + "saTidePerts b\n",
+            b=TPLANET.format(a=0.05) + "bForceEqSpin 1\n",
+        ),
+        fwd=0,
+    )
+    assert log["b"]["EqTidePower"] == pytest.approx(log["b"]["PowerEqtide"], rel=1e-6)
+    assert units["b"]["EqTidePower"] == units["b"]["PowerEqtide"]

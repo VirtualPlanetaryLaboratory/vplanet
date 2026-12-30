@@ -180,3 +180,13 @@ def test_ll2_force_prec_rate(tmp_path):
     delta_prec = (fw["b"][-1][1] - fw["b"][0][1]) % 360.0
     expected = degrees(1e-11 * 1000 * YR) % 360.0
     assert delta_prec == pytest.approx(expected, rel=0.02)
+
+
+def test_cosobl_with_default_rotation(tmp_path):
+    p_b = (
+        "dMass -1\ndRadius -1\nsaModules distorb distrot\n"
+        "dSemi 1\ndLongP 0\ndLongA 0\nsOrbitModel rd4\ndCosObl 0.5\n"
+    )
+    p_c = orbit(5.0, 0.01, 1.0, 0, 0)
+    log, _, _ = vplanet(tmp_path, dict(star=STAR, b=p_b, c=p_c), fwd=0)
+    assert degrees(log["b"]["Obliquity"]) == pytest.approx(60.0, rel=1e-4)

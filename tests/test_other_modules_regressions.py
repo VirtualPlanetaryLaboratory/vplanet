@@ -1,0 +1,111 @@
+"""Regression tests for primary default units, mass-radius, RadHeat, ThermInt, HZ, POISE, and evolve."""
+import glob
+import os
+import re
+import subprocess
+from math import pi, sqrt
+
+import pytest
+
+BIN = os.environ.get(
+    "VPLANET", os.path.join(os.path.dirname(__file__), "..", "bin", "vplanet")
+)
+MSUN = 1.988416e30
+MEARTH = 5.972186e24
+REARTH = 6.3781e6
+RSUN = 6.957e8
+AU = 1.49597870700e11
+YR = 3.15576e7
+LSUN = 3.846e26
+
+VPL = """sSystemName s
+iVerbose 0
+bOverwrite 1
+sUnitMass {umass}
+sUnitLength {ulen}
+sUnitTime {utime}
+sUnitAngle deg
+bDoLog {dolog}
+iDigits 12
+bDoForward {fwd}
+bVarDt 1
+dEta {eta}
+dStopTime {stop}
+dOutputTime {out}
+saBodyFiles {files}
+{extra}
+"""
+
+STAR = "dMass 1\ndRadius 0.00465047\ndRotPeriod 0.07\n"
+SUN = STAR + "saModules stellar\nsStellarModel none\ndLuminosity -1\n"
+
+
+def vplanet(
+    path,
+    bodies,
+    stop=1.0,
+    out=None,
+    fwd=1,
+    dolog=1,
+    eta=0.01,
+    extra="",
+    drop=(),
+    umass="solar",
+    ulen="AU",
+    utime="YEARS",
+    args=("-q",),
+):
+    text = VPL.format(
+        fwd=fwd,
+        dolog=dolog,
+        eta=eta,
+        stop=stop,
+        out=out if out is not None else stop,
+        extra=extra,
+        umass=umass,
+        ulen=ulen,
+        utime=utime,
+        files=" ".join(n + ".in" for n in bodies),
+    )
+    (path / "vpl.in").write_text(
+        "\n".join(
+            l for l in text.splitlines() if not l.startswith(tuple(drop) or ("\0",))
+        )
+        + "\n"
+    )
+    for n, t in bodies.items():
+        (path / (n + ".in")).write_text("sName %s\ndRadGyra 0.5\n%s\n" % (n, t))
+    r = subprocess.run(
+        [BIN, "vpl.in", *args], cwd=path, capture_output=True, text=True, timeout=120
+    )
+    assert r.returncode == 0, r.stderr
+    log, body = {}, "system"
+    if (path / "s.log").exists():
+        for line in (path / "s.log").read_text().split("FINAL SYSTEM")[0].splitlines():
+            m = re.match(r"-+ BODY: (\S+)", line)
+            body = m.group(1) if m else body
+            m = re.match(r"\((\w+)\) .*\[([^\]]*)\]: (\S+)", line)
+            if m:
+                try:
+                    log.setdefault(body, {})[m.group(1)] = float(m.group(3))
+                except ValueError:
+                    pass
+    fw = {
+        n: [
+            [float(x) for x in l.split()]
+            for l in (path / ("s.%s.forward" % n)).read_text().splitlines()
+        ]
+        for n in bodies
+        if (path / ("s.%s.forward" % n)).exists()
+    }
+    return log, fw
+
+
+def test_primary_default_time_unit(tmp_path):
+    _, fw = vplanet(
+        tmp_path,
+        dict(star=SUN + "saOutputOrder Time\n"),
+        stop=1000,
+        drop=("sUnitTime",),
+    )
+    assert fw["star"][-1][0] == pytest.approx(1000)

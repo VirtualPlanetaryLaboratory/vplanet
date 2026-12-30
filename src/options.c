@@ -670,7 +670,13 @@ void ReadUnitMass(CONTROL *control, FILES *files, OPTIONS *options, int iFile) {
          * another file */
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iMass =
+            iAssignMassUnit(options->cDefault, control->Io.iVerbose,
+                            files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -764,7 +770,13 @@ void ReadUnitTime(CONTROL *control, FILES *files, OPTIONS *options, int iFile) {
         control->Units[iFileNow].iTime = control->Units[iFile].iTime;
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iTime =
+            iAssignUnitTime(options->cDefault, control->Io.iVerbose,
+                            files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -850,7 +862,13 @@ void ReadUnitAngle(CONTROL *control, FILES *files, OPTIONS *options,
         control->Units[iFileNow].iAngle = control->Units[iFile].iAngle;
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iAngle =
+            iAssignUnitAngle(options->cDefault, control->Io.iVerbose,
+                             files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -947,7 +965,13 @@ void ReadUnitLength(CONTROL *control, FILES *files, OPTIONS *options,
         control->Units[iFileNow].iLength = control->Units[iFile].iLength;
         /* UpdateFoundOption(&files->Infile[iFileNow],options,lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iLength =
+            iAssignUnitLength(options->cDefault, control->Io.iVerbose,
+                              files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -1034,7 +1058,13 @@ void ReadUnitTemp(CONTROL *control, FILES *files, OPTIONS *options, int iFile) {
          * another file */
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iTemp =
+            iAssignTempUnit(options->cDefault, control->Io.iVerbose,
+                            files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {

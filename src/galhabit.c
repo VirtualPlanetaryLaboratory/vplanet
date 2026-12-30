@@ -2566,7 +2566,8 @@ void VelocityApex(SYSTEM *system) {
   dVel *= 1000.0;
   system->dHostApexVelMag = dVel;
 
-  phi                      = fndRandom_double() * PI;
+  // Uniform in cos(phi), so that the directions are isotropic
+  phi                      = acos(2 * fndRandom_double() - 1);
   theta                    = fndRandom_double() * 2 * PI;
   system->daHostApexVel[0] = dVel * sin(phi) * cos(theta);
   system->daHostApexVel[1] = dVel * sin(phi) * sin(theta);

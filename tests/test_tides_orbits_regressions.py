@@ -190,3 +190,15 @@ def test_cosobl_with_default_rotation(tmp_path):
     p_c = orbit(5.0, 0.01, 1.0, 0, 0)
     log, _, _ = vplanet(tmp_path, dict(star=STAR, b=p_b, c=p_c), fwd=0)
     assert degrees(log["b"]["Obliquity"]) == pytest.approx(60.0, rel=1e-4)
+
+
+def test_force_eq_spin_false(tmp_path):
+    log, _, _ = vplanet(
+        tmp_path,
+        dict(
+            star=TSTAR + "saTidePerts b\n",
+            b=TPLANET.format(a=0.05) + "bForceEqSpin 0\n",
+        ),
+        fwd=0,
+    )
+    assert log["b"]["RotPer"] == pytest.approx(0.01 * YR)

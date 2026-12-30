@@ -80,6 +80,7 @@
 #define YEARDAY 365.25         // Days per year
 #define MSAT 5.6851e26         // Saturns' Mass
 #define DEGRAD 0.017453292519444445 // Degrees per radian
+#define KELVINZEROCELSIUS 273.15     // Kelvin at 0 degrees Celsius
 #define TOMASS 1.39e21              // Mass of one terrestrial ocean in kg (TO)
 #define ATOMMASS 1.660538921e-27    // Atomic Mass
 #define OXYMASS 2.6568622736e-26    // Mass of Atomic Oxygen 16*ATOMMASS

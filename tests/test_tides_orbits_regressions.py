@@ -165,3 +165,18 @@ def test_spinbody_coplanar_elements(tmp_path):
     assert fw["p"][0][1] == pytest.approx(100.0, rel=1e-4)
     assert fw["p"][0][2] == pytest.approx(100.0, rel=1e-4)
     assert fw["p"][0][3] == pytest.approx(40.0, rel=1e-4)
+
+
+def test_ll2_force_prec_rate(tmp_path):
+    p_b = (
+        "dMass -10\ndRadius -3\ndRotPeriod 0.0027\nsaModules distorb distrot\n"
+        "dSemi 0.5\ndEcc 0.0\ndInc 0.001\ndLongP 0\ndLongA 0\n"
+        "sOrbitModel ll2\ndObliquity 20\ndPrecA 10\n"
+        "bForcePrecRate 1\ndPrecRate 1e-11\n"
+        "saOutputOrder Time -PrecA -Obliquity\n"
+    )
+    p_c = orbit(10.0, 0.0, 0.001, 0, 0)
+    _, fw, _ = vplanet(tmp_path, dict(star=STAR, b=p_b, c=p_c), stop=1000)
+    delta_prec = (fw["b"][-1][1] - fw["b"][0][1]) % 360.0
+    expected = degrees(1e-11 * 1000 * YR) % 360.0
+    assert delta_prec == pytest.approx(expected, rel=0.02)

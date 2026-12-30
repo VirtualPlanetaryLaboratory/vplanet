@@ -2093,7 +2093,11 @@ double fndDistRotLL2DyDt(BODY *body, SYSTEM *system, int *iaBody) {
   double y;
 
   if (iaBody[1] == 0) {
-    return body[iaBody[0]].dXobl * fndCentralTorqueR(body, iaBody[0]);
+    if (body[iaBody[0]].bForcePrecRate == 0) {
+      return body[iaBody[0]].dXobl * fndCentralTorqueR(body, iaBody[0]);
+    } else {
+      return body[iaBody[0]].dXobl * body[iaBody[0]].dPrecRate;
+    }
   } else if (iaBody[1] >= 1) {
     y = fabs(1.0 - (body[iaBody[0]].dXobl * body[iaBody[0]].dXobl) -
              (body[iaBody[0]].dYobl * body[iaBody[0]].dYobl));
@@ -2115,7 +2119,11 @@ double fndDistRotLL2DxDt(BODY *body, SYSTEM *system, int *iaBody) {
   double y;
 
   if (iaBody[1] == 0) {
-    return -body[iaBody[0]].dYobl * fndCentralTorqueR(body, iaBody[0]);
+    if (body[iaBody[0]].bForcePrecRate == 0) {
+      return -body[iaBody[0]].dYobl * fndCentralTorqueR(body, iaBody[0]);
+    } else {
+      return -body[iaBody[0]].dYobl * body[iaBody[0]].dPrecRate;
+    }
   } else if (iaBody[1] >= 1) {
     y = fabs(1.0 - (body[iaBody[0]].dXobl * body[iaBody[0]].dXobl) -
              (body[iaBody[0]].dYobl * body[iaBody[0]].dYobl));

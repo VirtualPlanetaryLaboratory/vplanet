@@ -825,6 +825,7 @@ void VerifyRotationGeneral(BODY *body, OPTIONS *options, char cFile[],
               cFile, options[OPT_ROTRATE].cName, options[OPT_ROTRATE].cDefault);
     }
     body[iBody].dRotRate = options[OPT_ROTRATE].dDefault;
+    VerifyObliquity(body, options, iBody, iVerbose);
     return;
   }
 

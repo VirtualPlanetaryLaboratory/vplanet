@@ -139,3 +139,19 @@ def test_radius_to_mass(tmp_path, rel, rad_rsun):
         fwd=0,
     )
     assert log["x"]["Mass"] / MSUN == pytest.approx(0.2, rel=0.25)
+
+
+def test_al26_half_life(tmp_path):
+    _, fw = vplanet(
+        tmp_path,
+        dict(
+            e=(
+                "dMass -1\ndRadius -1\ndRotPeriod -1\nsaModules radheat\n"
+                "d26AlNumMan -1\nsaOutputOrder Time 26AlNumMan 26AlPowerMan\n"
+            )
+        ),
+        stop=7.17e5,
+    )
+    assert fw["e"][-1][1] / fw["e"][0][1] == pytest.approx(0.5, rel=0.01)
+    p0_watts = fw["e"][0][2] * MSUN * AU * AU / (YR ** 3)
+    assert p0_watts == pytest.approx(2.0944e15, rel=0.01)

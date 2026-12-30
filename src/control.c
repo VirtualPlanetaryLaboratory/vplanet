@@ -191,7 +191,13 @@ void InitializeControlModules(CONTROL *control, MODULE *module) {
 }
 
 void InitializeHalt(CONTROL *control) {
+  int iBody;
+
   control->Halt = malloc(control->Evolve.iNumBodies * sizeof(HALT));
+  for (iBody = 0; iBody < control->Evolve.iNumBodies; iBody++) {
+    // No default is assigned when dHaltMaxMutualInc is read
+    control->Halt[iBody].dMaxMutualInc = 0;
+  }
 }
 
 void InitializeIo(CONTROL *control) {

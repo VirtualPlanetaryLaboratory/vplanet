@@ -126,3 +126,17 @@ def test_default_orbit_model_runs(tmp_path):
         tmp_path,
         dict(star=STAR, b=orbit(0.5, 0.05, 1, 30, 0), c=orbit(1, 0.08, 1, 200, 90)),
     )
+
+
+def test_halt_max_mutual_inc(tmp_path):
+    _, fw, _ = vplanet(
+        tmp_path,
+        dict(
+            star=STAR,
+            b=orbit(0.5, 0.05, 20, 30, 0, "sOrbitModel rd4\n"),
+            c=orbit(1, 0.08, 20, 200, 180),
+        ),
+        stop=1e4,
+        extra="dHaltMaxMutualInc 10",
+    )
+    assert fw["b"][-1][0] < 1e4

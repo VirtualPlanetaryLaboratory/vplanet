@@ -562,11 +562,11 @@ int fbHaltMaxMutualIncSpiNBody(BODY *body, EVOLVE *evolve, HALT *halt, IO *io,
   int jBody;
 
   // Calculate orbital elements
-  for (iBody = 0; iBody < evolve->iNumBodies; iBody++) {
-    cart2osc(body, iBody);
+  for (iBody = 1; iBody < evolve->iNumBodies; iBody++) {
+    Bary2OrbElems(body, iBody);
   }
 
-  for (iBody = 0; iBody < evolve->iNumBodies; iBody++) {
+  for (iBody = 1; iBody < evolve->iNumBodies; iBody++) {
     for (jBody = iBody + 1; jBody < evolve->iNumBodies; jBody++) {
       // 0 is to check for halt, not progress
       if (fbCheckMaxMutualInc(body, evolve, halt, io, iBody, jBody, 0)) {
@@ -701,13 +701,15 @@ void Bary2OrbElems(BODY *body, int iBody) {
 
     // Solve for inclination
     body[iBody].dInc  = acos(h[2] / normh);
-    body[iBody].dSinc = 0.5 * sin(body[iBody].dInc); // For DistOrb usage
+    body[iBody].dSinc = sin(0.5 * body[iBody].dInc); // For DistOrb usage
 
     // Solve for longitude of ascending node
     body[iBody].dLongA = atan2(h[0], -h[1]);
     if (body[iBody].dLongA < 0) { // Make sure the signs are all right
       body[iBody].dLongA += 2.0 * PI;
     }
+    body[iBody].dPinc = body[iBody].dSinc * sin(body[iBody].dLongA);
+    body[iBody].dQinc = body[iBody].dSinc * cos(body[iBody].dLongA);
 
     // Solve for w and f
     sinwf = body[iBody].dHCartPos[2] /
@@ -780,8 +782,6 @@ void Bary2OrbElems(BODY *body, int iBody) {
       body[iBody].dOrbPeriod  = sqrt(4 * PI * PI * body[iBody].dSemi *
                                      body[iBody].dSemi * body[iBody].dSemi / mu);
       body[iBody].dMeanMotion = 2 * PI / body[iBody].dOrbPeriod;
-      body[iBody].dPinc       = body[iBody].dSinc * sin(body[iBody].dLongA);
-      body[iBody].dQinc       = body[iBody].dSinc * cos(body[iBody].dLongA);
       body[iBody].dHecc       = body[iBody].dEcc * sin(body[iBody].dLongP);
       body[iBody].dKecc       = body[iBody].dEcc * cos(body[iBody].dLongP);
     }

@@ -1185,10 +1185,10 @@ double fdUnitsTemp(double dTemp, int iOldType, int iNewType) {
   if (iOldType == U_KELVIN) {
     if (iNewType == U_CELSIUS) {
       /* Kelvin -> Celsius */
-      return dTemp - 273;
+      return dTemp - KELVINZEROCELSIUS;
     } else if (iNewType == U_FARENHEIT) {
       /* Kelvin to Farenheit */
-      return (dTemp - 273) * 1.8 + 32;
+      return (dTemp - KELVINZEROCELSIUS) * 1.8 + 32;
     } else if (iNewType == U_KELVIN) {
       return dTemp;
     } else {
@@ -1198,7 +1198,7 @@ double fdUnitsTemp(double dTemp, int iOldType, int iNewType) {
   } else if (iOldType == U_CELSIUS) {
     if (iNewType == U_KELVIN) {
       /* Celsius -> Kelvin */
-      return dTemp + 273;
+      return dTemp + KELVINZEROCELSIUS;
     } else if (iNewType == U_FARENHEIT) {
       /* Celsius -> Farenheit */
       return (1.8 * dTemp) + 32;
@@ -1211,10 +1211,10 @@ double fdUnitsTemp(double dTemp, int iOldType, int iNewType) {
   } else if (iOldType == U_FARENHEIT) {
     if (iNewType == U_KELVIN) {
       /* Farenheit -> Kelvin */
-      return 5 / 9 * (dTemp - 32) + 273;
+      return (dTemp - 32) / 1.8 + KELVINZEROCELSIUS;
     } else if (iNewType == U_CELSIUS) {
       /* Farenheit -> Celsius */
-      return 5 / 9 * (dTemp - 32);
+      return (dTemp - 32) / 1.8;
     } else if (iNewType == U_FARENHEIT) {
       return dTemp;
     } else {

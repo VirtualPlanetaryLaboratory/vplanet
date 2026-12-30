@@ -49,10 +49,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.star.HZLimMoistGreenhouse": {"value": 4.681804e09, "unit": u.m},
         "log.initial.star.HZLimMaxGreenhouse": {"value": 7.935855e09, "unit": u.m},
         "log.initial.star.HZLimEarlyMars": {"value": 8.658660e09, "unit": u.m},
-        "log.initial.star.Instellation": {
-            "value": -1.000000,
-            "unit": u.kg / u.sec**3,
-        },
+        "log.initial.star.Instellation": {"value": -1.000000, "unit": u.kg / u.sec**3},
         "log.initial.star.KEcc": {"value": 0.000000},
         "log.initial.star.Eccentricity": {"value": -1.000000},
         "log.initial.star.OrbEnergy": {"value": 0.000000, "unit": u.Joule},
@@ -67,6 +64,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.initial.star.LongP": {"value": 0.000000, "unit": u.rad},
         "log.initial.star.LXUVTot": {"value": 1.000000e-06, "unit": u.LSUN},
+        "log.initial.star.OrbKinEnergy": {"value": 0.000000, "unit": u.Joule},
         "log.initial.star.TotOrbEnergy": {"value": -1.059619e34, "unit": u.Joule},
         "log.initial.star.OrbPotEnergy": {"value": -1.000000, "unit": u.Joule},
         "log.initial.star.LostEnergy": {"value": 5.562685e-309, "unit": u.Joule},
@@ -74,6 +72,7 @@ from benchmark import Benchmark, benchmark
             "value": 5.562685e-309,
             "unit": (u.kg * u.m**2) / u.sec,
         },
+        "log.initial.star.EscapeVelocity": {"value": 2.039977e06, "unit": u.m / u.sec},
         "log.initial.star.LockTime": {"value": -1.000000, "unit": u.sec},
         "log.initial.star.BodyDsemiDtEqtide": {"value": -1.000000},
         "log.initial.star.BodyDeccDt": {"value": -1.000000},
@@ -112,6 +111,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.star.LXUVFrac": {"value": 0.001000},
         "log.initial.star.RossbyNumber": {"value": 0.078260},
         "log.initial.star.DRotPerDtStellar": {"value": 3.030973e-16},
+        "log.initial.star.WindTorque": {"value": 5.158986e17},
         "log.initial.b.Mass": {"value": 5.972186e24, "unit": u.kg},
         "log.initial.b.Obliquity": {"value": 0.410152, "unit": u.rad},
         "log.initial.b.PrecA": {"value": 0.000000, "unit": u.rad},
@@ -162,9 +162,11 @@ from benchmark import Benchmark, benchmark
         },
         "log.initial.b.LongP": {"value": 0.000000, "unit": u.rad},
         "log.initial.b.LXUVTot": {"value": -1.000000, "unit": u.kg / u.sec**3},
+        "log.initial.b.OrbKinEnergy": {"value": 1.059619e34, "unit": u.Joule},
         "log.initial.b.TotOrbEnergy": {"value": -1.059619e34, "unit": u.Joule},
         "log.initial.b.OrbPotEnergy": {"value": -2.119237e34, "unit": u.Joule},
         "log.initial.b.LostEnergy": {"value": 5.562685e-309, "unit": u.Joule},
+        "log.initial.b.EscapeVelocity": {"value": 1.117991e04, "unit": u.m / u.sec},
         "log.initial.b.TidalRadius": {"value": 6.378100e06, "unit": u.m},
         "log.initial.b.DsemiDtEqtide": {"value": 2.893624e-07, "unit": u.m / u.sec},
         "log.initial.b.DeccDtEqtide": {"value": 1.629760e-17, "unit": 1 / u.sec},
@@ -240,6 +242,11 @@ from benchmark import Benchmark, benchmark
         "log.initial.b.HDiffFlux": {"value": 1.264874e17, "unit": 1 / u.m**2 / u.sec},
         "log.initial.b.HRefODragMod": {"value": 0.437037},
         "log.initial.b.KTide": {"value": 0.881557},
+        "log.initial.b.CumulativeXUVFlux": {"value": 0.000000, "unit": u.kg / u.sec**2},
+        "log.initial.b.RunawayGreenhouseFlux": {
+            "value": 1513.116805,
+            "unit": u.kg / u.sec**3,
+        },
         "log.initial.b.RGDuration": {"value": 0.00000e00, "unit": u.yr},
         "log.final.system.Age": {"value": 6.311520e13, "unit": u.sec, "rtol": 1e-4},
         "log.final.system.Time": {"value": 3.155760e13, "unit": u.sec, "rtol": 1e-4},
@@ -368,6 +375,11 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.star.LongP": {"value": 0.000000, "unit": u.rad, "rtol": 1e-4},
         "log.final.star.LXUVTot": {"value": 1.000000e-06, "unit": u.LSUN, "rtol": 1e-4},
+        "log.final.star.OrbKinEnergy": {
+            "value": 0.000000,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.star.TotOrbEnergy": {
             "value": -1.059773e34,
             "unit": u.Joule,
@@ -386,6 +398,11 @@ from benchmark import Benchmark, benchmark
         "log.final.star.LostAngMom": {
             "value": 1.628052e31,
             "unit": (u.kg * u.m**2) / u.sec,
+            "rtol": 1e-4,
+        },
+        "log.final.star.EscapeVelocity": {
+            "value": 2.039977e06,
+            "unit": u.m / u.sec,
             "rtol": 1e-4,
         },
         "log.final.star.LockTime": {"value": -1.000000, "unit": u.sec, "rtol": 1e-4},
@@ -453,6 +470,7 @@ from benchmark import Benchmark, benchmark
         "log.final.star.LXUVFrac": {"value": 0.001000, "rtol": 1e-4},
         "log.final.star.RossbyNumber": {"value": 0.078260, "rtol": 1e-4},
         "log.final.star.DRotPerDtStellar": {"value": 3.030973e-16, "rtol": 1e-4},
+        "log.final.star.WindTorque": {"value": 5.158986e17, "rtol": 1e-4},
         "log.final.b.Mass": {"value": 5.972186e24, "unit": u.kg, "rtol": 1e-4},
         "log.final.b.Obliquity": {"value": 0.000000, "unit": u.rad, "rtol": 1e-4},
         "log.final.b.PrecA": {"value": 0.000000, "unit": u.rad, "rtol": 1e-4},
@@ -542,6 +560,11 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.sec**3,
             "rtol": 1e-4,
         },
+        "log.final.b.OrbKinEnergy": {
+            "value": 1.059773e34,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.b.TotOrbEnergy": {
             "value": -1.059773e34,
             "unit": u.Joule,
@@ -553,6 +576,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.b.LostEnergy": {"value": 1.693436e30, "unit": u.Joule, "rtol": 1e-4},
+        "log.final.b.EscapeVelocity": {
+            "value": 1.117991e04,
+            "unit": u.m / u.sec,
+            "rtol": 1e-4,
+        },
         "log.final.b.TidalRadius": {"value": 6.378100e06, "unit": u.m, "rtol": 1e-4},
         "log.final.b.DsemiDtEqtide": {
             "value": -1.770951e-08,
@@ -570,8 +598,16 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.b.DOrbPerDtEqtide": {"value": -2.801667e-12, "rtol": 1e-4},
-        "log.final.b.EccTimeEqtide": {"value": 0.000000, "unit": u.sec, "rtol": 1e-4},
-        "log.final.b.SemiTimeEqtide": {"value": 0.000000, "unit": u.sec, "rtol": 1e-4},
+        "log.final.b.EccTimeEqtide": {
+            "value": 4.159696e15,
+            "unit": u.sec,
+            "rtol": 1e-4,
+        },
+        "log.final.b.SemiTimeEqtide": {
+            "value": 2.111523e17,
+            "unit": u.sec,
+            "rtol": 1e-4,
+        },
         "log.final.b.DHEccDtEqtide": {
             "value": -0.000000,
             "unit": 1 / u.sec,
@@ -665,7 +701,11 @@ from benchmark import Benchmark, benchmark
         "log.final.b.PresXUV": {"value": 5.000000, "unit": u.Pa, "rtol": 1e-4},
         "log.final.b.ScaleHeight": {"value": -1.000000, "unit": u.m, "rtol": 1e-4},
         "log.final.b.ThermTemp": {"value": 400.000000, "unit": u.K, "rtol": 1e-4},
-        "log.final.b.AtmGasConst": {"value": 4124.000000, "unit": u.J / (u.kg * u.K), "rtol": 1e-4},
+        "log.final.b.AtmGasConst": {
+            "value": 4124.000000,
+            "unit": u.J / (u.kg * u.K),
+            "rtol": 1e-4,
+        },
         "log.final.b.PresSurf": {"value": -1.000000, "unit": u.Pa, "rtol": 1e-4},
         "log.final.b.DEnvMassDt": {
             "value": 0.000000,
@@ -707,6 +747,16 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.b.HRefODragMod": {"value": 0.436606, "rtol": 1e-4},
         "log.final.b.KTide": {"value": 0.881540, "rtol": 1e-4},
+        "log.final.b.CumulativeXUVFlux": {
+            "value": 6.940640e13,
+            "unit": u.kg / u.sec**2,
+            "rtol": 1e-4,
+        },
+        "log.final.b.RunawayGreenhouseFlux": {
+            "value": 1513.116805,
+            "unit": u.kg / u.sec**3,
+            "rtol": 1e-4,
+        },
         "log.final.b.RGDuration": {"value": 0.00000e00, "unit": u.yr, "rtol": 1e-4},
     }
 )

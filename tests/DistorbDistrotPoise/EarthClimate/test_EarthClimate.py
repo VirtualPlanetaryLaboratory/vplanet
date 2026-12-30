@@ -81,6 +81,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Mercury.LongA": {"value": 0.843547, "unit": u.rad},
         "log.initial.Mercury.MeanLongitude": {"value": 1.351870, "unit": u.rad},
         "log.initial.Mercury.LongP": {"value": 1.351870, "unit": u.rad},
+        "log.initial.Mercury.OrbKinEnergy": {"value": 3.782352e32, "unit": u.Joule},
         "log.initial.Mercury.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.Mercury.OrbPotEnergy": {"value": -7.564705e32, "unit": u.Joule},
         "log.initial.Mercury.EscapeVelocity": {
@@ -155,6 +156,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Venus.LongA": {"value": 1.338331, "unit": u.rad},
         "log.initial.Venus.MeanLongitude": {"value": 2.295684, "unit": u.rad},
         "log.initial.Venus.LongP": {"value": 2.295684, "unit": u.rad},
+        "log.initial.Venus.OrbKinEnergy": {"value": 2.984500e33, "unit": u.Joule},
         "log.initial.Venus.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.Venus.OrbPotEnergy": {"value": -5.969001e33, "unit": u.Joule},
         "log.initial.Venus.EscapeVelocity": {"value": 1.035513e04, "unit": u.m / u.sec},
@@ -223,6 +225,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Earth.LongA": {"value": 6.086650, "unit": u.rad},
         "log.initial.Earth.MeanLongitude": {"value": 14.127346, "unit": u.rad},
         "log.initial.Earth.LongP": {"value": 1.796767, "unit": u.rad},
+        "log.initial.Earth.OrbKinEnergy": {"value": 2.648762e33, "unit": u.Joule},
         "log.initial.Earth.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.Earth.OrbPotEnergy": {"value": -5.297525e33, "unit": u.Joule},
         "log.initial.Earth.EscapeVelocity": {"value": 1.117931e04, "unit": u.m / u.sec},
@@ -248,7 +251,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.Earth.DQincDtDistOrb": {"value": -3.594032e-14, "unit": 1 / u.sec},
         "log.initial.Earth.CassiniOne": {"value": 0.953001},
         "log.initial.Earth.CassiniTwo": {"value": 0.302966},
-        "log.initial.Earth.DOblDtDistRot": {"value": -7.188063e-14, "unit": u.rad},
+        "log.initial.Earth.DOblDtDistRot": {
+            "value": -7.188063e-14,
+            "unit": u.rad / u.sec,
+        },
         "log.initial.Earth.DPrecADtDistRot": {
             "value": 7.711367e-12,
             "unit": u.rad / u.sec,
@@ -256,7 +262,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Earth.DXoblDtDistRot": {"value": -6.594884e-14, "unit": 1 / u.sec},
         "log.initial.Earth.DYoblDtDistRot": {"value": 3.067493e-12, "unit": 1 / u.sec},
         "log.initial.Earth.DZoblDtDistRot": {"value": 2.859329e-14, "unit": 1 / u.sec},
-        "log.initial.Earth.OblTimeDistRot": {"value": 4.370569e13, "unit": u.rad},
+        "log.initial.Earth.OblTimeDistRot": {"value": 4.370569e13, "unit": u.sec},
         "log.initial.Earth.PrecATimeDistRot": {"value": 8.147952e11, "unit": u.sec},
         "log.initial.Earth.XoblTimeDistRot": {"value": 1.516327e13, "unit": 1 / u.sec},
         "log.initial.Earth.YoblTimeDistRot": {"value": 3.259991e11, "unit": 1 / u.sec},
@@ -269,20 +275,17 @@ from benchmark import Benchmark, benchmark
             "value": 233.611646,
             "unit": u.kg / u.sec**3,
         },
-        "log.initial.Earth.FluxOutGlobal": {
-            "value": 233.918151,
-            "unit": u.W / u.m**2,
-        },
+        "log.initial.Earth.FluxOutGlobal": {"value": 233.918151, "unit": u.W / u.m**2},
         "log.initial.Earth.TotIceMass": {"value": 0.000000, "unit": u.kg},
         "log.initial.Earth.TotIceFlow": {"value": 0.000000, "unit": u.kg},
         "log.initial.Earth.TotIceBalance": {"value": 0.000000, "unit": u.kg},
         "log.initial.Earth.SkipSeas": {"value": 0.000000},
         "log.initial.Earth.AreaIceCov": {"value": 0.070400},
         "log.initial.Earth.Latitude": {"value": -1.455262, "unit": u.rad},
-        "log.initial.Earth.TempLat": {"value": 258.083928, "unit": u.sec},
+        "log.initial.Earth.TempLat": {"value": 258.083928, "unit": u.K},
         "log.initial.Earth.AlbedoLat": {"value": 0.600000},
         "log.initial.Earth.AnnInsol": {"value": 175.698681, "unit": u.kg / u.sec**3},
-        "log.initial.Earth.FluxMerid": {"value": -1.448779e15, "unit": u.Joule},
+        "log.initial.Earth.FluxMerid": {"value": -1.448779e15, "unit": u.W},
         "log.initial.Earth.FluxIn": {"value": 70.290304, "unit": u.kg / u.sec**3},
         "log.initial.Earth.FluxOut": {"value": 171.811909, "unit": u.kg / u.sec**3},
         "log.initial.Earth.DivFlux": {"value": -97.683272, "unit": u.kg / u.sec**3},
@@ -293,12 +296,12 @@ from benchmark import Benchmark, benchmark
         "log.initial.Earth.EnergyResL": {"value": -1.132995, "unit": u.kg / u.sec**3},
         "log.initial.Earth.EnergyResW": {"value": 0.309103, "unit": u.kg / u.sec**3},
         "log.initial.Earth.BedrockH": {"value": 0.000000, "unit": u.m},
-        "log.initial.Earth.TempLandLat": {"value": 256.264356, "unit": u.sec},
-        "log.initial.Earth.TempWaterLat": {"value": 259.021283, "unit": u.sec},
+        "log.initial.Earth.TempLandLat": {"value": 256.264356, "unit": u.K},
+        "log.initial.Earth.TempWaterLat": {"value": 259.021283, "unit": u.K},
         "log.initial.Earth.AlbedoLandLat": {"value": 0.600000},
         "log.initial.Earth.AlbedoWaterLat": {"value": 0.600000},
-        "log.initial.Earth.TempMinLat": {"value": 251.500743, "unit": u.sec},
-        "log.initial.Earth.TempMaxLat": {"value": 265.493307, "unit": u.sec},
+        "log.initial.Earth.TempMinLat": {"value": 251.500743, "unit": u.K},
+        "log.initial.Earth.TempMaxLat": {"value": 265.493307, "unit": u.K},
         "log.initial.Earth.Snowball": {"value": 0.000000},
         "log.initial.Earth.PlanckBAvg": {
             "value": 2.090000,
@@ -306,8 +309,8 @@ from benchmark import Benchmark, benchmark
         },
         "log.initial.Earth.IceAccum": {"value": 0.619665, "unit": u.m},
         "log.initial.Earth.IceAblate": {"value": -0.217631, "unit": u.m},
-        "log.initial.Earth.TempMaxLand": {"value": 274.489623, "unit": u.sec},
-        "log.initial.Earth.TempMaxWater": {"value": 261.060089, "unit": u.sec},
+        "log.initial.Earth.TempMaxLand": {"value": 274.489623, "unit": u.K},
+        "log.initial.Earth.TempMaxWater": {"value": 261.060089, "unit": u.K},
         "log.initial.Earth.PeakInsol": {"value": 558.419877, "unit": u.kg / u.sec**3},
         "log.initial.Earth.IceCapNorthLand": {"value": 0.000000},
         "log.initial.Earth.IceCapNorthSea": {"value": 1.000000},
@@ -340,10 +343,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Mars.HZLimMoistGreenhouse": {"value": 1.480517e11, "unit": u.m},
         "log.initial.Mars.HZLimMaxGreenhouse": {"value": 2.509538e11, "unit": u.m},
         "log.initial.Mars.HZLimEarlyMars": {"value": 2.738109e11, "unit": u.m},
-        "log.initial.Mars.Instellation": {
-            "value": 591.892798,
-            "unit": u.kg / u.sec**3,
-        },
+        "log.initial.Mars.Instellation": {"value": 591.892798, "unit": u.kg / u.sec**3},
         "log.initial.Mars.KEcc": {"value": 0.085363},
         "log.initial.Mars.Eccentricity": {"value": 0.093412},
         "log.initial.Mars.OrbEnergy": {"value": -1.868255e32, "unit": u.Joule},
@@ -359,6 +359,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Mars.LongA": {"value": 0.865309, "unit": u.rad},
         "log.initial.Mars.MeanLongitude": {"value": -0.418166, "unit": u.rad},
         "log.initial.Mars.LongP": {"value": 5.865019, "unit": u.rad},
+        "log.initial.Mars.OrbKinEnergy": {"value": 1.868255e32, "unit": u.Joule},
         "log.initial.Mars.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.Mars.OrbPotEnergy": {"value": -3.736510e32, "unit": u.Joule},
         "log.initial.Mars.EscapeVelocity": {"value": 5024.000295, "unit": u.m / u.sec},
@@ -415,6 +416,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Jupiter.LongA": {"value": 1.755036, "unit": u.rad},
         "log.initial.Jupiter.MeanLongitude": {"value": 0.257503, "unit": u.rad},
         "log.initial.Jupiter.LongP": {"value": 0.257503, "unit": u.rad},
+        "log.initial.Jupiter.OrbKinEnergy": {"value": 1.617917e35, "unit": u.Joule},
         "log.initial.Jupiter.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.Jupiter.OrbPotEnergy": {"value": -3.235834e35, "unit": u.Joule},
         "log.initial.Jupiter.EscapeVelocity": {
@@ -489,6 +491,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Saturn.LongA": {"value": 1.984702, "unit": u.rad},
         "log.initial.Saturn.MeanLongitude": {"value": 1.613242, "unit": u.rad},
         "log.initial.Saturn.LongP": {"value": 1.613242, "unit": u.rad},
+        "log.initial.Saturn.OrbKinEnergy": {"value": 2.642970e34, "unit": u.Joule},
         "log.initial.Saturn.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.Saturn.OrbPotEnergy": {"value": -5.285940e34, "unit": u.Joule},
         "log.initial.Saturn.EscapeVelocity": {
@@ -535,10 +538,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.George.HZLimMoistGreenhouse": {"value": 1.480517e11, "unit": u.m},
         "log.initial.George.HZLimMaxGreenhouse": {"value": 2.509538e11, "unit": u.m},
         "log.initial.George.HZLimEarlyMars": {"value": 2.738109e11, "unit": u.m},
-        "log.initial.George.Instellation": {
-            "value": 3.717278,
-            "unit": u.kg / u.sec**3,
-        },
+        "log.initial.George.Instellation": {"value": 3.717278, "unit": u.kg / u.sec**3},
         "log.initial.George.KEcc": {"value": -0.046582},
         "log.initial.George.Eccentricity": {"value": 0.047168},
         "log.initial.George.OrbEnergy": {"value": -2.006241e33, "unit": u.Joule},
@@ -554,6 +554,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.George.LongA": {"value": 1.295556, "unit": u.rad},
         "log.initial.George.MeanLongitude": {"value": 2.983889, "unit": u.rad},
         "log.initial.George.LongP": {"value": 2.983889, "unit": u.rad},
+        "log.initial.George.OrbKinEnergy": {"value": 2.006241e33, "unit": u.Joule},
         "log.initial.George.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.George.OrbPotEnergy": {"value": -4.012482e33, "unit": u.Joule},
         "log.initial.George.EscapeVelocity": {
@@ -625,6 +626,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.Neptune.LongA": {"value": 2.298977, "unit": u.rad},
         "log.initial.Neptune.MeanLongitude": {"value": 0.784898, "unit": u.rad},
         "log.initial.Neptune.LongP": {"value": 0.784898, "unit": u.rad},
+        "log.initial.Neptune.OrbKinEnergy": {"value": 1.510482e33, "unit": u.Joule},
         "log.initial.Neptune.TotOrbEnergy": {"value": -1.979364e35, "unit": u.Joule},
         "log.initial.Neptune.OrbPotEnergy": {"value": -3.020964e33, "unit": u.Joule},
         "log.initial.Neptune.EscapeVelocity": {
@@ -867,6 +869,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Mercury.LongP": {"value": 1.351896, "unit": u.rad, "rtol": 1e-4},
+        "log.final.Mercury.OrbKinEnergy": {
+            "value": 3.782352e32,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.Mercury.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,
@@ -1016,6 +1023,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Venus.LongP": {"value": 2.295684, "unit": u.rad, "rtol": 1e-4},
+        "log.final.Venus.OrbKinEnergy": {
+            "value": 2.984500e33,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.Venus.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,
@@ -1182,6 +1194,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Earth.LongP": {"value": 1.796823, "unit": u.rad, "rtol": 1e-4},
+        "log.final.Earth.OrbKinEnergy": {
+            "value": 2.648762e33,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.Earth.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,
@@ -1244,7 +1261,7 @@ from benchmark import Benchmark, benchmark
         "log.final.Earth.CassiniTwo": {"value": 0.303125, "rtol": 1e-4},
         "log.final.Earth.DOblDtDistRot": {
             "value": -7.188062e-14,
-            "unit": u.rad,
+            "unit": u.rad / u.sec,
             "rtol": 1e-4,
         },
         "log.final.Earth.DPrecADtDistRot": {
@@ -1269,7 +1286,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.Earth.OblTimeDistRot": {
             "value": 4.370570e13,
-            "unit": u.rad,
+            "unit": u.sec,
             "rtol": 1e-4,
         },
         "log.final.Earth.PrecATimeDistRot": {
@@ -1324,18 +1341,14 @@ from benchmark import Benchmark, benchmark
         "log.final.Earth.SkipSeas": {"value": 0.000000, "rtol": 1e-4},
         "log.final.Earth.AreaIceCov": {"value": 0.081733, "rtol": 1e-4},
         "log.final.Earth.Latitude": {"value": -1.455262, "unit": u.rad, "rtol": 1e-4},
-        "log.final.Earth.TempLat": {"value": 258.083289, "unit": u.sec, "rtol": 1e-4},
+        "log.final.Earth.TempLat": {"value": 258.083289, "unit": u.K, "rtol": 1e-4},
         "log.final.Earth.AlbedoLat": {"value": 0.600000, "rtol": 1e-4},
         "log.final.Earth.AnnInsol": {
             "value": 175.697742,
             "unit": u.kg / u.sec**3,
             "rtol": 1e-4,
         },
-        "log.final.Earth.FluxMerid": {
-            "value": -1.448810e15,
-            "unit": u.Joule,
-            "rtol": 1e-4,
-        },
+        "log.final.Earth.FluxMerid": {"value": -1.448810e15, "unit": u.W, "rtol": 1e-4},
         "log.final.Earth.FluxIn": {
             "value": 70.289929,
             "unit": u.kg / u.sec**3,
@@ -1378,28 +1391,16 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Earth.BedrockH": {"value": -4.643319e-06, "unit": u.m, "rtol": 1e-4},
-        "log.final.Earth.TempLandLat": {
-            "value": 256.264087,
-            "unit": u.sec,
-            "rtol": 1e-4,
-        },
+        "log.final.Earth.TempLandLat": {"value": 256.264087, "unit": u.K, "rtol": 1e-4},
         "log.final.Earth.TempWaterLat": {
             "value": 259.020453,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.Earth.AlbedoLandLat": {"value": 0.600000, "rtol": 1e-4},
         "log.final.Earth.AlbedoWaterLat": {"value": 0.600000, "rtol": 1e-4},
-        "log.final.Earth.TempMinLat": {
-            "value": 251.500194,
-            "unit": u.sec,
-            "rtol": 1e-4,
-        },
-        "log.final.Earth.TempMaxLat": {
-            "value": 265.492564,
-            "unit": u.sec,
-            "rtol": 1e-4,
-        },
+        "log.final.Earth.TempMinLat": {"value": 251.500194, "unit": u.K, "rtol": 1e-4},
+        "log.final.Earth.TempMaxLat": {"value": 265.492564, "unit": u.K, "rtol": 1e-4},
         "log.final.Earth.Snowball": {"value": 0.000000, "rtol": 1e-4},
         "log.final.Earth.PlanckBAvg": {
             "value": 2.090000,
@@ -1408,14 +1409,10 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.Earth.IceAccum": {"value": 0.619665, "unit": u.m, "rtol": 1e-4},
         "log.final.Earth.IceAblate": {"value": -0.230388, "unit": u.m, "rtol": 1e-4},
-        "log.final.Earth.TempMaxLand": {
-            "value": 274.489403,
-            "unit": u.sec,
-            "rtol": 1e-4,
-        },
+        "log.final.Earth.TempMaxLand": {"value": 274.489403, "unit": u.K, "rtol": 1e-4},
         "log.final.Earth.TempMaxWater": {
             "value": 261.059102,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.Earth.PeakInsol": {
@@ -1559,6 +1556,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Mars.LongP": {"value": 5.865096, "unit": u.rad, "rtol": 1e-4},
+        "log.final.Mars.OrbKinEnergy": {
+            "value": 1.868255e32,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.Mars.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,
@@ -1708,6 +1710,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Jupiter.LongP": {"value": 0.257534, "unit": u.rad, "rtol": 1e-4},
+        "log.final.Jupiter.OrbKinEnergy": {
+            "value": 1.617917e35,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.Jupiter.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,
@@ -1857,6 +1864,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Saturn.LongP": {"value": 1.613322, "unit": u.rad, "rtol": 1e-4},
+        "log.final.Saturn.OrbKinEnergy": {
+            "value": 2.642970e34,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.Saturn.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,
@@ -2006,6 +2018,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.George.LongP": {"value": 2.983903, "unit": u.rad, "rtol": 1e-4},
+        "log.final.George.OrbKinEnergy": {
+            "value": 2.006241e33,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.George.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,
@@ -2155,6 +2172,11 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.Neptune.LongP": {"value": 0.784902, "unit": u.rad, "rtol": 1e-4},
+        "log.final.Neptune.OrbKinEnergy": {
+            "value": 1.510482e33,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.Neptune.TotOrbEnergy": {
             "value": -1.979364e35,
             "unit": u.Joule,

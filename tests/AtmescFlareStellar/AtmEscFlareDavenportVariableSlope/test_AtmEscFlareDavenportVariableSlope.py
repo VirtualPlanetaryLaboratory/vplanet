@@ -40,10 +40,7 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.sec**3,
         },
         "log.initial.star.CriticalSemiMajorAxis": {"value": -1.0000000000, "unit": u.m},
-        "log.initial.star.LXUVTot": {
-            "value": 9.5364250517e21,
-            "unit": u.kg / u.sec**3,
-        },
+        "log.initial.star.LXUVTot": {"value": 9.5364250517e21, "unit": u.kg / u.sec**3},
         "log.initial.star.LostEnergy": {"value": 5.5626846463e-309, "unit": u.Joule},
         "log.initial.star.LostAngMom": {
             "value": 5.5626846463e-309,
@@ -121,10 +118,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.b.RocheRadius": {"value": 1.5935887288e08, "unit": u.m},
         "log.initial.b.BondiRadius": {"value": 1.9083081091e08, "unit": u.m},
         "log.initial.b.HEscapeRegime": {"value": 3.0000000000},
-        "log.initial.b.RRCriticalFlux": {
-            "value": 27.7437416693,
-            "unit": u.W / u.m**2,
-        },
+        "log.initial.b.RRCriticalFlux": {"value": 27.7437416693, "unit": u.W / u.m**2},
         "log.initial.b.CrossoverMass": {"value": 0.0000000000, "unit": u.kg},
         "log.initial.b.WaterEscapeRegime": {"value": 8.0000000000},
         "log.initial.b.FXUVCRITDRAG": {"value": 0.1090267838, "unit": u.W / u.m**2},
@@ -142,7 +136,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.b.KTide": {"value": 0.9172472694},
         "log.initial.b.CumulativeXUVFlux": {
             "value": 0.0000000000,
-            "unit": u.kg / u.sec**3,
+            "unit": u.kg / u.sec**2,
         },
         "log.initial.b.RunawayGreenhouseFlux": {
             "value": 1275.4873104882,
@@ -469,11 +463,7 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.sec,
             "rtol": 1e-4,
         },
-        "log.final.b.FXUV": {
-            "value": 3.3419931375,
-            "unit": u.W / u.m**2,
-            "rtol": 1e-4,
-        },
+        "log.final.b.FXUV": {"value": 3.3419931375, "unit": u.W / u.m**2, "rtol": 1e-4},
         "log.final.b.AtmXAbsEffH2O": {"value": 0.3000000000, "rtol": 1e-4},
         "log.final.b.RocheRadius": {
             "value": 1.5931703542e08,
@@ -517,8 +507,8 @@ from benchmark import Benchmark, benchmark
         "log.final.b.HRefODragMod": {"value": 0.1375029624, "rtol": 1e-4},
         "log.final.b.KTide": {"value": 0.9359679029, "rtol": 1e-4},
         "log.final.b.CumulativeXUVFlux": {
-            "value": 1.8454533315e16,
-            "unit": u.kg / u.sec**3,
+            "value": 1.8411365213e16,
+            "unit": u.kg / u.sec**2,
             "rtol": 1e-4,
         },
         "log.final.b.RunawayGreenhouseFlux": {

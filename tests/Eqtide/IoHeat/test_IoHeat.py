@@ -69,6 +69,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.jupiter.TotOrbEnergy": {"value": -1.345289e31, "unit": u.Joule},
         "log.initial.jupiter.OrbPotEnergy": {"value": -1.000000, "unit": u.Joule},
         "log.initial.jupiter.LostEnergy": {"value": 5.562685e-309, "unit": u.Joule},
+        "log.initial.jupiter.EscapeVelocity": {
+            "value": 5.953214e04,
+            "unit": u.m / u.sec,
+        },
         "log.initial.jupiter.LockTime": {"value": -1.000000, "unit": u.sec},
         "log.initial.jupiter.BodyDsemiDtEqtide": {"value": -1.000000},
         "log.initial.jupiter.BodyDeccDt": {"value": -1.000000},
@@ -89,7 +93,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.jupiter.EqRotRateCont": {"value": 4.109421e-05, "unit": 1 / u.sec},
         "log.initial.jupiter.EqRotPerCont": {"value": 1.528971e05, "unit": u.sec},
         "log.initial.jupiter.EqRotPer": {"value": 1.529215e05, "unit": u.sec},
-        "log.initial.jupiter.EqTidePower": {"value": 5.846502e10, "unit": 1 / u.sec},
+        "log.initial.jupiter.EqTidePower": {"value": 1.169300e11, "unit": u.W},
         "log.initial.jupiter.GammaRot": {"value": -1.000000, "unit": u.sec},
         "log.initial.jupiter.GammaOrb": {"value": -1.000000, "unit": u.sec},
         "log.initial.jupiter.OceanK2": {"value": 0.010000},
@@ -122,10 +126,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.io.RotRate": {"value": 4.108764e-05, "unit": 1 / u.sec},
         "log.initial.io.RotPer": {"value": 1.529215e05, "unit": u.sec},
         "log.initial.io.Density": {"value": 3523.415846, "unit": u.kg / u.m**3},
-        "log.initial.io.SurfEnFluxTotal": {
-            "value": 2.243481,
-            "unit": u.kg / u.sec**3,
-        },
+        "log.initial.io.SurfEnFluxTotal": {"value": 2.243481, "unit": u.kg / u.sec**3},
         "log.initial.io.TidalQ": {"value": 100.000000},
         "log.initial.io.ImK2": {"value": -0.015000},
         "log.initial.io.K2": {"value": 1.500000},
@@ -156,6 +157,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.io.TotOrbEnergy": {"value": -1.345289e31, "unit": u.Joule},
         "log.initial.io.OrbPotEnergy": {"value": -2.690577e31, "unit": u.Joule},
         "log.initial.io.LostEnergy": {"value": 5.562685e-309, "unit": u.Joule},
+        "log.initial.io.EscapeVelocity": {"value": 2560.358755, "unit": u.m / u.sec},
         "log.initial.io.TidalRadius": {"value": 1.824137e06, "unit": u.m},
         "log.initial.io.DsemiDtEqtide": {"value": -1.671102e-09, "unit": u.m / u.sec},
         "log.initial.io.DeccDtEqtide": {"value": -8.503575e-16, "unit": 1 / u.sec},
@@ -185,7 +187,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.io.EqRotRateCont": {"value": 4.109421e-05, "unit": 1 / u.sec},
         "log.initial.io.EqRotPerCont": {"value": 1.528971e05, "unit": u.sec},
         "log.initial.io.EqRotPer": {"value": 1.529215e05, "unit": u.sec},
-        "log.initial.io.EqTidePower": {"value": -3.686946e13, "unit": 1 / u.sec},
+        "log.initial.io.EqTidePower": {"value": 9.380954e13, "unit": u.W},
         "log.initial.io.GammaRot": {"value": -1.000000, "unit": u.sec},
         "log.initial.io.GammaOrb": {"value": -1.000000, "unit": u.sec},
         "log.initial.io.OceanK2": {"value": 0.010000},
@@ -196,10 +198,7 @@ from benchmark import Benchmark, benchmark
         "log.initial.io.EnvK2": {"value": 0.010000},
         "log.initial.io.OblTimeEqtide": {"value": -1.000000},
         "log.initial.io.PowerEqtide": {"value": 9.380954e13, "unit": u.W},
-        "log.initial.io.SurfEnFluxEqtide": {
-            "value": 2.243481,
-            "unit": u.kg / u.sec**3,
-        },
+        "log.initial.io.SurfEnFluxEqtide": {"value": 2.243481, "unit": u.kg / u.sec**3},
     }
 )
 class Test_IoHeat(Benchmark):

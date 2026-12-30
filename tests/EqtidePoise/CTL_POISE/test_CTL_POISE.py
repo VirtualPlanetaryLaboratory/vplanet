@@ -144,10 +144,7 @@ from benchmark import Benchmark, benchmark
             "unit": 1 / u.sec**2,
         },
         "log.initial.gl514.EqRotPer": {"value": 5.0877011498424802e06, "unit": u.sec},
-        "log.initial.gl514.EqTidePower": {
-            "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
-        },
+        "log.initial.gl514.EqTidePower": {"value": -1.0000000000000000, "unit": u.W},
         "log.initial.gl514.OceanK2": {"value": 0.0100000000000000},
         "log.initial.gl514.EnvTidalQ": {"value": -1.0000000000000000},
         "log.initial.gl514.OceanTidalQ": {"value": -1.0000000000000000},
@@ -335,10 +332,7 @@ from benchmark import Benchmark, benchmark
             "unit": 1 / u.sec**2,
         },
         "log.initial.gl514b.EqRotPer": {"value": 5.1067830269352868e06, "unit": u.sec},
-        "log.initial.gl514b.EqTidePower": {
-            "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
-        },
+        "log.initial.gl514b.EqTidePower": {"value": -1.0000000000000000, "unit": u.W},
         "log.initial.gl514b.OceanK2": {"value": 0.0100000000000000},
         "log.initial.gl514b.EnvTidalQ": {"value": -1.0000000000000000},
         "log.initial.gl514b.OceanTidalQ": {"value": -1.0000000000000000},
@@ -714,7 +708,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514.EqTidePower": {
             "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
+            "unit": u.W,
             "rtol": 1e-4,
         },
         "log.final.gl514.OceanK2": {"value": 0.0100000000000000, "rtol": 1e-4},
@@ -1014,7 +1008,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514b.EqTidePower": {
             "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
+            "unit": u.W,
             "rtol": 1e-4,
         },
         "log.final.gl514b.OceanK2": {"value": 0.0100000000000000, "rtol": 1e-4},

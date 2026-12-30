@@ -155,3 +155,18 @@ def test_al26_half_life(tmp_path):
     assert fw["e"][-1][1] / fw["e"][0][1] == pytest.approx(0.5, rel=0.01)
     p0_watts = fw["e"][0][2] * MSUN * AU * AU / (YR ** 3)
     assert p0_watts == pytest.approx(2.0944e15, rel=0.01)
+
+
+def test_thermint_core_partition(tmp_path):
+    log, _ = vplanet(
+        tmp_path,
+        dict(
+            e=(
+                "dMass -1\ndRadius -1\ndRotPeriod 0.0027\n"
+                "saModules radheat thermint\ndTMan 2000\ndTCore 5000\n"
+            )
+        ),
+        fwd=0,
+    )
+    assert log["e"]["ChiIC"] / log["e"]["ChiOC"] == pytest.approx(0.01, rel=1e-6)
+    assert log["e"]["ChiIC"] < 0.01

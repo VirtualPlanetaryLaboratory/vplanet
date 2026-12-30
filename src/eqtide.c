@@ -2606,7 +2606,7 @@ void WriteDXoblDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
   /* Ensure that we don't overwrite pdDXoblDt */
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     dDeriv +=
-          (*(update[iBody].padDXoblDtEqtide[body[iBody].iaTidePerts[iPert]]));
+          (*(update[iBody].padDXoblDtEqtide[iPert]));
   }
   *dTmp = dDeriv;
 
@@ -2628,7 +2628,7 @@ void WriteDYoblDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
   /* Ensure that we don't overwrite pdDYoblDt */
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     dDeriv +=
-          (*(update[iBody].padDYoblDtEqtide[body[iBody].iaTidePerts[iPert]]));
+          (*(update[iBody].padDYoblDtEqtide[iPert]));
   }
   *dTmp = dDeriv;
 
@@ -2650,7 +2650,7 @@ void WriteDZoblDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
   /* Ensure that we don't overwrite pdDsemiDt */
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     dDeriv +=
-          (*(update[iBody].padDZoblDtEqtide[body[iBody].iaTidePerts[iPert]]));
+          (*(update[iBody].padDZoblDtEqtide[iPert]));
   }
   *dTmp = dDeriv;
 

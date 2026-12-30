@@ -6204,8 +6204,7 @@ double fdOLRdThm16(BODY *body, int iBody, int iLat, int bModel) {
       6.01082900358299240806e-02 * (phi * phi * phi) -
       2.60414691486954641420 * (phi * phi) + 5.69812976563675661623e+01 * phi -
       4.62596100127381816947e+02;
-  dI = fdOLRhm16(body, iBody, iLat, bModel) * f /
-       (body[iBody].daTempLW[iLat] + 273.15);
+  dI = fdOLRhm16(body, iBody, iLat, bModel) * f / dT;
 
   if (dI <= 0) {
     dI = fdOLRdTwk97(body, iBody, iLat, bModel);
@@ -6256,7 +6255,7 @@ double fdOLRdTsms09(BODY *body, int iBody, int iLat, int bModel) {
 
   dI = SIGMA * (4 * T * T * T / (1.0 + 0.75 * tau) -
                 T * T * T * T / (1. + 0.75 * tau) / (1. + 0.75 * tau) * 0.75 *
-                      tau * dtau);
+                      dtau);
   return dI;
 }
 

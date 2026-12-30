@@ -185,3 +185,19 @@ def test_kopparapu_2013_solar_teff(tmp_path):
     assert log["star"]["HZLimMaxGreenhouse"] / AU == pytest.approx(
         sqrt(1.0 / 0.3507), rel=1e-4
     )
+
+
+def test_bondi_radius_semi_scaling(tmp_path):
+    rb = {}
+    for a in (0.025, 0.1, 0.4):
+        d = tmp_path / ("a_%s" % str(a).replace(".", "_"))
+        d.mkdir()
+        p = (
+            "dMass -5\ndRadius -2\ndRotPeriod 0.0027\ndSemi %g\n"
+            "saModules atmesc\ndEnvelopeMass -0.5\nsPlanetRadiusModel lopez12\n"
+            "dXFrac 1\nbHaltEnvelopeGone 0\n" % a
+        )
+        log, _ = vplanet(d, dict(star=SUN, b=p), fwd=0)
+        rb[a] = log["b"]["BondiRadius"]
+    assert rb[0.4] / rb[0.1] == pytest.approx(2.0, rel=0.01)
+    assert rb[0.025] / rb[0.1] == pytest.approx(0.5, rel=0.01)

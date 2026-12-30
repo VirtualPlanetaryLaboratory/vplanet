@@ -620,7 +620,7 @@ double fdLehmerRadius(BODY *body, int iNumBodies, int iBody) {
 double fdEqH2AtmosphereSoundSpeed(double dTemp, double dRad, double dSemi) {
 
   double dCS = 2300.0 * sqrt(dTemp / 5800.0) * pow(dRad / RSUN, 0.25) *
-               pow(dSemi / (0.1 * AUM), 0.25);
+               pow(dSemi / (0.1 * AUM), -0.25);
   return dCS;
 }
 

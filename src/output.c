@@ -191,7 +191,7 @@ void WriteHZLimitDryRunaway(BODY *body, CONTROL *control, OUTPUT *output,
   if (dLuminosity > 0) { // Planet exterior to star(s)
     *dTmp = pow(body[0].dLuminosity * (1 - body[iBody].dAlbedoGlobal) /
                       (16 * PI * DRYRGFLUX *
-                       (1 - body[iBody].dEcc * body[iBody].dEcc)),
+                       sqrt(1 - body[iBody].dEcc * body[iBody].dEcc)),
                 0.5);
   } else { // Planet, but body 0 does not use STELLAR
     *dTmp = -1;

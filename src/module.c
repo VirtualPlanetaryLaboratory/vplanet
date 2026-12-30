@@ -1962,9 +1962,9 @@ void PropsAuxMagmOcAtmEsc(BODY *body, EVOLVE *evolve, IO *io, UPDATE *update,
     /* Get inner edge of the habitable zone (Runaway greenhouse) */
     double dFlux = fdHZRG14(body, iBody);
     body[iBody].dHZInnerEdge =
-          pow(4 * PI * dFlux /
-                    (body[0].dLuminosity *
-                     pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5)),
+          pow(4 * PI * dFlux *
+                    pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5) /
+                    body[0].dLuminosity,
               -0.5);
   }
 }

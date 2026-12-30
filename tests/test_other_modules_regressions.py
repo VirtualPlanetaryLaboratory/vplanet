@@ -109,3 +109,33 @@ def test_primary_default_time_unit(tmp_path):
         drop=("sUnitTime",),
     )
     assert fw["star"][-1][0] == pytest.approx(1000)
+
+
+@pytest.mark.parametrize("rel,radius", [("GS99", 0.2399), ("RH00", 0.2330)])
+def test_mass_radius(tmp_path, rel, radius):
+    log, _ = vplanet(
+        tmp_path,
+        dict(
+            x=(
+                "dMass 0.2\nsMassRad %s\ndRotPeriod 1\nsaModules stellar\n"
+                "sStellarModel none\ndLuminosity -1\n" % rel
+            )
+        ),
+        fwd=0,
+    )
+    assert log["x"]["Radius"] / RSUN == pytest.approx(radius, rel=0.01)
+
+
+@pytest.mark.parametrize("rel,rad_rsun", [("BO06", 0.2208), ("GS99", 0.2399), ("RH00", 0.2330)])
+def test_radius_to_mass(tmp_path, rel, rad_rsun):
+    log, _ = vplanet(
+        tmp_path,
+        dict(
+            x=(
+                "dRadius %.10g\nsMassRad %s\ndRotPeriod 1\nsaModules stellar\n"
+                "sStellarModel none\ndLuminosity -1\n" % (rad_rsun * RSUN / AU, rel)
+            )
+        ),
+        fwd=0,
+    )
+    assert log["x"]["Mass"] / MSUN == pytest.approx(0.2, rel=0.25)

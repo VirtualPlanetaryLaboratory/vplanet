@@ -3454,7 +3454,7 @@ double fndSemiMajAxF4(double dAxRatio, int iIndexJ) {
                 fndDerivLaplaceCoeff(1, A(iIndexJ)) -
           8. * iIndexJ * iIndexJ * dAxRatio * dAxRatio *
                 fndDerivLaplaceCoeff(2, A(iIndexJ)) +
-          4. * dAxRatio * dAxRatio * dAxRatio * dAxRatio *
+          4. * dAxRatio * dAxRatio * dAxRatio *
                 fndDerivLaplaceCoeff(3, A(iIndexJ)) +
           dAxRatio * dAxRatio * dAxRatio * dAxRatio *
                 fndDerivLaplaceCoeff(4, A(iIndexJ)));

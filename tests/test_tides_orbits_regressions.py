@@ -1,0 +1,106 @@
+"""Regression tests for tides, DistOrb, DistRot, SpiNBody, and Binary fixes."""
+import os
+import re
+import subprocess
+from math import cos, degrees, hypot, pi, radians, sin, sqrt
+
+import pytest
+
+BIN = os.environ.get(
+    "VPLANET", os.path.join(os.path.dirname(__file__), "..", "bin", "vplanet")
+)
+G = 6.67428e-11
+MSUN = 1.988416e30
+MEARTH = 5.972186e24
+AU = 1.49597870700e11
+YR = 3.15576e7
+LSUN = 3.846e26
+
+VPL = """sSystemName s
+iVerbose 0
+bOverwrite 1
+sUnitMass solar
+sUnitLength AU
+sUnitTime YEARS
+sUnitAngle deg
+bDoLog 1
+iDigits 12
+bDoForward {fwd}
+bVarDt {vardt}
+dEta 0.01
+dStopTime {stop}
+dOutputTime {out}
+saBodyFiles {files}
+{extra}
+"""
+
+STAR = "dMass 1\ndRadius 0.00465\ndRotPeriod 0.1\n"
+SUN = STAR + "saModules stellar\nsStellarModel none\ndLuminosity -1\n"
+TSTAR = STAR + "saModules eqtide\ndTidalQ 1e5\ndTidalTau 0.01\ndK2 0.5\n"
+TPLANET = (
+    "dMass -300\ndRadius -10\nsaModules eqtide\nsaTidePerts star\n"
+    "dTidalQ 1e4\ndTidalTau 1\ndK2 0.3\ndSemi {a}\ndEcc 0.1\ndRotPeriod 0.01\n"
+)
+
+
+def vplanet(path, bodies, stop=1.0, out=None, fwd=1, extra="", vardt=1, args=("-q",)):
+    text = VPL.format(
+        fwd=fwd,
+        vardt=vardt,
+        stop=stop,
+        out=out if out is not None else stop,
+        extra=extra,
+        files=" ".join(n + ".in" for n in bodies),
+    )
+    (path / "vpl.in").write_text(text)
+    for n, t in bodies.items():
+        (path / (n + ".in")).write_text("sName %s\ndRadGyra 0.5\n%s\n" % (n, t))
+    r = subprocess.run(
+        [BIN, "vpl.in", *args], cwd=path, capture_output=True, text=True, timeout=120
+    )
+    assert r.returncode == 0, r.stderr
+    log, units, body = {}, {}, "system"
+    for line in (path / "s.log").read_text().split("FINAL SYSTEM")[0].splitlines():
+        m = re.match(r"-+ BODY: (\S+)", line)
+        body = m.group(1) if m else body
+        m = re.match(r"\((\w+)\) .*\[([^\]]*)\]: (\S+)", line)
+        if m:
+            units.setdefault(body, {})[m.group(1)] = m.group(2)
+            try:
+                log.setdefault(body, {})[m.group(1)] = float(m.group(3))
+            except ValueError:
+                pass
+    fw = {
+        n: [
+            [float(x) for x in l.split()]
+            for l in (path / ("s.%s.forward" % n)).read_text().splitlines()
+        ]
+        for n in bodies
+        if (path / ("s.%s.forward" % n)).exists()
+    }
+    return log, fw, units
+
+
+def orbit(a, e, inc, lp, la, extra="", modules="distorb"):
+    return (
+        "dMass -10\ndRadius -3\ndRotPeriod 0.0027\nsaModules %s\n"
+        "dSemi %g\ndEcc %g\ndInc %g\ndLongP %g\ndLongA %g\n%s"
+        "saOutputOrder Time Eccentricity -LongP Inc\n"
+        % (modules, a, e, inc, lp, la, extra)
+    )
+
+
+def test_rd4_f4_apsidal_rate(tmp_path):
+    p_in = (
+        "dMass 1e-9\ndRadius -3\ndRotPeriod 0.0027\nsaModules distorb\n"
+        "dSemi 0.4\ndEcc 0.5\ndInc 1\ndLongP 0\ndLongA 0\nsOrbitModel rd4\n"
+        "saOutputOrder Time Eccentricity -LongP\n"
+    )
+    p_out = (
+        "dMass 1e-3\ndRadius -3\ndRotPeriod 0.0027\nsaModules distorb\n"
+        "dSemi 1.0\ndEcc 0.0\ndInc 1\ndLongP 0\ndLongA 0\n"
+        "saOutputOrder Time Eccentricity -LongP\n"
+    )
+    _, fw, _ = vplanet(tmp_path, dict(star=STAR, b=p_in, c=p_out), stop=2000)
+    rate_deg_per_kyr = ((fw["b"][-1][2] - fw["b"][0][2]) % 360.0) / 2.0
+    assert rate_deg_per_kyr == pytest.approx(89.7175, rel=0.005)

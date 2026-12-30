@@ -304,3 +304,38 @@ def test_ocean_tidal_q_output(tmp_path):
     )
     assert log["b"]["OceanTidalQ"] == pytest.approx(12.0, rel=1e-6)
     assert log["b"]["TidalQ"] == pytest.approx(12.0, rel=1e-6)
+
+
+def test_binary_periastron_and_flux(tmp_path):
+    s = "dMass %g\ndRadius 0.003\ndRotPeriod 0.1\nsaModules binary\niBodyType 1\n"
+    _, fw, _ = vplanet(
+        tmp_path,
+        dict(
+            a=s % 0.7 + "saOutputOrder Time -BinPriR\n",
+            b=s % 0.3 + "dSemi 0.2\ndEcc 0.3\ndLongP 50\ndLL13PhiAB 0\n",
+            c="dMass -1\ndRadius -1\ndRotPeriod 0.1\nsaModules binary\niBodyType 0\ndSemi 1\n",
+        ),
+        stop=1e-6,
+    )
+    assert fw["a"][0][1] == pytest.approx(0.3 * 0.2 * 0.7)
+
+    # Orbit-averaged instellation around a tight binary (a_bin << a_cbp)
+    d2 = tmp_path / "flux"
+    d2.mkdir()
+    sb = (
+        "dMass 0.5\ndRadius 0.003\ndRotPeriod 0.1\nsaModules binary stellar\n"
+        "sStellarModel none\ndLuminosity -0.5\niBodyType 1\n"
+    )
+    cbp = (
+        "dMass -1\ndRadius -1\ndRotPeriod 0.1\nsaModules binary\n"
+        "iBodyType 0\ndSemi 1.0\ndFreeEcc 0.4\n"
+    )
+    log, _, _ = vplanet(
+        d2,
+        dict(a=sb, b=sb + "dSemi 1e-4\ndEcc 0.0\n", c=cbp),
+        fwd=0,
+    )
+    a = log["c"]["SemiMajorAxis"]
+    e = log["c"]["Eccentricity"]
+    expected = LSUN / (4.0 * pi * a * a * sqrt(1.0 - e * e))
+    assert log["c"]["Instellation"] == pytest.approx(expected, rel=0.005)

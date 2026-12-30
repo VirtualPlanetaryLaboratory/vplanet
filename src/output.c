@@ -1757,15 +1757,15 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
   output[OUT_ORBKINENERGY].iModuleBit = EQTIDE + DISTORB + BINARY + SPINBODY;
   fnWrite[OUT_ORBKINENERGY]           = &WriteOrbKinEnergy;
 
-  fvFormattedString(&output[OUT_ORBKINENERGY].cName, "TotOrbEnergy");
-  fvFormattedString(&output[OUT_ORBKINENERGY].cDescr,
+  fvFormattedString(&output[OUT_TOTORBENERGY].cName, "TotOrbEnergy");
+  fvFormattedString(&output[OUT_TOTORBENERGY].cDescr,
                     "System's Total Orbital Energy");
-  fvFormattedString(&output[OUT_ORBKINENERGY].cNeg, "ergs");
-  output[OUT_ORBKINENERGY].bNeg       = 1;
-  output[OUT_ORBKINENERGY].dNeg       = 1e7;
-  output[OUT_ORBKINENERGY].iNum       = 1;
-  output[OUT_ORBKINENERGY].iModuleBit = EQTIDE + DISTORB + BINARY + SPINBODY;
-  fnWrite[OUT_ORBKINENERGY]           = &WriteTotOrbEnergy;
+  fvFormattedString(&output[OUT_TOTORBENERGY].cNeg, "ergs");
+  output[OUT_TOTORBENERGY].bNeg       = 1;
+  output[OUT_TOTORBENERGY].dNeg       = 1e7;
+  output[OUT_TOTORBENERGY].iNum       = 1;
+  output[OUT_TOTORBENERGY].iModuleBit = EQTIDE + DISTORB + BINARY + SPINBODY;
+  fnWrite[OUT_TOTORBENERGY]           = &WriteTotOrbEnergy;
 
   fvFormattedString(&output[OUT_ORBPOTENERGY].cName, "OrbPotEnergy");
   fvFormattedString(&output[OUT_ORBPOTENERGY].cDescr,

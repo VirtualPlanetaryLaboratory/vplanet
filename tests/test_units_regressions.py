@@ -253,3 +253,15 @@ def test_cumulative_xuv_flux_starts_at_zero(tmp_path):
     assert fw["b"][0][1] == pytest.approx(0.0, abs=1e-12)
     fxuv = fw["b"][0][2]
     assert log_final["b"]["CumulativeXUVFlux"] == pytest.approx(fxuv * 1e6, rel=1e-4)
+
+
+def test_orbkinenergy_output(tmp_path):
+    b = (
+        TPLANET.format(a=0.05)
+        + "saOutputOrder Time OrbKinEnergy TotOrbEnergy\n"
+    )
+    _, fw, _, _ = vplanet(tmp_path, dict(star=TSTAR + "saTidePerts b\n", b=b))
+    expected = (
+        G * MSUN * 300 * MEARTH / (2.0 * 0.05 * AU) / (MSUN * AU * AU / (YR * YR))
+    )
+    assert fw["b"][0][1] == pytest.approx(expected, rel=1e-4)

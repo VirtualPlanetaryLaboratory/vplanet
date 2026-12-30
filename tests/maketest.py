@@ -348,6 +348,12 @@ def ProcessUnits(data):
         if units == "W/m^2":
             v[0] = "u.W / u.m ** 2"
 
+        if units == "kg/m^2":
+            v[0] = "u.kg / u.m ** 2"
+
+        if units == "W/m^2/K":
+            v[0] = "u.W / (u.m ** 2 * u.K)"
+
         if units == "kg/s":
             v[0] = "u.kg / u.sec"
 

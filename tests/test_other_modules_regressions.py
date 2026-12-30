@@ -326,3 +326,24 @@ def test_poise_sea_ice_belt(tmp_path):
     assert row[1] == 1.0
     assert row[2] > 30.0
     assert row[3] < -30.0
+
+
+def test_auxiliary_output_no_lag(tmp_path):
+    star = (
+        "dMass 0.2\ndRotPeriod 0.003\ndAge 1e7\nsaModules stellar\n"
+        "sStellarModel baraffe\nsXUVModel none\ndSatXUVFrac 1e-3\n"
+        "saOutputOrder Time -Luminosity -LXUVStellar\n"
+    )
+    planet = (
+        "dMass -1\ndRadius -1\ndSemi 0.05\nsaModules atmesc\n"
+        "dSurfWaterMass -5\nsaOutputOrder Time FXUV\n"
+    )
+    _, fw = vplanet(
+        tmp_path,
+        dict(star=star, p=planet),
+        stop=1e8,
+        out=2e7,
+        eta=0.1,
+    )
+    for row in fw["star"]:
+        assert row[2] / row[1] == pytest.approx(1e-3, rel=1e-5)

@@ -227,3 +227,18 @@ def test_hz_eccentricity_limits(tmp_path):
     a_dry = log1["b"]["HZLimitDryRunaway"]
     absorbed = LSUN / (16.0 * pi * a_dry * a_dry * sqrt(0.75))
     assert absorbed == pytest.approx(415.0, rel=1e-4)
+
+
+def test_poise_default_climate_model(tmp_path):
+    vplanet(
+        tmp_path,
+        dict(
+            star=SUN,
+            e=(
+                "dMass -1\ndRadius -1\ndRotPeriod -1\ndSemi 1\ndObliquity 23\n"
+                "saModules poise\niLatCellNum 40\n"
+                "saOutputOrder Time TGlobal AreaIceCov\n"
+            ),
+        ),
+        stop=2,
+    )

@@ -2145,15 +2145,17 @@ void InitializeClimateParams(BODY *body, int iBody, int iVerbose) {
               malloc(body[iBody].iNumLats * sizeof(double));
       }
 
-      if (body[iBody].bCalcAB) {
-        /* Calculate A and B from williams and kasting 97 result */
-        body[iBody].daPlanckBAnn[iLat] = fdOLRdTwk97(body, iBody, iLat, ANN);
-        body[iBody].daPlanckAAnn[iLat] =
-              fdOLRwk97(body, iBody, iLat, ANN) -
-              body[iBody].daPlanckBAnn[iLat] * (body[iBody].daTempAnn[iLat]);
-      } else {
-        body[iBody].daPlanckBAnn[iLat] = body[iBody].dPlanckB;
-        body[iBody].daPlanckAAnn[iLat] = body[iBody].dPlanckA;
+      if (iLat != body[iBody].iNumLats) {
+        if (body[iBody].bCalcAB) {
+          /* Calculate A and B from williams and kasting 97 result */
+          body[iBody].daPlanckBAnn[iLat] = fdOLRdTwk97(body, iBody, iLat, ANN);
+          body[iBody].daPlanckAAnn[iLat] =
+                fdOLRwk97(body, iBody, iLat, ANN) -
+                body[iBody].daPlanckBAnn[iLat] * (body[iBody].daTempAnn[iLat]);
+        } else {
+          body[iBody].daPlanckBAnn[iLat] = body[iBody].dPlanckB;
+          body[iBody].daPlanckAAnn[iLat] = body[iBody].dPlanckA;
+        }
       }
 
       if (body[iBody].bMEPDiff) {
@@ -4726,6 +4728,11 @@ Is a specific latitude's sea component covered in ice?
 */
 double fbIceLatSea(BODY *body, int iBody, int iLat) {
 
+  if (body[iBody].iClimateModel == ANN) {
+    // Same threshold as in fvAlbedoAnnual; there is no seasonal cycle
+    return body[iBody].daTempAnn[iLat] <= -10.0;
+  }
+
   if (body[iBody].daSeaIceHeight[iLat] >= body[iBody].dMinIceHeight ||
       body[iBody].daTempMaxWater[iLat] < body[iBody].dFrzTSeaIce) {
     return 1;
@@ -4741,6 +4748,11 @@ Is a specific latitude's land component covered in ice?
 @param iBody Body in question
 */
 double fbIceLatLand(BODY *body, int iBody, int iLat) {
+  if (body[iBody].iClimateModel == ANN) {
+    // Same threshold as in fvAlbedoAnnual; there is no seasonal cycle
+    return body[iBody].daTempAnn[iLat] <= -10.0;
+  }
+
   if (body[iBody].daIceHeight[iLat] >= body[iBody].dMinIceHeight ||
       body[iBody].daTempMaxLand[iLat] < 0) {
     return 1;
@@ -5381,19 +5393,16 @@ void fvAreaIceCovered(BODY *body, int iBody) {
   body[iBody].dAreaIceCov = 0;
   for (iLat = 0; iLat < body[iBody].iNumLats; iLat++) {
 
-    if (body[iBody].iClimateModel == SEA) {
+    if (body[iBody].iClimateModel == ANN) {
+      // The annual model has one temperature per latitude and no land/water
+      body[iBody].dAreaIceCov += fbIceLatLand(body, iBody, iLat);
+      continue;
+    }
 
-      if (body[iBody].daIceMass[iLat] > 0 ||
-          body[iBody].daTempMaxLand[iLat] <= -2.0) {
+    if (body[iBody].daIceMass[iLat] > 0 ||
+        body[iBody].daTempMaxLand[iLat] <= -2.0) {
 
-        body[iBody].dAreaIceCov += body[iBody].daLandFrac[iLat];
-      }
-    } else {
-
-      if (body[iBody].daTempMaxLand[iLat] <= -10.0) {
-
-        body[iBody].dAreaIceCov += body[iBody].daLandFrac[iLat];
-      }
+      body[iBody].dAreaIceCov += body[iBody].daLandFrac[iLat];
     }
     if (body[iBody].daTempMaxWater[iLat] < -2) {
 

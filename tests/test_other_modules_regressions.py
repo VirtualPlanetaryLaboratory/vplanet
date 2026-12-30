@@ -270,3 +270,40 @@ def test_poise_olr_hm16_annual_and_sms09(tmp_path):
     assert clim_files
     rows = [[float(x) for x in l.split()] for l in open(clim_files[0])][-40:]
     assert rows[0][2] == pytest.approx(268.382, abs=0.1)
+
+
+def test_poise_meridional_flux(tmp_path):
+    n = 60
+    s_si = (
+        "dMass 1.988416e30\ndRadius 6.957e8\ndRotPeriod 2.2e6\n"
+        "saModules stellar\nsStellarModel none\ndLuminosity -1\n"
+    )
+    e_si = (
+        "dMass -1\ndRadius -1\ndRotPeriod -1\ndSemi -1\ndObliquity 23.5\n"
+        "dEcc 0.0\nsaModules poise\niLatCellNum 60\nsClimateModel ann\n"
+        "saOutputOrder Time TGlobal\n"
+        "saGridOutput Time Latitude TempLat FluxMerid FluxIn FluxOut\n"
+    )
+    vplanet(
+        tmp_path,
+        dict(star=s_si, e=e_si),
+        stop=7e7,
+        out=3.5e7,
+        dolog=0,
+        umass="kg",
+        ulen="m",
+        utime="sec",
+    )
+    clim_files = glob.glob(str(tmp_path / "*.Climate"))
+    assert clim_files
+    rows = [[float(x) for x in l.split()] for l in open(clim_files[0])][-n:]
+    area = 2.0 * pi * REARTH * REARTH * 2.0 / n
+    cum = 0.0
+    checked = 0
+    for i, r in enumerate(rows):
+        if i in (n // 4, n - n // 6):
+            expected = cum + 0.5 * (r[4] - r[5]) * area
+            assert r[3] == pytest.approx(expected, rel=0.05)
+            checked += 1
+        cum += (r[4] - r[5]) * area
+    assert checked == 2

@@ -6107,8 +6107,8 @@ void PoiseAnnual(BODY *body, int iBody) {
 
     body[iBody].daFlux[iLat] =
           -2. * PI * (body[iBody].dRadius * body[iBody].dRadius) *
-          sqrt(1.0 - (sin(body[iBody].daLats[iLat]) *
-                      sin(body[iBody].daLats[iLat]))) *
+          (1.0 -
+           (sin(body[iBody].daLats[iLat]) * sin(body[iBody].daLats[iLat]))) *
           body[iBody].daDMidPt[iLat] * body[iBody].daTGrad[iLat];
 
     body[iBody].daFluxIn[iLat] = (1.0 - body[iBody].daAlbedoAnn[iLat]) *
@@ -7189,8 +7189,8 @@ void fvFluxesByLatitude(BODY *body, int iBody, int iNyear, int iNstep) {
                                         body[iBody].daDiffusionSea[iLat]);
     body[iBody].daFlux[iLat] =
           -2. * PI * (body[iBody].dRadius * body[iBody].dRadius) *
-          sqrt(1.0 - (sin(body[iBody].daLats[iLat]) *
-                      sin(body[iBody].daLats[iLat]))) *
+          (1.0 -
+           (sin(body[iBody].daLats[iLat]) * sin(body[iBody].daLats[iLat]))) *
           body[iBody].daDMidPt[iLat] * body[iBody].daTGrad[iLat];
     body[iBody].daFluxAvg[iLat] +=
           body[iBody].daFlux[iLat] / body[iBody].iNStepInYear;

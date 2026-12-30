@@ -205,3 +205,25 @@ def test_bondi_radius_semi_scaling(tmp_path):
 
 def test_force_flag(tmp_path):
     vplanet(tmp_path, dict(star=SUN), args=("-q", "-f"))
+
+
+def test_hz_eccentricity_limits(tmp_path):
+    def p(a):
+        return (
+            "dMass -1\ndRadius -1\ndRotPeriod 0.0027\ndSemi %.12g\ndEcc 0.5\n"
+            "saModules atmesc\ndSurfWaterMass -1\n" % a
+        )
+
+    d1 = tmp_path / "at1"
+    d1.mkdir()
+    log1, _ = vplanet(d1, dict(star=SUN + "dTemperature 5780\n", b=p(1.0)), fwd=0)
+    a_rg = log1["b"]["RGLimit"] / AU
+    d2 = tmp_path / "atrg"
+    d2.mkdir()
+    log2, _ = vplanet(d2, dict(star=SUN + "dTemperature 5780\n", b=p(a_rg)), fwd=0)
+    assert log2["b"]["Instellation"] / log2["b"]["RunawayGreenhouseFlux"] == pytest.approx(
+        1.0, rel=1e-4
+    )
+    a_dry = log1["b"]["HZLimitDryRunaway"]
+    absorbed = LSUN / (16.0 * pi * a_dry * a_dry * sqrt(0.75))
+    assert absorbed == pytest.approx(415.0, rel=1e-4)

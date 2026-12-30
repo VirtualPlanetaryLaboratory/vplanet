@@ -2872,9 +2872,9 @@ void WriteRGLimit(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
   if (fbFloatComparison(body[0].dLuminosity, 0)) {
     *dTmp = -1;
   } else {
-    *dTmp = pow(4 * PI * flux /
-                      (body[0].dLuminosity *
-                       pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5)),
+    *dTmp = pow(4 * PI * flux *
+                      pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5) /
+                      body[0].dLuminosity,
                 -0.5);
   }
 

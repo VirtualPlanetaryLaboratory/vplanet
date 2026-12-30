@@ -198,7 +198,7 @@ double fdRadiusRotVelToFreq(double dRotVel, double dRadius) {
   @return Body's Radius
 */
 double fdDensityMassToRadius(double dDensity, double dMass) {
-  return pow((3 * dDensity / (4 * PI * dMass)), (1. / 3));
+  return pow((3 * dMass / (4 * PI * dDensity)), (1. / 3));
 }
 
 /**
@@ -210,7 +210,7 @@ double fdDensityMassToRadius(double dDensity, double dMass) {
   @return Body's mass
 */
 double fdMassFromRadiusDensity(double dRadius, double dDensity) {
-  return 4 * PI * pow(dRadius, 3) / (3 * dDensity);
+  return 4 * PI * pow(dRadius, 3) * dDensity / 3;
 }
 
 /**
@@ -258,7 +258,7 @@ double fdRadToMass_ReidHawley(double dRadius) {
   double x, y;
 
   x = log10(dRadius / RSUN);
-  y = 0.1277 + 2.185 * x + 3.135 * x * x + 1.9031 * x * x * x;
+  y = 0.1424 + 1.568 * x - 0.2342 * x * x - 0.5581 * x * x * x;
 
   return pow(10, y) * MSUN;
 }
@@ -277,7 +277,7 @@ double fdMassToRad_ReidHawley(double dMass) {
   double x, y;
 
   x = log10(dMass / MSUN);
-  y = 0.1424 + 1.568 * x - 0.2342 * x * x - 0.5581 * x * x * x;
+  y = 0.01277 + 2.185 * x + 3.135 * x * x + 1.9031 * x * x * x;
 
   return pow(10, y) * RSUN;
 }
@@ -293,9 +293,9 @@ double fdMassToRad_GordaSvech99(double dMass) {
   dMass = log10(dMass / MSUN);
 
   if (dMass > 0.14) {
-    return pow(10, (0.096 + 0.652 * log10(dMass))) * RSUN;
+    return pow(10, (0.096 + 0.652 * dMass)) * RSUN;
   } else {
-    return pow(10, (0.1 + 1.03 * log10(dMass))) * RSUN;
+    return pow(10, (0.1 + 1.03 * dMass)) * RSUN;
   }
 }
 
@@ -315,7 +315,7 @@ double fdRadToMass_GordaSvech99(double dRadius) {
   x = log10(dRadius / RSUN);
   y = -0.09709 + 0.9709 * x - 2.502e-5 * x * x - 1.34e-5 * x * x * x;
 
-  return pow(10, y);
+  return pow(10, y) * MSUN;
 }
 
 
@@ -350,7 +350,7 @@ double fdRadToMass_BaylessOrosz06(double dRadius) {
   double dMass;
 
   dRadius = dRadius / RSUN;
-  dMass   = -0.03477 + 1.07146 * dRadius - 8.171 * dRadius * dRadius -
+  dMass   = -0.03477 + 1.07146 * dRadius - 8.171e-4 * dRadius * dRadius -
           0.0412 * dRadius * dRadius * dRadius;
 
   return dMass * MSUN;

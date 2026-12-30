@@ -736,11 +736,12 @@ void VerifyMassRad(BODY *body, CONTROL *control, OPTIONS *options, char cFile[],
 
   /* Was radius set, but not mass? */
   if (options[OPT_RADIUS].iLine[iFile] > -1) {
-    if (options[OPT_MASSRAD].iLine[iFile] >= -1 &&
-        options[OPT_DENSITY].iLine[iFile] >= -1) {
-      VerifyTwoOfThreeExit(options[OPT_MASS].cName, options[OPT_MASSRAD].cName,
+    if (options[OPT_MASSRAD].iLine[iFile] > -1 &&
+        options[OPT_DENSITY].iLine[iFile] > -1) {
+      VerifyTwoOfThreeExit(options[OPT_RADIUS].cName,
+                           options[OPT_MASSRAD].cName,
                            options[OPT_DENSITY].cName,
-                           options[OPT_MASS].iLine[iFile],
+                           options[OPT_RADIUS].iLine[iFile],
                            options[OPT_MASSRAD].iLine[iFile],
                            options[OPT_DENSITY].iLine[iFile], cFile, iVerbose);
     }

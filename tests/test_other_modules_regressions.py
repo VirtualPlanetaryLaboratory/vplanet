@@ -170,3 +170,18 @@ def test_thermint_core_partition(tmp_path):
     )
     assert log["e"]["ChiIC"] / log["e"]["ChiOC"] == pytest.approx(0.01, rel=1e-6)
     assert log["e"]["ChiIC"] < 0.01
+
+
+def test_kopparapu_2013_solar_teff(tmp_path):
+    log, _ = vplanet(
+        tmp_path,
+        dict(
+            star=SUN + "dTemperature 5780\n",
+            b="dMass -1\ndRadius -1\ndRotPeriod 0.0027\ndSemi 1\n",
+        ),
+        fwd=0,
+    )
+    assert log["star"]["HZLimRunaway"] / AU == pytest.approx(sqrt(1.0 / 1.0385), rel=1e-4)
+    assert log["star"]["HZLimMaxGreenhouse"] / AU == pytest.approx(
+        sqrt(1.0 / 0.3507), rel=1e-4
+    )

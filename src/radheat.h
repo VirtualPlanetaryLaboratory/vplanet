@@ -31,7 +31,7 @@
 /* 26Al -- Masses, numbers and powers from Wikipedia XXX Check! */
 #define ENERGY26AL 6.4153392709791e-13 /**< [J] Decay energy of Aluminum-26 */
 #define MASS26AL 26 * ATOMMASS         /**< [kg] Mass of a 26Al atom */
-#define HALFLIFE26AL 2.26267992e13     /**< [s] Half-life of 26Al */
+#define HALFLIFE26AL 3.2643571e13      /**< [s] Mean life of 26Al */
 /* Mantle */
 #define EMASSMAN26AL 4.6e18 /**< [kg]  Default mantle mass of 26Al */
 #define ENUMMAN26AL                                                            \

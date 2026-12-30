@@ -284,3 +284,23 @@ def test_atmesc_envelope_default_benvtides(tmp_path):
         fwd=0,
     )
     assert log["b"]["ImK2"] == pytest.approx(-0.3 / 100.0)
+
+
+def test_ocean_tidal_q_output(tmp_path):
+    p = (
+        "dMass -5\ndRadius -2\ndRotPeriod 0.0027\ndSemi 0.05\n"
+        "saModules atmesc eqtide\nsaTidePerts star\n"
+        "bOceanTides 1\nbUseOuterTidalQ 1\ndSurfWaterMass -1\n"
+        "dK2Ocean 0.3\ndTidalQOcean 12\n"
+    )
+    log, _, _ = vplanet(
+        tmp_path,
+        dict(
+            star=TSTAR.replace("eqtide", "eqtide stellar")
+            + "sStellarModel none\ndLuminosity -1\nsaTidePerts b\n",
+            b=p,
+        ),
+        fwd=0,
+    )
+    assert log["b"]["OceanTidalQ"] == pytest.approx(12.0, rel=1e-6)
+    assert log["b"]["TidalQ"] == pytest.approx(12.0, rel=1e-6)

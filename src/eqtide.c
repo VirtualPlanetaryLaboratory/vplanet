@@ -2422,8 +2422,8 @@ void WriteTidalQOcean(BODY *body, CONTROL *control, OUTPUT *output,
                       double *dTmp, char **cUnit) {
 
   /* Return -1 if dImK2Ocean is 0. There may be a better way to do this. */
-  if (body[iBody].dImK2Ocean > 0) {
-    *dTmp = body[iBody].dK2Ocean / body[iBody].dImK2Ocean;
+  if (body[iBody].dImK2Ocean < 0) {
+    *dTmp = -body[iBody].dK2Ocean / body[iBody].dImK2Ocean;
   } else {
     *dTmp = -1;
   }
@@ -2436,8 +2436,8 @@ void WriteTidalQEnv(BODY *body, CONTROL *control, OUTPUT *output,
                     double *dTmp, char **cUnit) {
 
   /* Return -1 if dImK2Env is 0. There may be a better way to do this. */
-  if (body[iBody].dImK2Env > 0) {
-    *dTmp = body[iBody].dK2Env / body[iBody].dImK2Env;
+  if (body[iBody].dImK2Env < 0) {
+    *dTmp = -body[iBody].dK2Env / body[iBody].dImK2Env;
   } else {
     *dTmp = -1;
   }

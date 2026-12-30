@@ -3980,7 +3980,7 @@ void InitializeOptionsGeneral(OPTIONS *options, fnReadOption fnRead[]) {
   fvFormattedString(&options[OPT_HALTMAXECC].cDimension, "nd");
   options[OPT_HALTMAXECC].dDefault   = 1;
   options[OPT_HALTMAXECC].iType      = 2;
-  options[OPT_HALTMAXECC].iModuleBit = EQTIDE + DISTORB;
+  options[OPT_HALTMAXECC].iModuleBit = EQTIDE + DISTORB + POISE;
   options[OPT_HALTMAXECC].bNeg       = 0;
   options[OPT_HALTMAXECC].iFileType  = 2;
   fnRead[OPT_HALTMAXECC]             = &ReadHaltMaxEcc;

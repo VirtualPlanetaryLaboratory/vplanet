@@ -1513,7 +1513,7 @@ void fdHabitableZoneKopparapu2013(BODY *body, int iNumBodies,
   dCoeffD[5] = -3.8282e-16;
 
   // Assume central body's effective temperature? Is there a Better way?
-  dT_star = body[0].dTemperature - 5700;
+  dT_star = body[0].dTemperature - 5780;
 
   for (iLimit = 0; iLimit < 6; iLimit++) {
     dSeff[iLimit] = dSeffSun[iLimit] + dCoeffA[iLimit] * dT_star +

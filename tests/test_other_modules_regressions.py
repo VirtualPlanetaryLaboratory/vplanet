@@ -242,3 +242,31 @@ def test_poise_default_climate_model(tmp_path):
         ),
         stop=2,
     )
+
+
+def test_poise_olr_hm16_annual_and_sms09(tmp_path):
+    d1 = tmp_path / "hm16"
+    d1.mkdir()
+    e_hm = (
+        "dMass -1\ndRadius -1\ndRotPeriod 0.00273\ndSemi 1\ndObliquity 23.5\n"
+        "saModules poise\niLatCellNum 40\nsClimateModel ann\nbCalcAB 1\n"
+        "iOLRModel hm16\ndpCO2 3.3e-4\nsaOutputOrder Time TGlobal\n"
+    )
+    vplanet(d1, dict(star=SUN, e=e_hm), stop=2, out=1, dolog=0)
+
+    # With bCalcAB 1 and bMEPDiff 1, sms09 OLR slope sets the MEP diffusion
+    # and shifts polar equilibrium temperature (~268.38 K vs ~269.06 K before fix).
+    d2 = tmp_path / "sms09"
+    d2.mkdir()
+    e_sms = (
+        "dMass -1\ndRadius -1\ndRotPeriod 0.00273\ndSemi 1\ndObliquity 23.5\n"
+        "saModules poise\niLatCellNum 40\nsClimateModel sea\niNumYears 5\n"
+        "iNStepInYear 40\nbSeaIceModel 0\nbCalcAB 1\nbMEPDiff 1\n"
+        "iOLRModel sms09\nsaOutputOrder Time TGlobal\n"
+        "saGridOutput Time Latitude TempLat\n"
+    )
+    vplanet(d2, dict(star=SUN, e=e_sms), stop=1, out=1, dolog=0)
+    clim_files = glob.glob(str(d2 / "*.Climate"))
+    assert clim_files
+    rows = [[float(x) for x in l.split()] for l in open(clim_files[0])][-40:]
+    assert rows[0][2] == pytest.approx(268.382, abs=0.1)

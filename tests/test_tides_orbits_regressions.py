@@ -140,3 +140,28 @@ def test_halt_max_mutual_inc(tmp_path):
         extra="dHaltMaxMutualInc 10",
     )
     assert fw["b"][-1][0] < 1e4
+
+
+def test_inv_plane_coplanar(tmp_path):
+    _, fw, _ = vplanet(
+        tmp_path,
+        dict(
+            star=STAR,
+            b=orbit(0.5, 0.05, 0, 30, 0, "sOrbitModel rd4\nbInvPlane 1\n"),
+            c=orbit(1, 0.08, 0, 200, 0),
+        ),
+    )
+    assert fw["b"][0][1:3] == pytest.approx([0.05, 30])
+
+
+def test_spinbody_coplanar_elements(tmp_path):
+    star = STAR + "saModules spinbody\nbUseOrbParams 1\ndMeanA 0\n"
+    planet = (
+        "dMass -1\ndRadius -1\ndRotPeriod 0.0027\ndSemi 1\nsaModules spinbody\n"
+        "dEcc 0.1\ndInc 0\ndLongA 0\ndLongP 100\ndMeanA 40\nbUseOrbParams 1\n"
+        "saOutputOrder Time -LongP -ArgP -MeanAnomaly\n"
+    )
+    _, fw, _ = vplanet(tmp_path, dict(star=star, p=planet), stop=0.01)
+    assert fw["p"][0][1] == pytest.approx(100.0, rel=1e-4)
+    assert fw["p"][0][2] == pytest.approx(100.0, rel=1e-4)
+    assert fw["p"][0][3] == pytest.approx(40.0, rel=1e-4)

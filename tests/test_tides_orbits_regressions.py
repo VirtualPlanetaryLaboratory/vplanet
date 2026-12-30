@@ -339,3 +339,50 @@ def test_binary_periastron_and_flux(tmp_path):
     e = log["c"]["Eccentricity"]
     expected = LSUN / (4.0 * pi * a * a * sqrt(1.0 - e * e))
     assert log["c"]["Instellation"] == pytest.approx(expected, rel=0.005)
+
+
+def test_binary_ll13_dk0_sign(tmp_path):
+    m0, m1 = 0.7 * MSUN, 0.2 * MSUN
+    a_bin = 0.22 * AU
+    n_ab = sqrt(G * (m0 + m1) / (a_bin ** 3))
+    h_sec = 2000.0
+    h_yr = h_sec / YR
+    n_steps = 120
+
+    s_a = "dMass 0.7\ndRadius 0.003\ndRotPeriod 0.1\nsaModules binary\niBodyType 1\n"
+    s_b = (
+        "dMass 0.2\ndRadius 0.002\ndRotPeriod 0.1\nsaModules binary\niBodyType 1\n"
+        "dSemi 0.22\ndEcc 0.0\ndLongP 0.0\ndLL13PhiAB 0.0\n"
+    )
+    cbp = (
+        "dMass -1e-6\ndRadius -1\ndRotPeriod 0.1\nsaModules binary\niBodyType 0\n"
+        "dSemi 0.9\ndFreeEcc 0.0\nsaOutputOrder Time CBPR CBPPhi\n"
+    )
+    _, fw, _ = vplanet(
+        tmp_path,
+        dict(a=s_a, b=s_b, c=cbp),
+        stop=n_steps * h_yr,
+        out=h_yr,
+        vardt=0,
+        extra="dTimeStep %.16e" % h_yr,
+    )
+    rows = fw["c"]
+    xs = [r[1] * AU * cos(radians(r[2])) for r in rows]
+    ys = [r[1] * AU * sin(radians(r[2])) for r in rows]
+    err_sq, ref_sq = 0.0, 0.0
+    for i in range(1, len(rows) - 1):
+        t = rows[i][0] * YR
+        ax = (xs[i + 1] - 2.0 * xs[i] + xs[i - 1]) / (h_sec * h_sec)
+        ay = (ys[i + 1] - 2.0 * ys[i] + ys[i - 1]) / (h_sec * h_sec)
+        th = n_ab * t
+        x1 = a_bin * m0 / (m0 + m1) * cos(th)
+        y1 = a_bin * m0 / (m0 + m1) * sin(th)
+        x0 = -a_bin * m1 / (m0 + m1) * cos(th)
+        y0 = -a_bin * m1 / (m0 + m1) * sin(th)
+        d0 = hypot(xs[i] - x0, ys[i] - y0)
+        d1 = hypot(xs[i] - x1, ys[i] - y1)
+        gx = -G * (m0 * (xs[i] - x0) / d0 ** 3 + m1 * (xs[i] - x1) / d1 ** 3)
+        gy = -G * (m0 * (ys[i] - y0) / d0 ** 3 + m1 * (ys[i] - y1) / d1 ** 3)
+        err_sq += (ax - gx) ** 2 + (ay - gy) ** 2
+        ref_sq += gx ** 2 + gy ** 2
+    assert sqrt(err_sq / ref_sq) < 2e-3

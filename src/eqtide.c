@@ -4426,7 +4426,7 @@ void fdaCTLF(BODY *body, double dEcc, int iBody, int iPert) {
 
 double fdCTLTidePower(BODY *body, int iBody) {
   int iPert, iOrbiter, iIndex;
-  double dPower = 0;
+  double dPower = 0, dPertPower;
 
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     if (iBody == 0) {
@@ -4436,19 +4436,20 @@ double fdCTLTidePower(BODY *body, int iBody) {
     }
     iIndex = body[iBody].iaTidePerts[iPert];
 
-    dPower += (body[iBody].dTidalF[iIndex][0] /
-                     pow(body[iBody].dTidalBeta[iIndex], 15) -
-               2 * body[iBody].dTidalF[iIndex][1] *
-                     cos(body[iBody].dObliquity) * body[iBody].dRotRate /
-                     (pow(body[iBody].dTidalBeta[iIndex], 12) *
-                      body[iOrbiter].dMeanMotion));
-    dPower += ((1 + cos(body[iBody].dObliquity) * cos(body[iBody].dObliquity)) /
+    dPertPower = body[iBody].dTidalF[iIndex][0] /
+                       pow(body[iBody].dTidalBeta[iIndex], 15) -
+                 2 * body[iBody].dTidalF[iIndex][1] *
+                       cos(body[iBody].dObliquity) * body[iBody].dRotRate /
+                       (pow(body[iBody].dTidalBeta[iIndex], 12) *
+                        body[iOrbiter].dMeanMotion);
+    dPertPower += ((1 + cos(body[iBody].dObliquity) *
+                          cos(body[iBody].dObliquity)) /
                2) *
               body[iBody].dTidalF[iIndex][4] * body[iBody].dRotRate *
               body[iBody].dRotRate /
               (pow(body[iBody].dTidalBeta[iIndex], 9) *
                body[iOrbiter].dMeanMotion * body[iOrbiter].dMeanMotion);
-    dPower *= body[iBody].dTidalZ[iIndex];
+    dPower += dPertPower * body[iBody].dTidalZ[iIndex];
   }
 
   return dPower;

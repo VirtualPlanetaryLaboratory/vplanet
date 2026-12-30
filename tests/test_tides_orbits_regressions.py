@@ -202,3 +202,21 @@ def test_force_eq_spin_false(tmp_path):
         fwd=0,
     )
     assert log["b"]["RotPer"] == pytest.approx(0.01 * YR)
+
+
+def test_ctl_power_is_additive(tmp_path):
+    def power(names):
+        d = tmp_path / "".join(names)
+        d.mkdir()
+        b = {n: TPLANET.format(a=dict(b=0.05, c=0.1)[n]) for n in names}
+        log, _, _ = vplanet(
+            d,
+            dict(
+                star=TSTAR + "sTideModel t8\nsaTidePerts %s\n" % " ".join(names),
+                **b,
+            ),
+            fwd=0,
+        )
+        return log["star"]["PowerEqtide"]
+
+    assert power(["b", "c"]) == pytest.approx(power(["b"]) + power(["c"]), rel=1e-6)

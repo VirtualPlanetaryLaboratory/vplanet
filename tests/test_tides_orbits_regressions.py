@@ -104,3 +104,18 @@ def test_rd4_f4_apsidal_rate(tmp_path):
     _, fw, _ = vplanet(tmp_path, dict(star=STAR, b=p_in, c=p_out), stop=2000)
     rate_deg_per_kyr = ((fw["b"][-1][2] - fw["b"][0][2]) % 360.0) / 2.0
     assert rate_deg_per_kyr == pytest.approx(89.7175, rel=0.005)
+
+
+def test_ll2_nonzero_age(tmp_path):
+    a = "dAge 1e6\n"
+    _, fw, _ = vplanet(
+        tmp_path,
+        dict(
+            star=STAR + a,
+            b=orbit(0.5, 0.05, 2, 30, 40, a + "sOrbitModel ll2\n"),
+            c=orbit(1, 0.08, 1, 200, 300, a),
+        ),
+        stop=50,
+    )
+    assert fw["b"][-1][1] == pytest.approx(0.05, rel=0.01)
+    assert fw["b"][-1][2] == pytest.approx(30.48, rel=0.05)

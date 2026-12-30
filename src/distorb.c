@@ -2991,8 +2991,14 @@ void ScaleEigenVec(BODY *body, EVOLVE *evolve, SYSTEM *system) {
       system->daEigenVecInc[j][i] *= system->daT[i];
     }
 
-    system->daEigenPhase[0][i] = atan2(system->dah0[i], system->dak0[i]);
-    system->daEigenPhase[1][i] = atan2(system->dap0[i], system->daq0[i]);
+    /* The solution is evaluated at the bodies' age, which need not be 0 when
+       the eigenvectors are scaled to the current orbits. */
+    system->daEigenPhase[0][i] =
+          atan2(system->dah0[i], system->dak0[i]) -
+          system->daEigenValEcc[0][i] / YEARSEC * body[i + 1].dAge;
+    system->daEigenPhase[1][i] =
+          atan2(system->dap0[i], system->daq0[i]) -
+          system->daEigenValInc[0][i] / YEARSEC * body[i + 1].dAge;
   }
 }
 
@@ -3081,11 +3087,16 @@ void RecalcEigenVals(BODY *body, EVOLVE *evolve, SYSTEM *system) {
     ScaleEigenVec(body, evolve, system);
     for (iBody = 1; iBody < evolve->iNumBodies - 1; iBody++) {
       for (jBody = iBody + 1; jBody < evolve->iNumBodies; jBody++) {
+        if (body[iBody].dSemi < body[jBody].dSemi) {
+          alpha1 = body[iBody].dSemi / body[jBody].dSemi;
+        } else {
+          alpha1 = body[jBody].dSemi / body[iBody].dSemi;
+        }
         for (j = 0; j < 2; j++) {
           system->daLaplaceD[0][system->iaLaplaceN[iBody][jBody]][j] =
                 fndDerivLaplaceCoeff(1, alpha1, j + 1, 1.5);
-          system->daAlpha0[0][system->iaLaplaceN[iBody][jBody]][j] = alpha1;
         }
+        system->daAlpha0[0][system->iaLaplaceN[iBody][jBody]][0] = alpha1;
       }
     }
     //     printf("Eigenvalues recalculated at %f

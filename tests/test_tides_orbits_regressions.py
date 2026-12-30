@@ -119,3 +119,10 @@ def test_ll2_nonzero_age(tmp_path):
     )
     assert fw["b"][-1][1] == pytest.approx(0.05, rel=0.01)
     assert fw["b"][-1][2] == pytest.approx(30.48, rel=0.05)
+
+
+def test_default_orbit_model_runs(tmp_path):
+    vplanet(
+        tmp_path,
+        dict(star=STAR, b=orbit(0.5, 0.05, 1, 30, 0), c=orbit(1, 0.08, 1, 200, 90)),
+    )

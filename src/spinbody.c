@@ -712,11 +712,17 @@ void Bary2OrbElems(BODY *body, int iBody) {
     body[iBody].dQinc = body[iBody].dSinc * cos(body[iBody].dLongA);
 
     // Solve for w and f
-    sinwf = body[iBody].dHCartPos[2] /
-            (normr * sin(body[iBody].dInc)); // Error when dInc=0
-    coswf = (body[iBody].dHCartPos[0] / normr +
-             sin(body[iBody].dLongA) * sinwf * cos(body[iBody].dInc)) /
-            cos(body[iBody].dLongA);
+    /* Position along, and perpendicular to, the ascending node in the orbital
+       plane; h x node completes the frame, so no division by sin(i) or
+       cos(Omega) is needed. With h along z, LongA is atan2(0,0) = 0. */
+    coswf = (body[iBody].dHCartPos[0] * cos(body[iBody].dLongA) +
+             body[iBody].dHCartPos[1] * sin(body[iBody].dLongA)) /
+            normr;
+    sinwf = ((body[iBody].dHCartPos[1] * cos(body[iBody].dLongA) -
+              body[iBody].dHCartPos[0] * sin(body[iBody].dLongA)) *
+                   cos(body[iBody].dInc) +
+             body[iBody].dHCartPos[2] * sin(body[iBody].dInc)) /
+            normr;
     if (body[iBody].dEcc != 0) { // No true anomaly for circular orbits
       sinfAngle = body[iBody].dSemi * (1 - body[iBody].dEccSq) * rdot /
                   (normh * body[iBody].dEcc);

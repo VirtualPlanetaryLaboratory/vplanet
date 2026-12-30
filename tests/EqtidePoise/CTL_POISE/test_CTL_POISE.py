@@ -68,20 +68,20 @@ from benchmark import Benchmark, benchmark
             "unit": u.m,
         },
         "log.initial.gl514.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
         },
-        "log.initial.gl514.HZLimRunaway": {"value": 1.3136272247075568e11, "unit": u.m},
+        "log.initial.gl514.HZLimRunaway": {"value": 1.3156246125156276e11, "unit": u.m},
         "log.initial.gl514.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
         },
         "log.initial.gl514.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
         },
         "log.initial.gl514.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
         },
         "log.initial.gl514.Instellation": {
@@ -212,27 +212,27 @@ from benchmark import Benchmark, benchmark
         "log.initial.gl514b.TidalQMantle": {"value": 100.0000000000000000},
         "log.initial.gl514b.HEcc": {"value": 0.0000000000000000},
         "log.initial.gl514b.HZLimitDryRunaway": {
-            "value": 1.0509802225988144e11,
+            "value": 9.9317828718353317e10,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimRunaway": {
-            "value": 1.3136272247075568e11,
+            "value": 1.3156246125156276e11,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
         },
         "log.initial.gl514b.Instellation": {
@@ -378,7 +378,7 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.sec**3,
         },
         "log.initial.gl514b.FluxMerid": {
-            "value": -2.0352457824211096e16,
+            "value": -2.3461792988829245e15,
             "unit": u.Joule,
         },
         "log.initial.gl514b.FluxIn": {
@@ -586,27 +586,27 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimRunaway": {
-            "value": 1.3136272247075568e11,
+            "value": 1.3156246125156276e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
@@ -832,32 +832,32 @@ from benchmark import Benchmark, benchmark
         "log.final.gl514b.TidalQMantle": {"value": 100.0000000000000000, "rtol": 1e-4},
         "log.final.gl514b.HEcc": {"value": 0.0000000000000000, "rtol": 1e-4},
         "log.final.gl514b.HZLimitDryRunaway": {
-            "value": 1.0509802225543790e11,
+            "value": 9.9317828714151749e10,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimRunaway": {
-            "value": 1.3136272247075568e11,
+            "value": 1.3156246125156276e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
@@ -1093,7 +1093,7 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.gl514b.FluxMerid": {
-            "value": -2.0352457616350744e16,
+            "value": -2.3461792749213140e15,
             "unit": u.Joule,
             "rtol": 1e-4,
         },

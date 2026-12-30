@@ -1120,7 +1120,7 @@ void ReadMinIceSheetHeight(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     } else {
       body[iFile - 1].dMinIceHeight =
-            dTmp * fdUnitsLength(control->Units[iFile].iTime);
+            dTmp * fdUnitsLength(control->Units[iFile].iLength);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {

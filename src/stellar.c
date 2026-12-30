@@ -379,9 +379,9 @@ void ReadLuminosityAmplitude(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     else
       body[iFile - 1].dLuminosityAmplitude =
-            dTmp * fdUnitsPower(control->Units[iFile - 1].iTime,
-                                control->Units[iFile - 1].iMass,
-                                control->Units[iFile - 1].iLength);
+            dTmp * fdUnitsPower(control->Units[iFile].iTime,
+                                control->Units[iFile].iMass,
+                                control->Units[iFile].iLength);
     ;
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0)
@@ -407,7 +407,7 @@ void ReadLuminosityPeriod(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     } else {
       body[iFile - 1].dLuminosityFrequency =
-            dTmp * fdUnitsTime(control->Units[iFile - 1].iTime);
+            dTmp * fdUnitsTime(control->Units[iFile].iTime);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
@@ -436,7 +436,7 @@ void ReadLuminosityPhase(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     else
       body[iFile - 1].dLuminosityPhase =
-            dTmp * fdUnitsAngle(control->Units[iFile - 1].iAngle);
+            dTmp * fdUnitsAngle(control->Units[iFile].iAngle);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0)
     body[iFile - 1].dLuminosityPhase = options->dDefault;

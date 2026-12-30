@@ -781,7 +781,8 @@ void ReadOxygenMass(BODY *body, CONTROL *control, FILES *files,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dOxygenMass = dTmp;
+    body[iFile - 1].dOxygenMass =
+          dTmp * fdUnitsMass(control->Units[iFile].iMass);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
     body[iFile - 1].dOxygenMass = options->dDefault;
@@ -815,7 +816,8 @@ void ReadOxygenMantleMass(BODY *body, CONTROL *control, FILES *files,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dOxygenMantleMass = dTmp;
+    body[iFile - 1].dOxygenMantleMass =
+          dTmp * fdUnitsMass(control->Units[iFile].iMass);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
     body[iFile - 1].dOxygenMantleMass = options->dDefault;

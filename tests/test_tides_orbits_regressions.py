@@ -248,3 +248,39 @@ def test_star_dobl_dt_eqtide_outputs(tmp_path):
     )
     row = fw["star"][0]
     assert row[4] == pytest.approx(-sin(radians(20.0)) * radians(row[1]), rel=1e-4)
+
+
+def test_atmesc_keeps_tidal_q(tmp_path):
+    p = (
+        TPLANET.format(a=0.05).replace("saModules eqtide", "saModules atmesc eqtide")
+        + "dSurfWaterMass -1\n"
+    )
+    log, _, _ = vplanet(
+        tmp_path,
+        dict(
+            star=TSTAR.replace("eqtide", "eqtide stellar")
+            + "sStellarModel none\ndLuminosity -1\nsaTidePerts b\n",
+            b=p,
+        ),
+        fwd=0,
+    )
+    assert log["b"]["ImK2"] == pytest.approx(-0.3 / 1e4)
+
+
+def test_atmesc_envelope_default_benvtides(tmp_path):
+    p = (
+        "dMass -5\ndRadius -2\ndRotPeriod 0.0027\ndSemi 0.05\n"
+        "saModules atmesc eqtide\nsaTidePerts star\n"
+        "dEnvelopeMass -0.1\ndTidalQ 100\ndK2 0.3\n"
+        "sPlanetRadiusModel lopez12\n"
+    )
+    log, _, _ = vplanet(
+        tmp_path,
+        dict(
+            star=TSTAR.replace("eqtide", "eqtide stellar")
+            + "sStellarModel none\ndLuminosity -1\nsaTidePerts b\n",
+            b=p,
+        ),
+        fwd=0,
+    )
+    assert log["b"]["ImK2"] == pytest.approx(-0.3 / 100.0)

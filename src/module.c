@@ -1270,8 +1270,12 @@ void VerifyModuleMultiAtmescEqtide(BODY *body, UPDATE *update, CONTROL *control,
       if (!(body[iBody].dEnvelopeMass > body[iBody].dMinEnvelopeMass)) {
         body[iBody].bEnv = 0;
       } else {
-        body[iBody].bEnv     = 1;
-        body[iBody].dImK2Env = body[iBody].dK2Env / body[iBody].dTidalQEnv;
+        // Only activate envelope tides if user indicated they wanted to
+        if (options[OPT_TIDALQENV].iLine[iBody + 1] > -1 &&
+            options[OPT_K2ENV].iLine[iBody + 1] > -1) {
+          body[iBody].bEnv     = 1;
+          body[iBody].dImK2Env = -body[iBody].dK2Env / body[iBody].dTidalQEnv;
+        }
       }
       // what about an ocean?
       if (body[iBody].dSurfaceWaterMass <= body[iBody].dMinSurfaceWaterMass) {
@@ -1303,14 +1307,14 @@ body[iBody].dTidalQOcean;
               options[OPT_K2OCEAN].iLine[iBody + 1] > -1) {
             body[iBody].bOcean = 1;
             body[iBody].dImK2Ocean =
-                  body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
+                  -body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
           }
         }
         // Rory's trial ends here.
       }
 
       // there's definitely at least gonna be some rock...
-      body[iBody].dImK2Man = body[iBody].dK2Man / body[iBody].dTidalQMan;
+      body[iBody].dImK2Man = -body[iBody].dK2Man / body[iBody].dTidalQMan;
 
       // if there is an envelope/ocean, we calculate ImK2Env/ImK2Ocean
       if (body[iBody].bEnv && (body[iBody].dTidalQ != body[iBody].dTidalQEnv)) {
@@ -1319,7 +1323,7 @@ body[iBody].dTidalQOcean;
         }
         body[iBody].dTidalQ  = body[iBody].dTidalQEnv;
         body[iBody].dK2      = body[iBody].dK2Env;
-        body[iBody].dImK2Env = body[iBody].dK2Env / body[iBody].dTidalQEnv;
+        body[iBody].dImK2Env = -body[iBody].dK2Env / body[iBody].dTidalQEnv;
         body[iBody].dImK2    = body[iBody].dImK2Env;
       } else {
         if (body[iBody].bOcean &&
@@ -1327,15 +1331,17 @@ body[iBody].dTidalQOcean;
           fprintf(stderr, "Using dTidalQOcean for %s.\n", body[iBody].cName);
           body[iBody].dTidalQ = body[iBody].dTidalQOcean;
           body[iBody].dImK2Ocean =
-                body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
+                -body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
           body[iBody].dImK2 = body[iBody].dImK2Ocean;
           body[iBody].dK2   = body[iBody].dK2Ocean;
         } else if (!body[iBody].bEnv && !body[iBody].bOcean &&
+                   (options[OPT_TIDALQMANTLE].iLine[iBody + 1] > -1 ||
+                    options[OPT_K2MANTLE].iLine[iBody + 1] > -1) &&
                    (body[iBody].dTidalQ != body[iBody].dTidalQMan) &&
                    (iBody != 0)) {
           fprintf(stderr, "Using dTidalQMan for %s.\n", body[iBody].cName);
           // now we just use dTidalQMan and dK2Man
-          body[iBody].dImK2Man = body[iBody].dK2Man / body[iBody].dTidalQMan;
+          body[iBody].dImK2Man = -body[iBody].dK2Man / body[iBody].dTidalQMan;
           body[iBody].dTidalQ  = body[iBody].dTidalQMan;
           body[iBody].dK2      = body[iBody].dK2Man;
           body[iBody].dImK2    = body[iBody].dImK2Man;

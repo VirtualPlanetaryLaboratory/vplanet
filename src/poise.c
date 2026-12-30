@@ -5189,21 +5189,18 @@ void fvIceBeltSea(BODY *body, int iBody, double *dLatIceEdgeNorth,
                   double *dLatIceEdgeSouth, int *iLatIceEdgeNorth,
                   int *iLatIceEdgeSouth, int *bBelt) {
 
-  int bCapNorth, bCapSouth, bIce;
-  int iLat, iEquator, iLatStart, iLatEnd, iLatCapNorth, iLatCapSouth;
+  int bCapNorth, bCapSouth, iIce;
+  int iLat, iLatStart, iLatEnd, iLatCapNorth, iLatCapSouth;
   double dLatCapNorth, dLatCapSouth;
 
   // If IceFree or Snowball, no ice belt
   if (fbSnowballSea(body, iBody)) {
-
     // Assign values for no belt
     fvNoIceBelt(dLatIceEdgeNorth, dLatIceEdgeSouth, iLatIceEdgeNorth,
                 iLatIceEdgeSouth, bBelt);
-
     return;
   }
   if (fbIceFreeSea(body, iBody)) {
-
     // Assign values for no belt
     fvNoIceBelt(dLatIceEdgeNorth, dLatIceEdgeSouth, iLatIceEdgeNorth,
                 iLatIceEdgeSouth, bBelt);
@@ -5213,74 +5210,48 @@ void fvIceBeltSea(BODY *body, int iBody, double *dLatIceEdgeNorth,
   // If made it here, belt is possible, so let's look!
   *iLatIceEdgeNorth = 0;
   *iLatIceEdgeSouth = 0;
-  iEquator          = (int)(body[iBody].iNumLats / 2);
 
   // Get parameters for Northern Ice Cap
   fvNorthIceCapSea(body, iBody, &dLatCapNorth, &iLatCapNorth, &bCapNorth);
   fvSouthIceCapSea(body, iBody, &dLatCapSouth, &iLatCapSouth, &bCapSouth);
 
   // Assign starting and ending latitudes for belt search
-  if (bCapNorth) {
-    iLatStart = iLatCapNorth;
+  if (bCapSouth) {
+    iLatStart = iLatCapSouth;
   } else {
     iLatStart = 0;
   }
-
-  // Assign starting and ending latitudes for belt search
-  if (bCapSouth) {
-    iLatEnd = iLatCapSouth;
+  if (bCapNorth) {
+    // Add 1 so as to check final latitude in for loop
+    iLatEnd = iLatCapNorth + 1;
   } else {
     iLatEnd = body[iBody].iNumLats;
   }
 
   // Now start at NP and search for ice belt
   // Start at ice free latitutde
-  bIce = 0;
+  iIce = 0;
   for (iLat = iLatStart; iLat < iLatEnd; iLat++) {
-    if (!bIce && fbIceLatSea(body, iBody, iLat)) {
-      // Found northern edge of ice belt!
-      *iLatIceEdgeNorth = iLat;
-      // Are we above or below equator?
-      if (iLat < iEquator) {
-        // Northern hemisphere
-        *dLatIceEdgeNorth = iLat / body[iBody].iNumLats * PI;
-      } else if (iLat < iEquator) {
-        // Southern hemisphere
-        *dLatIceEdgeNorth =
-              -(body[iBody].iNumLats - iLat - 1) / body[iBody].iNumLats * PI;
-      } else {
-        // Equator
-        *dLatIceEdgeNorth = 0;
-      }
-      // Now into ice belt
-      bIce = 1;
-    }
-
-    if (bIce && !fbIceLatSea(body, iBody, iLat)) {
+    if (iIce == 0 && fbIceLatSea(body, iBody, iLat)) {
       // Found southern edge of ice belt!
       *iLatIceEdgeSouth = iLat;
+      *dLatIceEdgeSouth = body[iBody].daLats[iLat];
+      // Now into ice belt
+      iIce = 1;
+    }
 
-      // Are we above or below equator?
-      if (iLat < iEquator) {
-        // Northern hemisphere
-        *dLatIceEdgeSouth = iLat / body[iBody].iNumLats * PI;
-
-      } else if (iLat < iEquator) {
-        // Southern hemisphere
-        *dLatIceEdgeSouth =
-              -(body[iBody].iNumLats - iLat - 1) / body[iBody].iNumLats * PI;
-
-      } else {
-        // Equator
-        *dLatIceEdgeSouth = 0;
-      }
+    if (iIce == 1 && !fbIceLatSea(body, iBody, iLat)) {
+      // Found southern edge of ice belt!
+      *iLatIceEdgeNorth = iLat;
+      *dLatIceEdgeNorth = body[iBody].daLats[iLat];
+      // No longer search for ice belt
+      iIce = -1;
     }
   }
 
   // Was a belt found?
   if (*iLatIceEdgeNorth != 0 && *iLatIceEdgeSouth != 0) {
     *bBelt = 1;
-
   } else {
     // Assign values for no belt
     fvNoIceBelt(dLatIceEdgeNorth, dLatIceEdgeSouth, iLatIceEdgeNorth,

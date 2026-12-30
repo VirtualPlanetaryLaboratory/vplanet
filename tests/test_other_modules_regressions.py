@@ -307,3 +307,22 @@ def test_poise_meridional_flux(tmp_path):
             checked += 1
         cum += (r[4] - r[5]) * area
     assert checked == 2
+
+
+def test_poise_sea_ice_belt(tmp_path):
+    e_belt = (
+        "dMass 3.00316726e-06\ndRadius -1.0\ndRotPeriod -1.0\n"
+        "dObliquity 85\ndSemi 1.01\ndEcc 0.0\nsaModules poise\n"
+        "iLatCellNum 101\nsClimateModel sea\ndTGlobalInit 14.85\n"
+        "iNumYears 4\niNStepInYear 60\nbIceSheets 0\n"
+        "bSeaIceModel 0\nbSkipSeasEnabled 0\n"
+        "dDiffusion 0.1\ndNuLandWater 0.8\ndPlanckA 203.3\ndPlanckB 2.09\n"
+        "bCalcAB 0\ndAlbedoLand 0.363\ndAlbedoWater 0.263\n"
+        "dHeatCapLand 1.55e7\ndHeatCapWater 4.428e6\ndMixingDepth 70\n"
+        "saOutputOrder Time IceBeltSea IceBeltNorthLatSea IceBeltSouthLatSea\n"
+    )
+    _, fw = vplanet(tmp_path, dict(star=SUN, e=e_belt), stop=1, out=1, dolog=0, eta=0.1)
+    row = fw["e"][-1]
+    assert row[1] == 1.0
+    assert row[2] > 30.0
+    assert row[3] < -30.0

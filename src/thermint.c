@@ -2416,7 +2416,7 @@ void fvWriteViscUManArr(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }
@@ -2443,7 +2443,7 @@ void fvWriteViscUMan(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }
@@ -2496,7 +2496,7 @@ void fvWriteViscLMan(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }
@@ -2523,7 +2523,7 @@ void fvWriteViscMMan(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }

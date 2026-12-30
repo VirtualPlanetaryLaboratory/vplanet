@@ -5548,7 +5548,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_26ALNUMMAN].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_26ALNUMMAN].bNeg       = 1;
-  output[OUT_26ALNUMMAN].dNeg       = EMASSMAN26AL / MASS26AL;
+  output[OUT_26ALNUMMAN].dNeg       = (MASS26AL) / (EMASSMAN26AL);
   output[OUT_26ALNUMMAN].iNum       = 1;
   output[OUT_26ALNUMMAN].iModuleBit = RADHEAT;
   fnWrite[OUT_26ALNUMMAN]           = &fvWrite26AlNumMan;
@@ -5579,7 +5579,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_26ALNUMCORE].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_26ALNUMCORE].bNeg       = 1;
-  output[OUT_26ALNUMCORE].dNeg       = EMASSCORE26AL / MASS26AL;
+  output[OUT_26ALNUMCORE].dNeg       = (MASS26AL) / (EMASSCORE26AL);
   output[OUT_26ALNUMCORE].iNum       = 1;
   output[OUT_26ALNUMCORE].iModuleBit = RADHEAT;
   fnWrite[OUT_26ALNUMCORE]           = &fvWrite26AlNumCore;
@@ -5659,7 +5659,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_40KNUMMAN].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_40KNUMMAN].bNeg       = 1;
-  output[OUT_40KNUMMAN].dNeg       = EMASSMAN40K / MASS40K;
+  output[OUT_40KNUMMAN].dNeg       = (MASS40K) / (EMASSMAN40K);
   output[OUT_40KNUMMAN].iNum       = 1;
   output[OUT_40KNUMMAN].iModuleBit = RADHEAT;
   fnWrite[OUT_40KNUMMAN]           = &fvWrite40KNumMan;
@@ -5690,7 +5690,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_40KNUMCORE].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_40KNUMCORE].bNeg       = 1;
-  output[OUT_40KNUMCORE].dNeg       = EMASSCORE40K / MASS40K;
+  output[OUT_40KNUMCORE].dNeg       = (MASS40K) / (EMASSCORE40K);
   output[OUT_40KNUMCORE].iNum       = 1;
   output[OUT_40KNUMCORE].iModuleBit = RADHEAT;
   fnWrite[OUT_40KNUMCORE]           = &fvWrite40KNumCore;
@@ -5722,7 +5722,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_40KNUMCRUST].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_40KNUMCRUST].bNeg       = 1;
-  output[OUT_40KNUMCRUST].dNeg       = EMASSCRUST40K / MASS40K;
+  output[OUT_40KNUMCRUST].dNeg       = (MASS40K) / (EMASSCRUST40K);
   output[OUT_40KNUMCRUST].iNum       = 1;
   output[OUT_40KNUMCRUST].iModuleBit = RADHEAT;
   fnWrite[OUT_40KNUMCRUST]           = &fvWrite40KNumCrust;
@@ -5793,7 +5793,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_232THNUMMAN].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_232THNUMMAN].bNeg       = 1;
-  output[OUT_232THNUMMAN].dNeg       = EMASSMAN232TH / MASS232TH;
+  output[OUT_232THNUMMAN].dNeg       = (MASS232TH) / (EMASSMAN232TH);
   output[OUT_232THNUMMAN].iNum       = 1;
   output[OUT_232THNUMMAN].iModuleBit = RADHEAT;
   fnWrite[OUT_232THNUMMAN]           = &fvWrite232ThNumMan;
@@ -5824,7 +5824,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_232THNUMCORE].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_232THNUMCORE].bNeg       = 1;
-  output[OUT_232THNUMCORE].dNeg       = EMASSCORE232TH / MASS232TH;
+  output[OUT_232THNUMCORE].dNeg       = (MASS232TH) / (EMASSCORE232TH);
   output[OUT_232THNUMCORE].iNum       = 1;
   output[OUT_232THNUMCORE].iModuleBit = RADHEAT;
   fnWrite[OUT_232THNUMCORE]           = &fvWrite232ThNumCore;
@@ -5855,7 +5855,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_232THNUMCRUST].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_232THNUMCRUST].bNeg       = 1;
-  output[OUT_232THNUMCRUST].dNeg       = EMASSCRUST232TH / MASS232TH;
+  output[OUT_232THNUMCRUST].dNeg       = (MASS232TH) / (EMASSCRUST232TH);
   output[OUT_232THNUMCRUST].iNum       = 1;
   output[OUT_232THNUMCRUST].iModuleBit = RADHEAT;
   fnWrite[OUT_232THNUMCRUST]           = &fvWrite232ThNumCrust;
@@ -5928,7 +5928,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_238UNUMMAN].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_238UNUMMAN].bNeg       = 1;
-  output[OUT_238UNUMMAN].dNeg       = EMASSMAN238U / MASS238U;
+  output[OUT_238UNUMMAN].dNeg       = (MASS238U) / (EMASSMAN238U);
   output[OUT_238UNUMMAN].iNum       = 1;
   output[OUT_238UNUMMAN].iModuleBit = RADHEAT;
   fnWrite[OUT_238UNUMMAN]           = &fvWrite238UNumMan;
@@ -5960,7 +5960,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_238UNUMCORE].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_238UNUMCORE].bNeg       = 1;
-  output[OUT_238UNUMCORE].dNeg       = EMASSCORE238U / MASS238U;
+  output[OUT_238UNUMCORE].dNeg       = (MASS238U) / (EMASSCORE238U);
   output[OUT_238UNUMCORE].iNum       = 1;
   output[OUT_238UNUMCORE].iModuleBit = RADHEAT;
   fnWrite[OUT_238UNUMCORE]           = &fvWrite238UNumCore;
@@ -5992,7 +5992,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_238UNUMCRUST].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_238UNUMCRUST].bNeg       = 1;
-  output[OUT_238UNUMCRUST].dNeg       = EMASSCRUST238U / MASS238U;
+  output[OUT_238UNUMCRUST].dNeg       = (MASS238U) / (EMASSCRUST238U);
   output[OUT_238UNUMCRUST].iNum       = 1;
   output[OUT_238UNUMCRUST].iModuleBit = RADHEAT;
   fnWrite[OUT_238UNUMCRUST]           = &fvWrite238UNumCrust;
@@ -6065,7 +6065,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_235UNUMMAN].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_235UNUMMAN].bNeg       = 1;
-  output[OUT_235UNUMMAN].dNeg       = EMASSMAN235U / MASS235U;
+  output[OUT_235UNUMMAN].dNeg       = (MASS235U) / (EMASSMAN235U);
   output[OUT_235UNUMMAN].iNum       = 1;
   output[OUT_235UNUMMAN].iModuleBit = RADHEAT;
   fnWrite[OUT_235UNUMMAN]           = &fvWrite235UNumMan;
@@ -6097,7 +6097,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_235UNUMCORE].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_235UNUMCORE].bNeg       = 1;
-  output[OUT_235UNUMCORE].dNeg       = EMASSCORE235U / MASS235U;
+  output[OUT_235UNUMCORE].dNeg       = (MASS235U) / (EMASSCORE235U);
   output[OUT_235UNUMCORE].iNum       = 1;
   output[OUT_235UNUMCORE].iModuleBit = RADHEAT;
   fnWrite[OUT_235UNUMCORE]           = &fvWrite235UNumCore;
@@ -6129,7 +6129,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_235UNUMCRUST].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_235UNUMCRUST].bNeg       = 1;
-  output[OUT_235UNUMCRUST].dNeg       = EMASSCRUST235U / MASS235U;
+  output[OUT_235UNUMCRUST].dNeg       = (MASS235U) / (EMASSCRUST235U);
   output[OUT_235UNUMCRUST].iNum       = 1;
   output[OUT_235UNUMCRUST].iModuleBit = RADHEAT;
   fnWrite[OUT_235UNUMCRUST]           = &fvWrite235UNumCrust;

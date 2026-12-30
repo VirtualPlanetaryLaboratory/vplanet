@@ -150,3 +150,81 @@ def test_input_units(tmp_path):
     log3, _, _, _ = vplanet(d3, dict(star=s_fl), fwd=0)
     expected_w = 1e-12 * MSUN * AU * AU / (YR ** 3)
     assert log3["star"]["LXUVFlare"] == pytest.approx(expected_w, rel=1e-5)
+
+
+def test_negative_outputs(tmp_path):
+    d_ref = tmp_path / "ref"
+    d_ref.mkdir()
+    b_base = TPLANET.format(a=0.05) + "dObliquity 23\n"
+    ref_log, _, _, _ = vplanet(
+        d_ref, dict(star=TSTAR + "saTidePerts b\n", b=b_base), fwd=0
+    )
+    b = b_base + "saOutputOrder Time -Obliquity -RotVel -OrbEnergy -DRotPerDtEqtide\n"
+    _, fw, _, _ = vplanet(tmp_path, dict(star=TSTAR + "saTidePerts b\n", b=b))
+    v = 2 * pi * 10 * 6.3781e6 / (0.01 * YR)
+    assert fw["b"][0][1] == pytest.approx(23.0)
+    assert fw["b"][0][2] == pytest.approx(v / 1e3)
+    assert fw["b"][0][3] == pytest.approx(
+        -1e7 * 0.5 * G * MSUN * 300 * MEARTH / (0.05 * AU), rel=1e-4
+    )
+    drotper_si = ref_log["b"]["DRotPerDtEqtide"]
+    assert fw["b"][0][4] == pytest.approx(drotper_si * (YR * 1e6) / DAY, rel=1e-4)
+
+
+def test_timescales_magmoc_poise_radheat_units(tmp_path):
+    # EqTide timescales and rate outputs in non-SI units + decaying timescale
+    d1 = tmp_path / "eq"
+    d1.mkdir()
+    b = (
+        TPLANET.format(a=0.03).replace("dRotPeriod 0.01", "dRotPeriod 0.003")
+        + "saOutputOrder Time SemiTimeEqtide DMeanMotionDtEqtide DOrbPerDtEqtide\n"
+    )
+    log1, fw1, _, _ = vplanet(d1, dict(star=TSTAR + "saTidePerts b\n", b=b))
+    assert log1["b"]["SemiTimeEqtide"] > 0
+    assert fw1["b"][0][1] == pytest.approx(log1["b"]["SemiTimeEqtide"] / YR, rel=1e-5)
+    assert fw1["b"][0][2] == pytest.approx(
+        log1["b"]["DMeanMotionDtEqtide"] * YR * YR, rel=1e-5
+    )
+    assert fw1["b"][0][3] == pytest.approx(log1["b"]["DOrbPerDtEqtide"], rel=1e-5)
+
+    # Decaying semi-major axis (da/dt < 0) must give |a / (da/dt)|, not 0
+    d1b = tmp_path / "eq_decay"
+    d1b.mkdir()
+    b_dec = (
+        TPLANET.format(a=0.03).replace("dRotPeriod 0.01", "dRotPeriod 0.003")
+        + "bForceEqSpin 1\nsaOutputOrder Time SemiMajorAxis DsemiDtEqtide -SemiTimeEqtide\n"
+    )
+    _, fw1b, _, _ = vplanet(d1b, dict(star=TSTAR + "saTidePerts b\n", b=b_dec))
+    assert fw1b["b"][0][2] < 0
+    assert fw1b["b"][0][3] == pytest.approx(abs(fw1b["b"][0][1] / fw1b["b"][0][2]), rel=1e-5)
+
+    # MagmOc SurfTemp in K
+    d2 = tmp_path / "mm"
+    d2.mkdir()
+    e_mm = (
+        "dMass -1\ndRadius -1\ndSemi 1\nsaModules magmoc atmesc\n"
+        "dSurfTemp 4000\ndSurfWaterMass -1\ndWaterMassAtm -5\n"
+    )
+    log2, _, _, _ = vplanet(d2, dict(star=SUN, e=e_mm), fwd=0)
+    assert log2["e"]["SurfTemp"] == pytest.approx(4000.0, rel=1e-5)
+
+    # POISE TGlobal unit label is K, not sec
+    d3 = tmp_path / "poise"
+    d3.mkdir()
+    e_p = (
+        "dMass -1\ndRadius -1\ndRotPeriod -1\ndSemi 1\ndObliquity 23\n"
+        "saModules poise\nsClimateModel sea\niNumYears 2\niLatCellNum 40\n"
+        "saOutputOrder Time TGlobal\n"
+    )
+    _, _, units3, _ = vplanet(d3, dict(star=SUN, e=e_p), stop=1.0)
+    assert units3["e"]["TGlobal"] == "K"
+
+    # RadHeat -40KNumMan in primordial Earth numbers (~1, not 2.6e32)
+    d4 = tmp_path / "rh"
+    d4.mkdir()
+    e_rh = (
+        "dMass -1\ndRadius -1\ndRotPeriod 0.0027\nsaModules radheat\n"
+        "saOutputOrder Time -40KNumMan\n"
+    )
+    _, fw4, _, _ = vplanet(d4, dict(e=e_rh), stop=1.0)
+    assert fw4["e"][0][1] == pytest.approx(1.0, rel=0.01)

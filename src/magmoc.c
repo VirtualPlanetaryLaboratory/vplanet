@@ -2233,7 +2233,7 @@ void WritePotTemp(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp /= fdUnitsTemp(units->iTemp, 1, 0);
+    *dTmp = fdUnitsTemp(*dTmp, U_KELVIN, units->iTemp);
     fsUnitsTemp(units->iTemp, cUnit);
   }
 }
@@ -2246,7 +2246,7 @@ void WriteSurfTemp(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp /= fdUnitsTemp(units->iTemp, 1, 0);
+    *dTmp = fdUnitsTemp(*dTmp, U_KELVIN, units->iTemp);
     fsUnitsTemp(units->iTemp, cUnit);
   }
 }

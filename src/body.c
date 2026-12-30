@@ -61,10 +61,10 @@ double fdDPerDt(double dRotRate, double dDrotrateDt) {
   @param dDeriv The value of the variable's time derivative
 
   @return The timescale of the variable's change: |x/(dx/dt)|. If the
-  derivative is <1e-100, return 0.
+  magnitude of the derivative is <1e-100, return 0.
 */
 double fdTimescale(double dVar, double dDeriv) {
-  if (dDeriv > 1e-100) {
+  if (fabs(dDeriv) > 1e-100) {
     return fabs(dVar / dDeriv);
   } else {
     return 0;

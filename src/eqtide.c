@@ -2492,7 +2492,7 @@ void WriteDMeanMotionDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime) / fdUnitsLength(units->iLength);
+    *dTmp *= fdUnitsTime(units->iTime) * fdUnitsTime(units->iTime);
     fsUnitsRateSquared(units->iTime, cUnit);
   }
 }
@@ -2511,7 +2511,6 @@ void WriteDOrbPerDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime) / fdUnitsLength(units->iLength);
     fvFormattedString(cUnit, "%s", "");
   }
 }
@@ -2688,7 +2687,7 @@ void WriteEccTimescaleEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
+    *dTmp /= fdUnitsTime(units->iTime);
     fsUnitsTime(units->iTime, cUnit);
   }
 }
@@ -2934,7 +2933,7 @@ void WriteRotTimescaleEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
+    *dTmp /= fdUnitsTime(units->iTime);
     fsUnitsTime(units->iTime, cUnit);
   }
 }
@@ -2952,7 +2951,7 @@ void WriteSemiTimescaleEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
+    *dTmp /= fdUnitsTime(units->iTime);
     fsUnitsTime(units->iTime, cUnit);
   }
 }
@@ -3138,7 +3137,7 @@ void InitializeOutputEqtide(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Time Rate of Change of Rotation Period in EqTide");
   fvFormattedString(&output[OUT_DROTPERDTEQTIDE].cNeg, "days/Myr");
   output[OUT_DROTPERDTEQTIDE].bNeg       = 1;
-  output[OUT_DROTPERDTEQTIDE].dNeg       = DAYSEC / (YEARSEC * 1e6);
+  output[OUT_DROTPERDTEQTIDE].dNeg       = (YEARSEC * 1e6) / DAYSEC;
   output[OUT_DROTPERDTEQTIDE].iNum       = 1;
   output[OUT_DROTPERDTEQTIDE].iModuleBit = EQTIDE;
   fnWrite[OUT_DROTPERDTEQTIDE]           = &WriteDRotPerDtEqtide;
@@ -3352,7 +3351,7 @@ void InitializeOutputEqtide(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Time Rate of Change of Rotation Period in EqTide");
   fvFormattedString(&output[OUT_DROTPERDTEQTIDE].cNeg, "days/Myr");
   output[OUT_DROTPERDTEQTIDE].bNeg       = 1;
-  output[OUT_DROTPERDTEQTIDE].dNeg       = DAYSEC / (1e6 * YEARSEC);
+  output[OUT_DROTPERDTEQTIDE].dNeg       = (YEARSEC * 1e6) / DAYSEC;
   output[OUT_DROTPERDTEQTIDE].iNum       = 1;
   output[OUT_DROTPERDTEQTIDE].iModuleBit = EQTIDE;
   fnWrite[OUT_DROTPERDTEQTIDE]           = &WriteDRotPerDtEqtide;

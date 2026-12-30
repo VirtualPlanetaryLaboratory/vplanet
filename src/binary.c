@@ -1193,7 +1193,7 @@ void WriteLL13N0Binary(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsTime(units->iTime, cUnit);
+    fsUnitsRate(units->iTime, cUnit);
   }
 }
 
@@ -1213,7 +1213,7 @@ void WriteLL13K0Binary(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsTime(units->iTime, cUnit);
+    fsUnitsRate(units->iTime, cUnit);
   }
 }
 
@@ -1232,7 +1232,7 @@ void WriteLL13V0Binary(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsTime(units->iTime, cUnit);
+    fsUnitsRate(units->iTime, cUnit);
   }
 }
 

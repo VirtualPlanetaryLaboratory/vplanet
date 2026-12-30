@@ -2763,8 +2763,8 @@ void WriteTGlobal(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3055,8 +3055,8 @@ void WriteTempLat(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3080,8 +3080,8 @@ void WriteTempMinLat(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3104,8 +3104,8 @@ void WriteTempMaxLat(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3128,8 +3128,8 @@ void WriteTempMaxLand(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3150,8 +3150,8 @@ void WriteTempMaxWater(BODY *body, CONTROL *control, OUTPUT *output,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3172,8 +3172,8 @@ void WriteTempLandLat(BODY *body, CONTROL *control, OUTPUT *output,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3194,8 +3194,8 @@ void WriteTempWaterLat(BODY *body, CONTROL *control, OUTPUT *output,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3742,8 +3742,8 @@ void WriteFluxMerid(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp /= fdUnitsEnergy(units->iTime, units->iMass, units->iLength);
-    fsUnitsEnergy(units, cUnit);
+    *dTmp /= fdUnitsPower(units->iTime, units->iMass, units->iLength);
+    fsUnitsPower(units, cUnit);
   }
 }
 

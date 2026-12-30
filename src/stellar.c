@@ -2539,7 +2539,7 @@ void InitializeOutputStellar(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Time Rate of Change of Rotation Period in STELLAR");
   fvFormattedString(&output[OUT_DROTPERDTSTELLAR].cNeg, "days/Myr");
   output[OUT_DROTPERDTSTELLAR].bNeg       = 1;
-  output[OUT_DROTPERDTSTELLAR].dNeg       = DAYSEC / (YEARSEC * 1e6);
+  output[OUT_DROTPERDTSTELLAR].dNeg       = (YEARSEC * 1e6) / DAYSEC;
   output[OUT_DROTPERDTSTELLAR].iNum       = 1;
   output[OUT_DROTPERDTSTELLAR].iModuleBit = STELLAR;
   fnWrite[OUT_DROTPERDTSTELLAR]           = &WriteDRotPerDtStellar;

@@ -91,8 +91,16 @@ void WriteCumulativeXUVFlux(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsEnergyFlux(units->iTime,units->iMass,units->iLength);
-    fsUnitsEnergyFlux(units,cUnit);
+    // Fluence, i.e. energy per area
+    char *cUnitMass = NULL, *cUnitTime = NULL;
+
+    *dTmp /= fdUnitsEnergyFlux(units->iTime, units->iMass, units->iLength) *
+             fdUnitsTime(units->iTime);
+    fsUnitsMass(units->iMass, &cUnitMass);
+    fsUnitsTime(units->iTime, &cUnitTime);
+    fvFormattedString(cUnit, "%s/%s^2", cUnitMass, cUnitTime);
+    free(cUnitMass);
+    free(cUnitTime);
   }
 }
 
@@ -1492,7 +1500,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_OBL].cDescr, "Obliquity");
   fvFormattedString(&output[OUT_OBL].cNeg, "deg");
   output[OUT_OBL].bNeg       = 1;
-  output[OUT_OBL].dNeg       = DEGRAD;
+  output[OUT_OBL].dNeg       = 1. / DEGRAD;
   output[OUT_OBL].iNum       = 1;
   output[OUT_OBL].iModuleBit = EQTIDE + DISTROT + POISE;
   fnWrite[OUT_OBL]           = &WriteObliquity;
@@ -1552,6 +1560,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_ORBEN].cDescr, "Body's Total Orbital Energy");
   fvFormattedString(&output[OUT_ORBEN].cNeg, "ergs");
   output[OUT_ORBEN].bNeg       = 1;
+  output[OUT_ORBEN].dNeg       = 1e7;
   output[OUT_ORBEN].iNum       = 1;
   output[OUT_ORBEN].iModuleBit = EQTIDE + DISTORB + BINARY;
   fnWrite[OUT_ORBEN]           = &WriteOrbEnergy;
@@ -1560,6 +1569,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_LOSTENG].cDescr, "Body's Total Lost Energy");
   fvFormattedString(&output[OUT_LOSTENG].cNeg, "ergs");
   output[OUT_LOSTENG].bNeg       = 1;
+  output[OUT_LOSTENG].dNeg       = 1e7;
   output[OUT_LOSTENG].iNum       = 1;
   output[OUT_LOSTENG].iModuleBit = EQTIDE + STELLAR;
   fnWrite[OUT_LOSTENG]           = &WriteLostEng;
@@ -1639,6 +1649,8 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_ROTKINENERGY].cDescr,
                     "Body's Rotational Energy");
   fvFormattedString(&output[OUT_ROTKINENERGY].cNeg, "ergs");
+  output[OUT_ROTKINENERGY].bNeg       = 1;
+  output[OUT_ROTKINENERGY].dNeg       = 1e7;
   output[OUT_ROTKINENERGY].iNum       = 1;
   output[OUT_ROTKINENERGY].iModuleBit = EQTIDE + DISTORB;
   fnWrite[OUT_ROTKINENERGY]           = &WriteRotKinEnergy;
@@ -1665,7 +1677,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_ROTVEL].cDescr, "Rotational Velocity");
   fvFormattedString(&output[OUT_ROTVEL].cNeg, "km/s");
   output[OUT_ROTVEL].bNeg       = 1;
-  output[OUT_ROTVEL].dNeg       = 1e-5;
+  output[OUT_ROTVEL].dNeg       = 1e-3;
   output[OUT_ROTVEL].iNum       = 1;
   output[OUT_ROTVEL].iModuleBit = EQTIDE + DISTORB + STELLAR;
   fnWrite[OUT_ROTVEL]           = &WriteRotVel;
@@ -1710,7 +1722,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_TOTENERGY].cDescr, "Total System Energy");
   fvFormattedString(&output[OUT_TOTENERGY].cNeg, "ergs");
   output[OUT_TOTENERGY].bNeg       = 1;
-  output[OUT_TOTENERGY].dNeg       = 1;
+  output[OUT_TOTENERGY].dNeg       = 1e7;
   output[OUT_TOTENERGY].iNum       = 1;
   output[OUT_TOTENERGY].iModuleBit = EQTIDE + DISTORB + STELLAR + SPINBODY;
   fnWrite[OUT_TOTENERGY]           = &WriteTotEnergy;
@@ -1720,7 +1732,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Body's non-orbital Potential Energy");
   fvFormattedString(&output[OUT_POTENERGY].cNeg, "ergs");
   output[OUT_POTENERGY].bNeg       = 1;
-  output[OUT_POTENERGY].dNeg       = 1;
+  output[OUT_POTENERGY].dNeg       = 1e7;
   output[OUT_POTENERGY].iNum       = 1;
   output[OUT_POTENERGY].iModuleBit = 1;
   fnWrite[OUT_POTENERGY]           = &WritePotEnergy;
@@ -1730,7 +1742,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Body's non-orbital Kinetic Energy");
   fvFormattedString(&output[OUT_KINENERGY].cNeg, "ergs");
   output[OUT_KINENERGY].bNeg       = 1;
-  output[OUT_KINENERGY].dNeg       = 1;
+  output[OUT_KINENERGY].dNeg       = 1e7;
   output[OUT_KINENERGY].iNum       = 1;
   output[OUT_KINENERGY].iModuleBit = 1;
   fnWrite[OUT_KINENERGY]           = &WriteKinEnergy;
@@ -1740,7 +1752,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Body's Orbital Kinetic Energy");
   fvFormattedString(&output[OUT_ORBKINENERGY].cNeg, "ergs");
   output[OUT_ORBKINENERGY].bNeg       = 1;
-  output[OUT_ORBKINENERGY].dNeg       = 1;
+  output[OUT_ORBKINENERGY].dNeg       = 1e7;
   output[OUT_ORBKINENERGY].iNum       = 1;
   output[OUT_ORBKINENERGY].iModuleBit = EQTIDE + DISTORB + BINARY + SPINBODY;
   fnWrite[OUT_ORBKINENERGY]           = &WriteOrbKinEnergy;
@@ -1750,7 +1762,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "System's Total Orbital Energy");
   fvFormattedString(&output[OUT_ORBKINENERGY].cNeg, "ergs");
   output[OUT_ORBKINENERGY].bNeg       = 1;
-  output[OUT_ORBKINENERGY].dNeg       = 1;
+  output[OUT_ORBKINENERGY].dNeg       = 1e7;
   output[OUT_ORBKINENERGY].iNum       = 1;
   output[OUT_ORBKINENERGY].iModuleBit = EQTIDE + DISTORB + BINARY + SPINBODY;
   fnWrite[OUT_ORBKINENERGY]           = &WriteTotOrbEnergy;
@@ -1760,7 +1772,7 @@ void InitializeOutputGeneral(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Body's Orbital Potential Energy");
   fvFormattedString(&output[OUT_ORBPOTENERGY].cNeg, "ergs");
   output[OUT_ORBPOTENERGY].bNeg       = 1;
-  output[OUT_ORBPOTENERGY].dNeg       = 1;
+  output[OUT_ORBPOTENERGY].dNeg       = 1e7;
   output[OUT_ORBPOTENERGY].iNum       = 1;
   output[OUT_ORBPOTENERGY].iModuleBit = EQTIDE + DISTORB + BINARY + SPINBODY;
   fnWrite[OUT_ORBPOTENERGY]           = &WriteOrbPotEnergy;

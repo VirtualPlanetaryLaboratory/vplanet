@@ -989,9 +989,8 @@ void WriteBodyDOblDtDistRot(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsRate(units->iTime, cUnit);
     *dTmp /= fdUnitsAngle(units->iAngle);
-    fsUnitsAngle(units->iAngle, cUnit);
+    fsUnitsAngRate(units, cUnit);
   }
 }
 
@@ -1044,10 +1043,8 @@ void WriteOblTimeDistRot(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsRate(units->iTime, cUnit);
-    *dTmp /= fdUnitsAngle(units->iAngle);
-    fsUnitsAngle(units->iAngle, cUnit);
+    *dTmp /= fdUnitsTime(units->iTime);
+    fsUnitsTime(units->iTime, cUnit);
   }
 }
 

@@ -49,12 +49,7 @@ int fiNumHalts(HALT *halt, MODULE *module, int iBody) {
 
 void InitializeHalts(CONTROL *control, MODULE *module) {
   // Malloc memory for halt function pointers
-  int iBody;
-
   control->fnHalt = malloc(control->Evolve.iNumBodies * sizeof(fnHaltModule *));
-  for (iBody = 0; iBody < control->Evolve.iNumBodies; iBody++) {
-    control->Halt[iBody].dMaxMutualInc = 0;
-  }
 }
 
 /****************** HALTS *********************/
@@ -324,9 +319,10 @@ void VerifyHalts(BODY *body, CONTROL *control, MODULE *module,
          We set initially to DistOrb since it cannot be applied to the central
          body. SpiNBody, however, can be, so if SpiNBody is set, change to that
          halt function. */
-      control->fnHalt[iBody][iHaltNow++] = &fbHaltMaxMutualIncDistorb;
       if (body[iBody].bSpiNBody) {
         control->fnHalt[iBody][iHaltNow++] = &fbHaltMaxMutualIncSpiNBody;
+      } else {
+        control->fnHalt[iBody][iHaltNow++] = &fbHaltMaxMutualIncDistorb;
       }
     }
     if (control->Halt[iBody].dMinSemi > 0) {

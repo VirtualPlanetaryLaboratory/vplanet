@@ -753,7 +753,7 @@ double fdMutualInclination(BODY *body, int iBody, int jBody) {
   dInc1   = fdInclination(body, iBody);
   dInc2   = fdInclination(body, jBody);
   dLongA1 = fdLongA(body, iBody);
-  dLongA2 = fdLongA(body, iBody);
+  dLongA2 = fdLongA(body, jBody);
 
   dMutualInc = acos(cos(dInc1) * cos(dInc2) +
                     sin(dInc1) * sin(dInc2) * cos(dLongA1 - dLongA2));

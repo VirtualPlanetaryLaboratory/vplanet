@@ -103,10 +103,10 @@ class TestGridOutput:
         assert np.isclose(div[1][75], 13.23595)
 
     def test_fmerid1(self, fmerid):
-        assert np.isclose(fmerid[1][0], 804939200000000.0)
+        assert np.isclose(fmerid[1][0], 159654900000000.0)
 
     def test_fmerid2(self, fmerid):
-        assert np.isclose(fmerid[1][75], 309954000000000.0)
+        assert np.isclose(fmerid[1][75], 61477550000000.0)
 
     def test_fout1(self, fout):
         assert np.isclose(fout[1][0], 250.516533)

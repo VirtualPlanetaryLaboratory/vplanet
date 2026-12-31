@@ -12,28 +12,28 @@ Detailed documentation of C source code.
    :maxdepth: 1
 
 
-   src/evolve
-   src/output
-   src/radheat
-   src/system
-   src/binary
-   src/magmoc
-   src/options
-   src/spinbody
-   src/distorb
-   src/atmesc
-   src/body
-   src/module
-   src/distrot
    src/galhabit
-   src/halt
-   src/flare
-   src/control
-   src/update
    src/vplanet
+   src/atmesc
+   src/module
+   src/distorb
+   src/flare
+   src/output
+   src/halt
+   src/eqtide
+   src/evolve
+   src/spinbody
    src/poise
    src/stellar
-   src/verify
    src/thermint
-   src/eqtide
+   src/options
+   src/binary
+   src/magmoc
+   src/control
+   src/body
+   src/update
+   src/system
+   src/verify
+   src/radheat
+   src/distrot
 

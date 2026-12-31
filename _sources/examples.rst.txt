@@ -12,47 +12,47 @@ directory of the :code:`VPLanet` repository.
 
 
 
-   examples/SSDistOrbDistRot
-   examples/LuminosityCycle
-   examples/TideLock
+   examples/HabEvapCore
    examples/AbioticO2
-   examples/CosmicShoreline
-   examples/ApseLock
-   examples/IoHeat
-   examples/AtmEscKepler-36
-   examples/ChaoticResonances
-   examples/MagmOc_Trappist1g
-   examples/EarthClimate
-   examples/DiffLimWaterEscape
-   examples/StellarEvol
-   examples/CircumbinaryOrbit
-   examples/NBodyAtmEsc
-   examples/FfdProxCen
-   examples/CassiniMulti
    examples/MiniNeptuneEvap
+   examples/StellarEvol
+   examples/DampedCBP
+   examples/EarthInterior
+   examples/NBodyAtmEsc
+   examples/IceBelts
+   examples/HLossTides
+   examples/MDwarfLuminosity
+   examples/GalaxyEffects
+   examples/ParameterSweep
+   examples/CircumbinaryOrbit
    examples/RadHeat
+   examples/IoHeat
+   examples/HabitableZone
+   examples/CassiniStates
+   examples/CosmicShoreline
+   examples/ChaoticResonances
+   examples/MagmOc_GJ1132b
+   examples/ApseLock
+   examples/EarthClimate
+   examples/MagneticBraking
+   examples/MagmOc_Earth
+   examples/TideLock
+   examples/FfdProxCen
    examples/AtmEscFlareProxCen
+   examples/AtmEscRegimes
+   examples/VenusApproxInterior
    examples/BinaryTides
    examples/TidalEarth
-   examples/MagneticBraking
-   examples/GalaxyEffects
-   examples/EarthInterior
-   examples/HLossTides
-   examples/DampedCBP
-   examples/MagmOc_Earth
-   examples/VenusApproxInterior
-   examples/CassiniStates
-   examples/MagmOc_GJ1132b
-   examples/AtmEscRegimes
-   examples/IceBelts
-   examples/WaterLossTides
+   examples/LuminosityCycle
+   examples/SSDistOrbDistRot
    examples/STEEP
-   examples/ParameterSweep
-   examples/MDwarfLuminosity
+   examples/DiffLimWaterEscape
+   examples/WaterLossTides
+   examples/MagmOc_Trappist1g
    examples/SS_NBody
    examples/VenusWaterLoss
-   examples/HabitableZone
-   examples/HabEvapCore
+   examples/CassiniMulti
+   examples/AtmEscKepler-36
 
 
 Broken

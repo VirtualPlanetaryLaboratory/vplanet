@@ -48,18 +48,18 @@ from benchmark import Benchmark, benchmark
             "value": 1.3578308258397624e11,
             "unit": u.m,
         },
-        "log.initial.star.HZLimRecVenus": {"value": 1.1189291667421469e11, "unit": u.m},
-        "log.initial.star.HZLimRunaway": {"value": 1.4611083895975479e11, "unit": u.m},
+        "log.initial.star.HZLimRecVenus": {"value": 1.1225412358474254e11, "unit": u.m},
+        "log.initial.star.HZLimRunaway": {"value": 1.4681629016045670e11, "unit": u.m},
         "log.initial.star.HZLimMoistGreenhouse": {
-            "value": 1.4805165010856509e11,
+            "value": 1.4852960779276227e11,
             "unit": u.m,
         },
         "log.initial.star.HZLimMaxGreenhouse": {
-            "value": 2.5095375948691599e11,
+            "value": 2.5265698933625031e11,
             "unit": u.m,
         },
         "log.initial.star.HZLimEarlyMars": {
-            "value": 2.7381088273450714e11,
+            "value": 2.7566567186534442e11,
             "unit": u.m,
         },
         "log.initial.star.Instellation": {
@@ -92,6 +92,10 @@ from benchmark import Benchmark, benchmark
             "value": 3.8460000000000003e23,
             "unit": u.kg / u.sec**3,
         },
+        "log.initial.star.OrbKinEnergy": {
+            "value": 3.0592751188331500e30,
+            "unit": u.Joule,
+        },
         "log.initial.star.TotOrbEnergy": {
             "value": -3.0921071883090908e34,
             "unit": u.Joule,
@@ -108,12 +112,17 @@ from benchmark import Benchmark, benchmark
             "value": 5.5626846462680035e-309,
             "unit": (u.kg * u.m**2) / u.sec,
         },
+        "log.initial.star.EscapeVelocity": {
+            "value": 4.2121916946530408e04,
+            "unit": u.m / u.sec,
+        },
         "log.initial.star.Luminosity": {"value": 3.8459999999999999e26, "unit": u.W},
         "log.initial.star.LXUVStellar": {"value": 3.8460000000000003e23, "unit": u.W},
         "log.initial.star.Temperature": {"value": 5778.0000000000000000, "unit": u.K},
         "log.initial.star.LXUVFrac": {"value": 0.0010000000000000},
         "log.initial.star.RossbyNumber": {"value": 0.7825964793302053},
         "log.initial.star.DRotPerDtStellar": {"value": 0.0125641125562794},
+        "log.initial.star.WindTorque": {"value": 1.1764738642766840e39},
         "log.initial.star.PositionXSpiNBody": {"value": -1.4429418874286963e07},
         "log.initial.star.PositionYSpiNBody": {"value": -2.9345458658375326e06},
         "log.initial.star.PositionZSpiNBody": {"value": -4.5576042986373999e04},
@@ -131,24 +140,24 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.m**3,
         },
         "log.initial.earth.HZLimitDryRunaway": {
-            "value": 1.3731591322277353e11,
+            "value": 1.3654734704571149e11,
             "unit": u.m,
         },
         "log.initial.earth.HZLimRecVenus": {
-            "value": 1.1189291667421469e11,
+            "value": 1.1225412358474254e11,
             "unit": u.m,
         },
-        "log.initial.earth.HZLimRunaway": {"value": 1.4611083895975479e11, "unit": u.m},
+        "log.initial.earth.HZLimRunaway": {"value": 1.4681629016045670e11, "unit": u.m},
         "log.initial.earth.HZLimMoistGreenhouse": {
-            "value": 1.4805165010856509e11,
+            "value": 1.4852960779276227e11,
             "unit": u.m,
         },
         "log.initial.earth.HZLimMaxGreenhouse": {
-            "value": 2.5095375948691599e11,
+            "value": 2.5265698933625031e11,
             "unit": u.m,
         },
         "log.initial.earth.HZLimEarlyMars": {
-            "value": 2.7381088273450714e11,
+            "value": 2.7566567186534442e11,
             "unit": u.m,
         },
         "log.initial.earth.Instellation": {
@@ -176,6 +185,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.earth.LongA": {"value": 4.5467572342404718, "unit": u.rad},
         "log.initial.earth.MeanLongitude": {"value": 3.8467056712855556, "unit": u.rad},
         "log.initial.earth.LongP": {"value": 0.0000000000000000, "unit": u.rad},
+        "log.initial.earth.OrbKinEnergy": {
+            "value": 2.0758032260936428e33,
+            "unit": u.Joule,
+        },
         "log.initial.earth.TotOrbEnergy": {
             "value": -3.0921071883090908e34,
             "unit": u.Joule,
@@ -183,6 +196,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.earth.OrbPotEnergy": {
             "value": -1.4252414741147966e29,
             "unit": u.Joule,
+        },
+        "log.initial.earth.EscapeVelocity": {
+            "value": 1.1179907477921088e04,
+            "unit": u.m / u.sec,
         },
         "log.initial.earth.PositionXSpiNBody": {"value": -1.0927778675181111e11},
         "log.initial.earth.PositionYSpiNBody": {"value": -9.1630360917406158e10},
@@ -201,24 +218,24 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.m**3,
         },
         "log.initial.outer.HZLimitDryRunaway": {
-            "value": 1.4124927831093353e11,
+            "value": 1.3848921409922339e11,
             "unit": u.m,
         },
         "log.initial.outer.HZLimRecVenus": {
-            "value": 1.1189291667421469e11,
+            "value": 1.1225412358474254e11,
             "unit": u.m,
         },
-        "log.initial.outer.HZLimRunaway": {"value": 1.4611083895975479e11, "unit": u.m},
+        "log.initial.outer.HZLimRunaway": {"value": 1.4681629016045670e11, "unit": u.m},
         "log.initial.outer.HZLimMoistGreenhouse": {
-            "value": 1.4805165010856509e11,
+            "value": 1.4852960779276227e11,
             "unit": u.m,
         },
         "log.initial.outer.HZLimMaxGreenhouse": {
-            "value": 2.5095375948691599e11,
+            "value": 2.5265698933625031e11,
             "unit": u.m,
         },
         "log.initial.outer.HZLimEarlyMars": {
-            "value": 2.7381088273450714e11,
+            "value": 2.7566567186534442e11,
             "unit": u.m,
         },
         "log.initial.outer.Instellation": {
@@ -246,6 +263,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.outer.LongA": {"value": 4.5467572342404718, "unit": u.rad},
         "log.initial.outer.MeanLongitude": {"value": 0.1172861257306667, "unit": u.rad},
         "log.initial.outer.LongP": {"value": 0.0000000000000000, "unit": u.rad},
+        "log.initial.outer.OrbKinEnergy": {
+            "value": 4.9385893022337756e34,
+            "unit": u.Joule,
+        },
         "log.initial.outer.TotOrbEnergy": {
             "value": -3.0921071883090908e34,
             "unit": u.Joule,
@@ -253,6 +274,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.outer.OrbPotEnergy": {
             "value": 0.0000000000000000,
             "unit": u.Joule,
+        },
+        "log.initial.outer.EscapeVelocity": {
+            "value": 2.6731972236970225e04,
+            "unit": u.m / u.sec,
         },
         "log.initial.outer.PositionXSpiNBody": {"value": 2.2132866830605267e11},
         "log.initial.outer.PositionYSpiNBody": {"value": 4.8138556033905289e10},
@@ -335,27 +360,27 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.star.HZLimRecVenus": {
-            "value": 1.1189291667421469e11,
+            "value": 1.1225412358474254e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.star.HZLimRunaway": {
-            "value": 1.4611083895975479e11,
+            "value": 1.4681629016045670e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.star.HZLimMoistGreenhouse": {
-            "value": 1.4805165010856509e11,
+            "value": 1.4852960779276227e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.star.HZLimMaxGreenhouse": {
-            "value": 2.5095375948691599e11,
+            "value": 2.5265698933625031e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.star.HZLimEarlyMars": {
-            "value": 2.7381088273450714e11,
+            "value": 2.7566567186534442e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
@@ -426,6 +451,11 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.sec**3,
             "rtol": 1e-4,
         },
+        "log.final.star.OrbKinEnergy": {
+            "value": 1.3058222703253217e30,
+            "unit": u.Joule,
+            "rtol": 1e-4,
+        },
         "log.final.star.TotOrbEnergy": {
             "value": -3.0921071883090410e34,
             "unit": u.Joule,
@@ -446,6 +476,11 @@ from benchmark import Benchmark, benchmark
             "unit": (u.kg * u.m**2) / u.sec,
             "rtol": 1e-4,
         },
+        "log.final.star.EscapeVelocity": {
+            "value": 4.2121916946530408e04,
+            "unit": u.m / u.sec,
+            "rtol": 1e-4,
+        },
         "log.final.star.Luminosity": {
             "value": 3.8459999999999999e26,
             "unit": u.W,
@@ -464,6 +499,7 @@ from benchmark import Benchmark, benchmark
         "log.final.star.LXUVFrac": {"value": 0.0010000000000000, "rtol": 1e-4},
         "log.final.star.RossbyNumber": {"value": 1.6415069960518827, "rtol": 1e-4},
         "log.final.star.DRotPerDtStellar": {"value": 0.0013614988340492, "rtol": 1e-4},
+        "log.final.star.WindTorque": {"value": 2.8977308376623655e37, "rtol": 1e-4},
         "log.final.star.PositionXSpiNBody": {
             "value": 2.1308698850179501e07,
             "rtol": 1e-4,
@@ -507,32 +543,32 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.earth.HZLimitDryRunaway": {
-            "value": 1.3731832271378857e11,
+            "value": 1.3654854504292404e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.earth.HZLimRecVenus": {
-            "value": 1.1189291667421469e11,
+            "value": 1.1225412358474254e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.earth.HZLimRunaway": {
-            "value": 1.4611083895975479e11,
+            "value": 1.4681629016045670e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.earth.HZLimMoistGreenhouse": {
-            "value": 1.4805165010856509e11,
+            "value": 1.4852960779276227e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.earth.HZLimMaxGreenhouse": {
-            "value": 2.5095375948691599e11,
+            "value": 2.5265698933625031e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.earth.HZLimEarlyMars": {
-            "value": 2.7381088273450714e11,
+            "value": 2.7566567186534442e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
@@ -557,24 +593,24 @@ from benchmark import Benchmark, benchmark
             "unit": u.m,
             "rtol": 1e-4,
         },
-        "log.final.earth.COPP": {"value": 0.0001228834213755, "rtol": 1e-4},
+        "log.final.earth.COPP": {"value": 0.0001228834213756, "rtol": 1e-4},
         "log.final.earth.OrbAngMom": {
             "value": 2.6310398584174738e40,
             "unit": (u.kg * u.m**2) / u.sec,
             "rtol": 1e-4,
         },
         "log.final.earth.ArgP": {
-            "value": 1.7388411561743453,
+            "value": 1.7388411561743460,
             "unit": u.rad,
             "rtol": 1e-4,
         },
         "log.final.earth.MeanAnomaly": {
-            "value": 3.8474870280350593,
+            "value": 3.8474870280350553,
             "unit": u.rad,
             "rtol": 1e-4,
         },
         "log.final.earth.Inc": {
-            "value": 0.7616663331648603,
+            "value": 0.7616663331648604,
             "unit": u.rad,
             "rtol": 1e-4,
         },
@@ -584,13 +620,18 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.earth.MeanLongitude": {
-            "value": 3.8495586940389397,
+            "value": 3.8495586940389366,
             "unit": u.rad,
             "rtol": 1e-4,
         },
         "log.final.earth.LongP": {
-            "value": 0.0020716660038804,
+            "value": 0.0020716660038813,
             "unit": u.rad,
+            "rtol": 1e-4,
+        },
+        "log.final.earth.OrbKinEnergy": {
+            "value": 2.0755447278048334e33,
+            "unit": u.Joule,
             "rtol": 1e-4,
         },
         "log.final.earth.TotOrbEnergy": {
@@ -601,6 +642,11 @@ from benchmark import Benchmark, benchmark
         "log.final.earth.OrbPotEnergy": {
             "value": -1.4358907359336649e29,
             "unit": u.Joule,
+            "rtol": 1e-4,
+        },
+        "log.final.earth.EscapeVelocity": {
+            "value": 1.1179907477921088e04,
+            "unit": u.m / u.sec,
             "rtol": 1e-4,
         },
         "log.final.earth.PositionXSpiNBody": {
@@ -619,7 +665,7 @@ from benchmark import Benchmark, benchmark
         "log.final.earth.VelYSpiNBody": {"value": -2.0495887004595304e04, "rtol": 1e-4},
         "log.final.earth.VelZSpiNBody": {"value": 1.2959382255760662e04, "rtol": 1e-4},
         "log.final.earth.SpiNBodyInc": {
-            "value": 0.7616663331648603,
+            "value": 0.7616663331648604,
             "unit": u.rad,
             "rtol": 1e-4,
         },
@@ -646,32 +692,32 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.outer.HZLimitDryRunaway": {
-            "value": 1.4124949215240683e11,
+            "value": 1.3848931893064880e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.outer.HZLimRecVenus": {
-            "value": 1.1189291667421469e11,
+            "value": 1.1225412358474254e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.outer.HZLimRunaway": {
-            "value": 1.4611083895975479e11,
+            "value": 1.4681629016045670e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.outer.HZLimMoistGreenhouse": {
-            "value": 1.4805165010856509e11,
+            "value": 1.4852960779276227e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.outer.HZLimMaxGreenhouse": {
-            "value": 2.5095375948691599e11,
+            "value": 2.5265698933625031e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.outer.HZLimEarlyMars": {
-            "value": 2.7381088273450714e11,
+            "value": 2.7566567186534442e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
@@ -696,19 +742,19 @@ from benchmark import Benchmark, benchmark
             "unit": u.m,
             "rtol": 1e-4,
         },
-        "log.final.outer.COPP": {"value": 4.9414297150159201e-06, "rtol": 1e-4},
+        "log.final.outer.COPP": {"value": 4.9414296873880525e-06, "rtol": 1e-4},
         "log.final.outer.OrbAngMom": {
             "value": 8.1896514223697359e41,
             "unit": (u.kg * u.m**2) / u.sec,
             "rtol": 1e-4,
         },
         "log.final.outer.ArgP": {
-            "value": 1.7362790073768690,
+            "value": 1.7362790073766583,
             "unit": u.rad,
             "rtol": 1e-4,
         },
         "log.final.outer.MeanAnomaly": {
-            "value": 2.2114076505371294,
+            "value": 2.2114076505371290,
             "unit": u.rad,
             "rtol": 1e-4,
         },
@@ -723,13 +769,18 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.outer.MeanLongitude": {
-            "value": 2.2114454584262919,
+            "value": 2.2114454584260801,
             "unit": u.rad,
             "rtol": 1e-4,
         },
         "log.final.outer.LongP": {
-            "value": 3.7807889162522201e-05,
+            "value": 3.7807888951135737e-05,
             "unit": u.rad,
+            "rtol": 1e-4,
+        },
+        "log.final.outer.OrbKinEnergy": {
+            "value": 1.8737956409965255e34,
+            "unit": u.Joule,
             "rtol": 1e-4,
         },
         "log.final.outer.TotOrbEnergy": {
@@ -740,6 +791,11 @@ from benchmark import Benchmark, benchmark
         "log.final.outer.OrbPotEnergy": {
             "value": 0.0000000000000000,
             "unit": u.Joule,
+            "rtol": 1e-4,
+        },
+        "log.final.outer.EscapeVelocity": {
+            "value": 2.6731972236970225e04,
+            "unit": u.m / u.sec,
             "rtol": 1e-4,
         },
         "log.final.outer.PositionXSpiNBody": {

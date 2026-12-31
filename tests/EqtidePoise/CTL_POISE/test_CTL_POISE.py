@@ -68,20 +68,20 @@ from benchmark import Benchmark, benchmark
             "unit": u.m,
         },
         "log.initial.gl514.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
         },
-        "log.initial.gl514.HZLimRunaway": {"value": 1.3136272247075568e11, "unit": u.m},
+        "log.initial.gl514.HZLimRunaway": {"value": 1.3156246125156276e11, "unit": u.m},
         "log.initial.gl514.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
         },
         "log.initial.gl514.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
         },
         "log.initial.gl514.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
         },
         "log.initial.gl514.Instellation": {
@@ -110,6 +110,10 @@ from benchmark import Benchmark, benchmark
         "log.initial.gl514.LXUVTot": {
             "value": 2.6238552211501671e23,
             "unit": u.kg / u.sec**3,
+        },
+        "log.initial.gl514.OrbKinEnergy": {
+            "value": 0.0000000000000000,
+            "unit": u.Joule,
         },
         "log.initial.gl514.TotOrbEnergy": {
             "value": -1.6646340895690071e34,
@@ -144,10 +148,7 @@ from benchmark import Benchmark, benchmark
             "unit": 1 / u.sec**2,
         },
         "log.initial.gl514.EqRotPer": {"value": 5.0877011498424802e06, "unit": u.sec},
-        "log.initial.gl514.EqTidePower": {
-            "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
-        },
+        "log.initial.gl514.EqTidePower": {"value": -1.0000000000000000, "unit": u.W},
         "log.initial.gl514.OceanK2": {"value": 0.0100000000000000},
         "log.initial.gl514.EnvTidalQ": {"value": -1.0000000000000000},
         "log.initial.gl514.OceanTidalQ": {"value": -1.0000000000000000},
@@ -212,27 +213,27 @@ from benchmark import Benchmark, benchmark
         "log.initial.gl514b.TidalQMantle": {"value": 100.0000000000000000},
         "log.initial.gl514b.HEcc": {"value": 0.0000000000000000},
         "log.initial.gl514b.HZLimitDryRunaway": {
-            "value": 1.0509802225988144e11,
+            "value": 9.9317828718353317e10,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimRunaway": {
-            "value": 1.3136272247075568e11,
+            "value": 1.3156246125156276e11,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
         },
         "log.initial.gl514b.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
         },
         "log.initial.gl514b.Instellation": {
@@ -264,6 +265,10 @@ from benchmark import Benchmark, benchmark
             "unit": (u.kg * u.m**2) / u.sec,
         },
         "log.initial.gl514b.LongP": {"value": 0.0000000000000000, "unit": u.rad},
+        "log.initial.gl514b.OrbKinEnergy": {
+            "value": 1.6646340895690071e34,
+            "unit": u.Joule,
+        },
         "log.initial.gl514b.TotOrbEnergy": {
             "value": -1.6646340895690071e34,
             "unit": u.Joule,
@@ -335,10 +340,7 @@ from benchmark import Benchmark, benchmark
             "unit": 1 / u.sec**2,
         },
         "log.initial.gl514b.EqRotPer": {"value": 5.1067830269352868e06, "unit": u.sec},
-        "log.initial.gl514b.EqTidePower": {
-            "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
-        },
+        "log.initial.gl514b.EqTidePower": {"value": -1.0000000000000000, "unit": u.W},
         "log.initial.gl514b.OceanK2": {"value": 0.0100000000000000},
         "log.initial.gl514b.EnvTidalQ": {"value": -1.0000000000000000},
         "log.initial.gl514b.OceanTidalQ": {"value": -1.0000000000000000},
@@ -355,7 +357,7 @@ from benchmark import Benchmark, benchmark
             "value": 2.5164492816849116,
             "unit": u.kg / u.sec**3,
         },
-        "log.initial.gl514b.TGlobal": {"value": 676.4179353212223305, "unit": u.sec},
+        "log.initial.gl514b.TGlobal": {"value": 676.4179353212223305, "unit": u.K},
         "log.initial.gl514b.AlbedoGlobal": {"value": 0.2996778493802214},
         "log.initial.gl514b.FluxInGlobal": {
             "value": 1046.1316028565233864,
@@ -371,16 +373,13 @@ from benchmark import Benchmark, benchmark
         "log.initial.gl514b.SkipSeas": {"value": 0.0000000000000000},
         "log.initial.gl514b.AreaIceCov": {"value": 0.0000000000000000},
         "log.initial.gl514b.Latitude": {"value": -1.4552620265106593, "unit": u.rad},
-        "log.initial.gl514b.TempLat": {"value": 557.3747797713517684, "unit": u.sec},
+        "log.initial.gl514b.TempLat": {"value": 557.3747797713517684, "unit": u.K},
         "log.initial.gl514b.AlbedoLat": {"value": 0.3675649878041329},
         "log.initial.gl514b.AnnInsol": {
             "value": 755.3407450595735781,
             "unit": u.kg / u.sec**3,
         },
-        "log.initial.gl514b.FluxMerid": {
-            "value": -2.0352457824211096e16,
-            "unit": u.Joule,
-        },
+        "log.initial.gl514b.FluxMerid": {"value": -2.3461792988829245e15, "unit": u.W},
         "log.initial.gl514b.FluxIn": {
             "value": 486.1623336259239636,
             "unit": u.kg / u.sec**3,
@@ -412,18 +411,12 @@ from benchmark import Benchmark, benchmark
             "unit": u.kg / u.sec**3,
         },
         "log.initial.gl514b.BedrockH": {"value": 0.0000000000000000, "unit": u.m},
-        "log.initial.gl514b.TempLandLat": {
-            "value": 546.0162422200940000,
-            "unit": u.sec,
-        },
-        "log.initial.gl514b.TempWaterLat": {
-            "value": 563.2261476007876126,
-            "unit": u.sec,
-        },
+        "log.initial.gl514b.TempLandLat": {"value": 546.0162422200940000, "unit": u.K},
+        "log.initial.gl514b.TempWaterLat": {"value": 563.2261476007876126, "unit": u.K},
         "log.initial.gl514b.AlbedoLandLat": {"value": 0.4335649878041328},
         "log.initial.gl514b.AlbedoWaterLat": {"value": 0.3335649878041328},
-        "log.initial.gl514b.TempMinLat": {"value": 520.8083069986142846, "unit": u.sec},
-        "log.initial.gl514b.TempMaxLat": {"value": 598.3227520370603543, "unit": u.sec},
+        "log.initial.gl514b.TempMinLat": {"value": 520.8083069986142846, "unit": u.K},
+        "log.initial.gl514b.TempMaxLat": {"value": 598.3227520370603543, "unit": u.K},
         "log.initial.gl514b.Snowball": {"value": 0.0000000000000000},
         "log.initial.gl514b.PlanckBAvg": {
             "value": 2.0899999999999990,
@@ -431,14 +424,8 @@ from benchmark import Benchmark, benchmark
         },
         "log.initial.gl514b.IceAccum": {"value": 0.0000000000000000, "unit": u.m},
         "log.initial.gl514b.IceAblate": {"value": 0.0000000000000000, "unit": u.m},
-        "log.initial.gl514b.TempMaxLand": {
-            "value": 658.1476852023411084,
-            "unit": u.sec,
-        },
-        "log.initial.gl514b.TempMaxWater": {
-            "value": 568.7586486017817151,
-            "unit": u.sec,
-        },
+        "log.initial.gl514b.TempMaxLand": {"value": 658.1476852023411084, "unit": u.K},
+        "log.initial.gl514b.TempMaxWater": {"value": 568.7586486017817151, "unit": u.K},
         "log.initial.gl514b.PeakInsol": {
             "value": 4243.8792145061070187,
             "unit": u.kg / u.sec**3,
@@ -586,27 +573,27 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimRunaway": {
-            "value": 1.3136272247075568e11,
+            "value": 1.3156246125156276e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
@@ -656,6 +643,11 @@ from benchmark import Benchmark, benchmark
         "log.final.gl514.LXUVTot": {
             "value": 2.6238552211501671e23,
             "unit": u.kg / u.sec**3,
+            "rtol": 1e-4,
+        },
+        "log.final.gl514.OrbKinEnergy": {
+            "value": 0.0000000000000000,
+            "unit": u.Joule,
             "rtol": 1e-4,
         },
         "log.final.gl514.TotOrbEnergy": {
@@ -714,7 +706,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514.EqTidePower": {
             "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
+            "unit": u.W,
             "rtol": 1e-4,
         },
         "log.final.gl514.OceanK2": {"value": 0.0100000000000000, "rtol": 1e-4},
@@ -832,32 +824,32 @@ from benchmark import Benchmark, benchmark
         "log.final.gl514b.TidalQMantle": {"value": 100.0000000000000000, "rtol": 1e-4},
         "log.final.gl514b.HEcc": {"value": 0.0000000000000000, "rtol": 1e-4},
         "log.final.gl514b.HZLimitDryRunaway": {
-            "value": 1.0509802225543790e11,
+            "value": 9.9317828714151749e10,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimRecVenus": {
-            "value": 9.9104353063518631e10,
+            "value": 9.9308078934759796e10,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimRunaway": {
-            "value": 1.3136272247075568e11,
+            "value": 1.3156246125156276e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimMoistGreenhouse": {
-            "value": 1.3113105818748537e11,
+            "value": 1.3140065502847469e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimMaxGreenhouse": {
-            "value": 2.4324580025875378e11,
+            "value": 2.4456122867381348e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
         "log.final.gl514b.HZLimEarlyMars": {
-            "value": 2.6530630489685046e11,
+            "value": 2.6673742692229343e11,
             "unit": u.m,
             "rtol": 1e-4,
         },
@@ -902,6 +894,11 @@ from benchmark import Benchmark, benchmark
         "log.final.gl514b.LongP": {
             "value": 0.0000000000000000,
             "unit": u.rad,
+            "rtol": 1e-4,
+        },
+        "log.final.gl514b.OrbKinEnergy": {
+            "value": 1.6646340895687004e34,
+            "unit": u.Joule,
             "rtol": 1e-4,
         },
         "log.final.gl514b.TotOrbEnergy": {
@@ -1014,7 +1011,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514b.EqTidePower": {
             "value": -1.0000000000000000,
-            "unit": 1 / u.sec,
+            "unit": u.W,
             "rtol": 1e-4,
         },
         "log.final.gl514b.OceanK2": {"value": 0.0100000000000000, "rtol": 1e-4},
@@ -1045,7 +1042,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514b.TGlobal": {
             "value": 676.4184488417830607,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.AlbedoGlobal": {"value": 0.2996778494395087, "rtol": 1e-4},
@@ -1083,7 +1080,7 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514b.TempLat": {
             "value": 557.3752940986814792,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.AlbedoLat": {"value": 0.3675649876307175, "rtol": 1e-4},
@@ -1093,8 +1090,8 @@ from benchmark import Benchmark, benchmark
             "rtol": 1e-4,
         },
         "log.final.gl514b.FluxMerid": {
-            "value": -2.0352457616350744e16,
-            "unit": u.Joule,
+            "value": -2.3461792749213140e15,
+            "unit": u.W,
             "rtol": 1e-4,
         },
         "log.final.gl514b.FluxIn": {
@@ -1149,24 +1146,24 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514b.TempLandLat": {
             "value": 546.0165757148477041,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.TempWaterLat": {
             "value": 563.2267550842927903,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.AlbedoLandLat": {"value": 0.4335649876307174, "rtol": 1e-4},
         "log.final.gl514b.AlbedoWaterLat": {"value": 0.3335649876307175, "rtol": 1e-4},
         "log.final.gl514b.TempMinLat": {
             "value": 520.8088002187510028,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.TempMaxLat": {
             "value": 598.3232898182862982,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.Snowball": {"value": 0.0000000000000000, "rtol": 1e-4},
@@ -1187,12 +1184,12 @@ from benchmark import Benchmark, benchmark
         },
         "log.final.gl514b.TempMaxLand": {
             "value": 658.1480346867481330,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.TempMaxWater": {
             "value": 568.7592765386925748,
-            "unit": u.sec,
+            "unit": u.K,
             "rtol": 1e-4,
         },
         "log.final.gl514b.PeakInsol": {

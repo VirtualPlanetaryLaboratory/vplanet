@@ -5548,7 +5548,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_26ALNUMMAN].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_26ALNUMMAN].bNeg       = 1;
-  output[OUT_26ALNUMMAN].dNeg       = (MASS26AL) / (EMASSMAN26AL);
+  output[OUT_26ALNUMMAN].dNeg       = 1.0 / (ENUMMAN26AL);
   output[OUT_26ALNUMMAN].iNum       = 1;
   output[OUT_26ALNUMMAN].iModuleBit = RADHEAT;
   fnWrite[OUT_26ALNUMMAN]           = &fvWrite26AlNumMan;
@@ -5579,7 +5579,7 @@ void fvInitializeOutputRadheat(OUTPUT *output, fnWriteOutput fnWrite[]) {
   fvFormattedString(&output[OUT_26ALNUMCORE].cNeg,
                     "Initial Primordial Earth Number");
   output[OUT_26ALNUMCORE].bNeg       = 1;
-  output[OUT_26ALNUMCORE].dNeg       = (MASS26AL) / (EMASSCORE26AL);
+  output[OUT_26ALNUMCORE].dNeg       = 1.0 / (ENUMCORE26AL);
   output[OUT_26ALNUMCORE].iNum       = 1;
   output[OUT_26ALNUMCORE].iModuleBit = RADHEAT;
   fnWrite[OUT_26ALNUMCORE]           = &fvWrite26AlNumCore;

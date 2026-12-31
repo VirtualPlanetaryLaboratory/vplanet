@@ -157,6 +157,24 @@ def test_al26_half_life(tmp_path):
     assert p0_watts == pytest.approx(2.0944e15, rel=0.01)
 
 
+def test_al26_number_in_default_units(tmp_path):
+    _, fw = vplanet(
+        tmp_path,
+        dict(
+            e=(
+                "dMass -1\ndRadius -1\ndRotPeriod -1\nsaModules radheat\n"
+                "d26AlNumMan -1\nd26AlNumCore -1\n"
+                "saOutputOrder Time -26AlNumMan -26AlNumCore\n"
+            )
+        ),
+        stop=1.0,
+    )
+    # An input of -1 is the default number of atoms, so the negative-unit
+    # outputs must start at 1.
+    assert fw["e"][0][1] == pytest.approx(1.0, rel=1e-6)
+    assert fw["e"][0][2] == pytest.approx(1.0, rel=1e-6)
+
+
 def test_thermint_core_partition(tmp_path):
     log, _ = vplanet(
         tmp_path,

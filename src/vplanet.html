@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="magmoc" href="magmoc.html" />
-    <link rel="prev" title="C API" href="../src.html" /> 
+    <link rel="next" title="poise" href="poise.html" />
+    <link rel="prev" title="update" href="update.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,6 +51,24 @@
 <li class="toctree-l1"><a class="reference internal" href="../help.html">Options and Outputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../src.html">C API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">vplanet</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#vplanet-c">vplanet.c</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv49main_impliA_Pc"><code class="docutils literal notranslate"><span class="pre">main_impl()</span></code></a></li>
@@ -255,6 +273,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY7bMantleE"><code class="docutils literal notranslate"><span class="pre">bMantle</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY6bOceanE"><code class="docutils literal notranslate"><span class="pre">bOcean</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY4bEnvE"><code class="docutils literal notranslate"><span class="pre">bEnv</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY11bOceanTidesE"><code class="docutils literal notranslate"><span class="pre">bOceanTides</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY9bEnvTidesE"><code class="docutils literal notranslate"><span class="pre">bEnvTides</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY9iBodyTypeE"><code class="docutils literal notranslate"><span class="pre">iBodyType</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY4dAgeE"><code class="docutils literal notranslate"><span class="pre">dAge</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv4N4BODY5dMassE"><code class="docutils literal notranslate"><span class="pre">dMass</span></code></a></li>
@@ -1636,29 +1656,11 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
-<li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
-<li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="module.html">module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
-<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
-<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
-<li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
 <li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
-<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../vplot.html">VPLOT</a></li>
@@ -2759,6 +2761,18 @@
 <dt class="sig sig-object cpp" id="_CPPv4N4BODY4bEnvE">
 <span id="_CPPv3N4BODY4bEnvE"></span><span id="_CPPv2N4BODY4bEnvE"></span><span id="BODY::bEnv__i"></span><span class="target" id="struct_b_o_d_y_1a4d6bba98fefea53d1414006542d19866"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bEnv</span></span></span><a class="headerlink" href="#_CPPv4N4BODY4bEnvE" title="Link to this definition"></a><br /></dt>
 <dd><p>Is there an envelope? </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N4BODY11bOceanTidesE">
+<span id="_CPPv3N4BODY11bOceanTidesE"></span><span id="_CPPv2N4BODY11bOceanTidesE"></span><span id="BODY::bOceanTides__i"></span><span class="target" id="struct_b_o_d_y_1af40079cfee1bb7b16eb6ed86d3a73838"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bOceanTides</span></span></span><a class="headerlink" href="#_CPPv4N4BODY11bOceanTidesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Did the user ask for ocean tides? </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N4BODY9bEnvTidesE">
+<span id="_CPPv3N4BODY9bEnvTidesE"></span><span id="_CPPv2N4BODY9bEnvTidesE"></span><span id="BODY::bEnvTides__i"></span><span class="target" id="struct_b_o_d_y_1a8811a4cc565170d4e3fbb31f435820b5"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bEnvTides</span></span></span><a class="headerlink" href="#_CPPv4N4BODY9bEnvTidesE" title="Link to this definition"></a><br /></dt>
+<dd><p>Did the user ask for envelope tides? </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -10851,8 +10865,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../src.html" class="btn btn-neutral float-left" title="C API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="magmoc.html" class="btn btn-neutral float-right" title="magmoc" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="update.html" class="btn btn-neutral float-left" title="update" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="poise.html" class="btn btn-neutral float-right" title="poise" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

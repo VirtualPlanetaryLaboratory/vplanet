@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="eqtide" href="eqtide.html" />
-    <link rel="prev" title="binary" href="binary.html" /> 
+    <link rel="next" title="distrot" href="distrot.html" />
+    <link rel="prev" title="body" href="body.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,17 +51,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../help.html">Options and Outputs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../src.html">C API</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
-<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
-<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
 <li class="toctree-l2"><a class="reference internal" href="evolve.html">evolve</a></li>
-<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="output.html">output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
 <li class="toctree-l2"><a class="reference internal" href="binary.html">binary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="magmoc.html">magmoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="options.html">options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distorb.html">distorb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#module-c">module.c</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv421InitializeControlNULLP7CONTROLi"><code class="docutils literal notranslate"><span class="pre">InitializeControlNULL()</span></code></a></li>
@@ -89,6 +89,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv430AssignEqtideStellarDerivativesP4BODYP6EVOLVEP6UPDATEPPP16fnUpdateVariablei"><code class="docutils literal notranslate"><span class="pre">AssignEqtideStellarDerivatives()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv428NullEqtideStellarDerivativesP4BODYP6EVOLVEP6UPDATEPPP16fnUpdateVariablei"><code class="docutils literal notranslate"><span class="pre">NullEqtideStellarDerivatives()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv430VerifyModuleMultiEqtideStellarP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi"><code class="docutils literal notranslate"><span class="pre">VerifyModuleMultiEqtideStellar()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#_CPPv428fvWarnTidesWithoutReservoirsP4BODYP7CONTROLP7OPTIONSi"><code class="docutils literal notranslate"><span class="pre">fvWarnTidesWithoutReservoirs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv429VerifyModuleMultiAtmescEqtideP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi"><code class="docutils literal notranslate"><span class="pre">VerifyModuleMultiAtmescEqtide()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv437VerifyModuleMultiAtmescEqtideThermintP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi"><code class="docutils literal notranslate"><span class="pre">VerifyModuleMultiAtmescEqtideThermint()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#_CPPv430VerifyModuleMultiBinaryStellarP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi"><code class="docutils literal notranslate"><span class="pre">VerifyModuleMultiBinaryStellar()</span></code></a></li>
@@ -121,18 +122,18 @@
 <li class="toctree-l3"><a class="reference internal" href="#module-h">module.h</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="atmesc.html">atmesc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distrot.html">distrot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="galhabit.html">galhabit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="halt.html">halt</a></li>
-<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
-<li class="toctree-l2"><a class="reference internal" href="radheat.html">radheat</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flare.html">flare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.html">control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="update.html">update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vplanet.html">vplanet</a></li>
 <li class="toctree-l2"><a class="reference internal" href="poise.html">poise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stellar.html">stellar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">verify</a></li>
 <li class="toctree-l2"><a class="reference internal" href="thermint.html">thermint</a></li>
-<li class="toctree-l2"><a class="reference internal" href="spinbody.html">spinbody</a></li>
-<li class="toctree-l2"><a class="reference internal" href="system.html">system</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body.html">body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eqtide.html">eqtide</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../vplot.html">VPLOT</a></li>
@@ -317,6 +318,11 @@
 <dd></dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv428fvWarnTidesWithoutReservoirsP4BODYP7CONTROLP7OPTIONSi">
+<span id="_CPPv328fvWarnTidesWithoutReservoirsP4BODYP7CONTROLP7OPTIONSi"></span><span id="_CPPv228fvWarnTidesWithoutReservoirsP4BODYP7CONTROLP7OPTIONSi"></span><span id="fvWarnTidesWithoutReservoirs__BODYP.CONTROLP.OPTIONSP.i"></span><span class="target" id="module_8c_1a0cf5f5f4925bbc26dbc0d505462f87e8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fvWarnTidesWithoutReservoirs</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv428fvWarnTidesWithoutReservoirsP4BODYP7CONTROLP7OPTIONSi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv429VerifyModuleMultiAtmescEqtideP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi">
 <span id="_CPPv329VerifyModuleMultiAtmescEqtideP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi"></span><span id="_CPPv229VerifyModuleMultiAtmescEqtideP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi"></span><span id="VerifyModuleMultiAtmescEqtide__BODYP.UPDATEP.CONTROLP.FILESP.MODULEP.OPTIONSP.i.iP.iP"></span><span class="target" id="module_8c_1a692fb31530b5b5c8e524ac9f20c879b1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VerifyModuleMultiAtmescEqtide</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="vplanet.html#_CPPv44BODY" title="BODY"><span class="n"><span class="pre">BODY</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46UPDATE" title="UPDATE"><span class="n"><span class="pre">UPDATE</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">update</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47CONTROL" title="CONTROL"><span class="n"><span class="pre">CONTROL</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">control</span></span>, <a class="reference internal" href="vplanet.html#_CPPv45FILES" title="FILES"><span class="n"><span class="pre">FILES</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">files</span></span>, <a class="reference internal" href="vplanet.html#_CPPv46MODULE" title="MODULE"><span class="n"><span class="pre">MODULE</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">module</span></span>, <a class="reference internal" href="vplanet.html#_CPPv47OPTIONS" title="OPTIONS"><span class="n"><span class="pre">OPTIONS</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">options</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">iBody</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iModuleProps</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">iModuleForce</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv429VerifyModuleMultiAtmescEqtideP4BODYP6UPDATEP7CONTROLP5FILESP6MODULEP7OPTIONSiPiPi" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -476,8 +482,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="binary.html" class="btn btn-neutral float-left" title="binary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="eqtide.html" class="btn btn-neutral float-right" title="eqtide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="body.html" class="btn btn-neutral float-left" title="body" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="distrot.html" class="btn btn-neutral float-right" title="distrot" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

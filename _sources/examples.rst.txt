@@ -12,47 +12,47 @@ directory of the :code:`VPLanet` repository.
 
 
 
-   examples/FfdProxCen
-   examples/MagneticBraking
-   examples/TideLock
-   examples/IoHeat
-   examples/VenusApproxInterior
-   examples/MiniNeptuneEvap
-   examples/CassiniMulti
-   examples/WaterLossTides
-   examples/DiffLimWaterEscape
-   examples/AtmEscRegimes
+   examples/SSDistOrbDistRot
    examples/LuminosityCycle
-   examples/RadHeat
-   examples/HabEvapCore
-   examples/NBodyAtmEsc
-   examples/MagmOc_GJ1132b
-   examples/HabitableZone
-   examples/CircumbinaryOrbit
+   examples/TideLock
+   examples/AbioticO2
+   examples/CosmicShoreline
+   examples/ApseLock
+   examples/IoHeat
    examples/AtmEscKepler-36
+   examples/ChaoticResonances
    examples/MagmOc_Trappist1g
+   examples/EarthClimate
+   examples/DiffLimWaterEscape
+   examples/StellarEvol
+   examples/CircumbinaryOrbit
+   examples/NBodyAtmEsc
+   examples/FfdProxCen
+   examples/CassiniMulti
+   examples/MiniNeptuneEvap
+   examples/RadHeat
    examples/AtmEscFlareProxCen
-   examples/HLossTides
+   examples/BinaryTides
    examples/TidalEarth
+   examples/MagneticBraking
+   examples/GalaxyEffects
+   examples/EarthInterior
+   examples/HLossTides
+   examples/DampedCBP
+   examples/MagmOc_Earth
+   examples/VenusApproxInterior
+   examples/CassiniStates
+   examples/MagmOc_GJ1132b
+   examples/AtmEscRegimes
+   examples/IceBelts
+   examples/WaterLossTides
+   examples/STEEP
+   examples/ParameterSweep
+   examples/MDwarfLuminosity
    examples/SS_NBody
    examples/VenusWaterLoss
-   examples/AbioticO2
-   examples/EarthInterior
-   examples/EarthClimate
-   examples/SSDistOrbDistRot
-   examples/ParameterSweep
-   examples/DampedCBP
-   examples/ApseLock
-   examples/CosmicShoreline
-   examples/StellarEvol
-   examples/GalaxyEffects
-   examples/IceBelts
-   examples/STEEP
-   examples/MagmOc_Earth
-   examples/CassiniStates
-   examples/MDwarfLuminosity
-   examples/ChaoticResonances
-   examples/BinaryTides
+   examples/HabitableZone
+   examples/HabEvapCore
 
 
 Broken

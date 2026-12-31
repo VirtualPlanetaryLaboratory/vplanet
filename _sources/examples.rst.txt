@@ -12,47 +12,47 @@ directory of the :code:`VPLanet` repository.
 
 
 
-   examples/HabEvapCore
-   examples/AbioticO2
-   examples/MiniNeptuneEvap
-   examples/StellarEvol
-   examples/DampedCBP
-   examples/EarthInterior
-   examples/NBodyAtmEsc
-   examples/IceBelts
-   examples/HLossTides
-   examples/MDwarfLuminosity
-   examples/GalaxyEffects
-   examples/ParameterSweep
-   examples/CircumbinaryOrbit
-   examples/RadHeat
-   examples/IoHeat
-   examples/HabitableZone
-   examples/CassiniStates
-   examples/CosmicShoreline
-   examples/ChaoticResonances
-   examples/MagmOc_GJ1132b
-   examples/ApseLock
-   examples/EarthClimate
-   examples/MagneticBraking
-   examples/MagmOc_Earth
+   examples/SSDistOrbDistRot
+   examples/LuminosityCycle
    examples/TideLock
+   examples/AbioticO2
+   examples/CosmicShoreline
+   examples/ApseLock
+   examples/IoHeat
+   examples/AtmEscKepler-36
+   examples/ChaoticResonances
+   examples/MagmOc_Trappist1g
+   examples/EarthClimate
+   examples/DiffLimWaterEscape
+   examples/StellarEvol
+   examples/CircumbinaryOrbit
+   examples/NBodyAtmEsc
    examples/FfdProxCen
+   examples/CassiniMulti
+   examples/MiniNeptuneEvap
+   examples/RadHeat
    examples/AtmEscFlareProxCen
-   examples/AtmEscRegimes
-   examples/VenusApproxInterior
    examples/BinaryTides
    examples/TidalEarth
-   examples/LuminosityCycle
-   examples/SSDistOrbDistRot
-   examples/STEEP
-   examples/DiffLimWaterEscape
+   examples/MagneticBraking
+   examples/GalaxyEffects
+   examples/EarthInterior
+   examples/HLossTides
+   examples/DampedCBP
+   examples/MagmOc_Earth
+   examples/VenusApproxInterior
+   examples/CassiniStates
+   examples/MagmOc_GJ1132b
+   examples/AtmEscRegimes
+   examples/IceBelts
    examples/WaterLossTides
-   examples/MagmOc_Trappist1g
+   examples/STEEP
+   examples/ParameterSweep
+   examples/MDwarfLuminosity
    examples/SS_NBody
    examples/VenusWaterLoss
-   examples/CassiniMulti
-   examples/AtmEscKepler-36
+   examples/HabitableZone
+   examples/HabEvapCore
 
 
 Broken

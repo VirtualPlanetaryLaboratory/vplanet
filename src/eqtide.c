@@ -652,10 +652,12 @@ void ReadEqtideOceanTides(BODY *body, CONTROL *control, FILES *files,
   if (lTmp >= 0) {
     NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
                     control->Io.iVerbose);
-    body[iFile - 1].bOcean = bTmp;
+    body[iFile - 1].bOcean      = bTmp;
+    body[iFile - 1].bOceanTides = bTmp;
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
-    body[iFile - 1].bOcean = 0; // Default to no ocean tides
+    body[iFile - 1].bOcean      = 0; // Default to no ocean tides
+    body[iFile - 1].bOceanTides = 0;
   }
 }
 
@@ -709,10 +711,12 @@ void ReadEqtideEnvTides(BODY *body, CONTROL *control, FILES *files,
   if (lTmp >= 0) {
     NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
                     control->Io.iVerbose);
-    body[iFile - 1].bEnv = bTmp;
+    body[iFile - 1].bEnv      = bTmp;
+    body[iFile - 1].bEnvTides = bTmp;
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
-    body[iFile - 1].bEnv = 0; // Default to no envelope tides
+    body[iFile - 1].bEnv      = 0; // Default to no envelope tides
+    body[iFile - 1].bEnvTides = 0;
   }
 }
 
@@ -1057,7 +1061,7 @@ void VerifyRotationEqtide(BODY *body, CONTROL *control, UPDATE *update,
   body[iBody].bTideLock = 0;
   body[iBody].dLockTime = -1;
 
-  if (options[OPT_FORCEEQSPIN].iLine[iBody + 1] >= 0) {
+  if (control->Evolve.bForceEqSpin[iBody]) {
 
     if (iBody > 0) {
       // If ForceEqSpin, tidally locked to begin the simulation
@@ -2422,8 +2426,8 @@ void WriteTidalQOcean(BODY *body, CONTROL *control, OUTPUT *output,
                       double *dTmp, char **cUnit) {
 
   /* Return -1 if dImK2Ocean is 0. There may be a better way to do this. */
-  if (body[iBody].dImK2Ocean > 0) {
-    *dTmp = body[iBody].dK2Ocean / body[iBody].dImK2Ocean;
+  if (body[iBody].dImK2Ocean < 0) {
+    *dTmp = -body[iBody].dK2Ocean / body[iBody].dImK2Ocean;
   } else {
     *dTmp = -1;
   }
@@ -2436,8 +2440,8 @@ void WriteTidalQEnv(BODY *body, CONTROL *control, OUTPUT *output,
                     double *dTmp, char **cUnit) {
 
   /* Return -1 if dImK2Env is 0. There may be a better way to do this. */
-  if (body[iBody].dImK2Env > 0) {
-    *dTmp = body[iBody].dK2Env / body[iBody].dImK2Env;
+  if (body[iBody].dImK2Env < 0) {
+    *dTmp = -body[iBody].dK2Env / body[iBody].dImK2Env;
   } else {
     *dTmp = -1;
   }
@@ -2492,7 +2496,7 @@ void WriteDMeanMotionDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime) / fdUnitsLength(units->iLength);
+    *dTmp *= fdUnitsTime(units->iTime) * fdUnitsTime(units->iTime);
     fsUnitsRateSquared(units->iTime, cUnit);
   }
 }
@@ -2511,7 +2515,6 @@ void WriteDOrbPerDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime) / fdUnitsLength(units->iLength);
     fvFormattedString(cUnit, "%s", "");
   }
 }
@@ -2606,7 +2609,7 @@ void WriteDXoblDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
   /* Ensure that we don't overwrite pdDXoblDt */
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     dDeriv +=
-          (*(update[iBody].padDXoblDtEqtide[body[iBody].iaTidePerts[iPert]]));
+          (*(update[iBody].padDXoblDtEqtide[iPert]));
   }
   *dTmp = dDeriv;
 
@@ -2628,7 +2631,7 @@ void WriteDYoblDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
   /* Ensure that we don't overwrite pdDYoblDt */
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     dDeriv +=
-          (*(update[iBody].padDYoblDtEqtide[body[iBody].iaTidePerts[iPert]]));
+          (*(update[iBody].padDYoblDtEqtide[iPert]));
   }
   *dTmp = dDeriv;
 
@@ -2650,7 +2653,7 @@ void WriteDZoblDtEqtide(BODY *body, CONTROL *control, OUTPUT *output,
   /* Ensure that we don't overwrite pdDsemiDt */
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     dDeriv +=
-          (*(update[iBody].padDZoblDtEqtide[body[iBody].iaTidePerts[iPert]]));
+          (*(update[iBody].padDZoblDtEqtide[iPert]));
   }
   *dTmp = dDeriv;
 
@@ -2688,7 +2691,7 @@ void WriteEccTimescaleEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
+    *dTmp /= fdUnitsTime(units->iTime);
     fsUnitsTime(units->iTime, cUnit);
   }
 }
@@ -2844,8 +2847,8 @@ void WriteEqTidePower(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsRate(units->iTime, cUnit);
+    *dTmp /= fdUnitsPower(units->iTime, units->iMass, units->iLength);
+    fsUnitsPower(units, cUnit);
   }
 }
 
@@ -2934,7 +2937,7 @@ void WriteRotTimescaleEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
+    *dTmp /= fdUnitsTime(units->iTime);
     fsUnitsTime(units->iTime, cUnit);
   }
 }
@@ -2952,7 +2955,7 @@ void WriteSemiTimescaleEqtide(BODY *body, CONTROL *control, OUTPUT *output,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp *= fdUnitsTime(units->iTime);
+    *dTmp /= fdUnitsTime(units->iTime);
     fsUnitsTime(units->iTime, cUnit);
   }
 }
@@ -3138,7 +3141,7 @@ void InitializeOutputEqtide(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Time Rate of Change of Rotation Period in EqTide");
   fvFormattedString(&output[OUT_DROTPERDTEQTIDE].cNeg, "days/Myr");
   output[OUT_DROTPERDTEQTIDE].bNeg       = 1;
-  output[OUT_DROTPERDTEQTIDE].dNeg       = DAYSEC / (YEARSEC * 1e6);
+  output[OUT_DROTPERDTEQTIDE].dNeg       = (YEARSEC * 1e6) / DAYSEC;
   output[OUT_DROTPERDTEQTIDE].iNum       = 1;
   output[OUT_DROTPERDTEQTIDE].iModuleBit = EQTIDE;
   fnWrite[OUT_DROTPERDTEQTIDE]           = &WriteDRotPerDtEqtide;
@@ -3352,7 +3355,7 @@ void InitializeOutputEqtide(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Time Rate of Change of Rotation Period in EqTide");
   fvFormattedString(&output[OUT_DROTPERDTEQTIDE].cNeg, "days/Myr");
   output[OUT_DROTPERDTEQTIDE].bNeg       = 1;
-  output[OUT_DROTPERDTEQTIDE].dNeg       = DAYSEC / (1e6 * YEARSEC);
+  output[OUT_DROTPERDTEQTIDE].dNeg       = (YEARSEC * 1e6) / DAYSEC;
   output[OUT_DROTPERDTEQTIDE].iNum       = 1;
   output[OUT_DROTPERDTEQTIDE].iModuleBit = EQTIDE;
   fnWrite[OUT_DROTPERDTEQTIDE]           = &WriteDRotPerDtEqtide;
@@ -4126,7 +4129,7 @@ double fdCPLTidePowerEq(double dTidalZ, double dEccSq, double dMeanMotion,
 
   /* Must reset spin rate in order to get the phase lags correctly */
 
-  dRotRateEq = fdCPLEqRotRate(dMeanMotion, dEccSq, bDiscrete);
+  dRotRateEq = fdCPLEqRotRate(dEccSq, dMeanMotion, bDiscrete);
 
   fiaCPLEpsilon(dRotRateEq, dMeanMotion, dObliquity, iEpsilon);
 
@@ -4134,7 +4137,7 @@ double fdCPLTidePowerEq(double dTidalZ, double dEccSq, double dMeanMotion,
   dGammaOrb = fdGammaOrb(dEccSq, dObliquity, iEpsilon);
 
   free(iEpsilon);
-  return dTidalZ / 8 * ((1 + 9.5 * dEccSq) * dGammaRot - dGammaOrb);
+  return dTidalZ / 8 * (dRotRateEq / dMeanMotion * dGammaRot - dGammaOrb);
 }
 
 double fdCPLEqRotRateCont(double dMeanMotion, double dEccSq) {
@@ -4426,7 +4429,7 @@ void fdaCTLF(BODY *body, double dEcc, int iBody, int iPert) {
 
 double fdCTLTidePower(BODY *body, int iBody) {
   int iPert, iOrbiter, iIndex;
-  double dPower = 0;
+  double dPower = 0, dPertPower;
 
   for (iPert = 0; iPert < body[iBody].iTidePerts; iPert++) {
     if (iBody == 0) {
@@ -4436,19 +4439,20 @@ double fdCTLTidePower(BODY *body, int iBody) {
     }
     iIndex = body[iBody].iaTidePerts[iPert];
 
-    dPower += (body[iBody].dTidalF[iIndex][0] /
-                     pow(body[iBody].dTidalBeta[iIndex], 15) -
-               2 * body[iBody].dTidalF[iIndex][1] *
-                     cos(body[iBody].dObliquity) * body[iBody].dRotRate /
-                     (pow(body[iBody].dTidalBeta[iIndex], 12) *
-                      body[iOrbiter].dMeanMotion));
-    dPower += ((1 + cos(body[iBody].dObliquity) * cos(body[iBody].dObliquity)) /
+    dPertPower = body[iBody].dTidalF[iIndex][0] /
+                       pow(body[iBody].dTidalBeta[iIndex], 15) -
+                 2 * body[iBody].dTidalF[iIndex][1] *
+                       cos(body[iBody].dObliquity) * body[iBody].dRotRate /
+                       (pow(body[iBody].dTidalBeta[iIndex], 12) *
+                        body[iOrbiter].dMeanMotion);
+    dPertPower += ((1 + cos(body[iBody].dObliquity) *
+                          cos(body[iBody].dObliquity)) /
                2) *
               body[iBody].dTidalF[iIndex][4] * body[iBody].dRotRate *
               body[iBody].dRotRate /
               (pow(body[iBody].dTidalBeta[iIndex], 9) *
                body[iOrbiter].dMeanMotion * body[iOrbiter].dMeanMotion);
-    dPower *= body[iBody].dTidalZ[iIndex];
+    dPower += dPertPower * body[iBody].dTidalZ[iIndex];
   }
 
   return dPower;

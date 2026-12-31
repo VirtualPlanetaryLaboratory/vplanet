@@ -111,7 +111,7 @@ void ReadLL13N0(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dLL13N0 = dTmp;
+    body[iFile - 1].dLL13N0 = dTmp / fdUnitsTime(control->Units[iFile].iTime);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {
@@ -139,7 +139,7 @@ void ReadLL13K0(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dLL13K0 = dTmp;
+    body[iFile - 1].dLL13K0 = dTmp / fdUnitsTime(control->Units[iFile].iTime);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {
@@ -167,7 +167,7 @@ void ReadLL13V0(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dLL13V0 = dTmp;
+    body[iFile - 1].dLL13V0 = dTmp / fdUnitsTime(control->Units[iFile].iTime);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {
@@ -1061,7 +1061,7 @@ void WriteBinPriRBinary(BODY *body, CONTROL *control, OUTPUT *output,
 
   // Compute binary separation
   double radius = body[1].dSemi * (1.0 - body[1].dEcc * body[1].dEcc);
-  radius /= (1.0 + body[1].dEcc * cos(trueAnomaly - body[1].dLongP));
+  radius /= (1.0 + body[1].dEcc * cos(trueAnomaly));
 
   // Radial position of each star (- accounts for 180 deg phase offset)
   double dInvMass = 1.0 / (body[0].dMass + body[1].dMass);
@@ -1089,7 +1089,7 @@ void WriteBinSecRBinary(BODY *body, CONTROL *control, OUTPUT *output,
 
   // Compute binary separation
   double radius = body[1].dSemi * (1.0 - body[1].dEcc * body[1].dEcc);
-  radius /= (1.0 + body[1].dEcc * cos(trueAnomaly - body[1].dLongP));
+  radius /= (1.0 + body[1].dEcc * cos(trueAnomaly));
 
   // Radial position of each star (- accounts for 180 deg phase offset)
   double dInvMass = 1.0 / (body[0].dMass + body[1].dMass);
@@ -1114,7 +1114,10 @@ void WriteBinPriPhiBinary(BODY *body, CONTROL *control, OUTPUT *output,
   double eccAnomaly  = fndMeanToEccentric(
          meanAnomaly, body[1].dEcc); // Solve Kepler's equation
 
-  *dTmp = fndEccToTrue(eccAnomaly, body[1].dEcc);
+  // The primary is PI radians away from the secondary, which is at the
+  // longitude f + LongP in the Leung & Lee (2013) solution
+  *dTmp = fmod(fndEccToTrue(eccAnomaly, body[1].dEcc) + body[1].dLongP + 3 * PI,
+               2 * PI);
   if (output->bDoNeg[iBody]) {
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
@@ -1134,8 +1137,8 @@ void WriteBinSecPhiBinary(BODY *body, CONTROL *control, OUTPUT *output,
   double eccAnomaly  = fndMeanToEccentric(
          meanAnomaly, body[1].dEcc); // Solve Kepler's equation
 
-  // Secondary is PI radians away from primary
-  *dTmp = fndEccToTrue(eccAnomaly, body[1].dEcc) + PI;
+  *dTmp = fmod(fndEccToTrue(eccAnomaly, body[1].dEcc) + body[1].dLongP + 2 * PI,
+               2 * PI);
   if (output->bDoNeg[iBody]) {
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
@@ -1193,7 +1196,7 @@ void WriteLL13N0Binary(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsTime(units->iTime, cUnit);
+    fsUnitsRate(units->iTime, cUnit);
   }
 }
 
@@ -1213,7 +1216,7 @@ void WriteLL13K0Binary(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsTime(units->iTime, cUnit);
+    fsUnitsRate(units->iTime, cUnit);
   }
 }
 
@@ -1232,7 +1235,7 @@ void WriteLL13V0Binary(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     *dTmp *= fdUnitsTime(units->iTime);
-    fsUnitsTime(units->iTime, cUnit);
+    fsUnitsRate(units->iTime, cUnit);
   }
 }
 
@@ -1839,7 +1842,7 @@ double fndMeanToEccentric(double M, double e) {
 
 /** Convert eccentric anomaly to true anomaly */
 double fndEccToTrue(double E, double e) {
-  return 2.0 * atan2(sqrt(1. - e) * cos(E / 2.), sqrt(1. + e) * sin(E / 2.));
+  return 2.0 * atan2(sqrt(1. + e) * sin(E / 2.), sqrt(1. - e) * cos(E / 2.));
 }
 
 /** Compute the dynamical stability limit, a_crit, first computed by
@@ -2151,7 +2154,7 @@ double fndD0(BODY *body, int iBody) {
 double fndDk0(int k, BODY *body, int iBody) {
   double n    = fndn(body[iBody].dR0, body);
   double tmp1 = 2.0 * fndC0k(k, body, iBody);
-  double Dk   = -fndPot0(0, k, body[iBody].dR0, body) /
+  double Dk   = fndPot0(0, k, body[iBody].dR0, body) /
               (body[iBody].dR0 * body[iBody].dR0);
   Dk /= (n * (n - body[1].dMeanMotion));
 
@@ -2422,23 +2425,24 @@ double fndFluxExactBinary(BODY *body, int iBody, double L0, double L1) {
     trueAnomaly = fndEccToTrue(eccAnomaly, body[1].dEcc);
 
     radius = body[1].dSemi * (1.0 - body[1].dEcc * body[1].dEcc);
-    radius /= (1.0 + body[1].dEcc * cos(trueAnomaly - body[1].dLongP));
+    radius /= (1.0 + body[1].dEcc * cos(trueAnomaly));
 
     // Radial position of each star (- accounts for 180 deg phase offset)
     double dInvMass = 1.0 / (body[0].dMass + body[1].dMass);
-    r1              = body[1].dMass * radius * dInvMass;
-    r2              = -body[0].dMass * radius * dInvMass;
+    r1              = -body[1].dMass * radius * dInvMass;
+    r2              = body[0].dMass * radius * dInvMass;
 
     // Cartesian position of stars (in plane, no z)
-    x1 = r1 * cos(trueAnomaly);
-    x2 = r2 * cos(trueAnomaly);
-    y1 = r1 * sin(trueAnomaly);
-    y2 = r2 * sin(trueAnomaly);
+    x1 = r1 * cos(trueAnomaly + body[1].dLongP);
+    x2 = r2 * cos(trueAnomaly + body[1].dLongP);
+    y1 = r1 * sin(trueAnomaly + body[1].dLongP);
+    y2 = r2 * sin(trueAnomaly + body[1].dLongP);
 
-    // Compute CBP positon in cylindrical coords
-    phi = (360.0 * (i + 1.0) / FLUX_INT_MAX) / PI; // True anomaly
-    r   = body[iBody].dSemi * (1.0 - body[iBody].dEcc * body[iBody].dEcc);
-    r /= (1.0 + body[iBody].dEcc * cos(phi - body[iBody].dLongP));
+    // Compute CBP positon in cylindrical coords, at equal steps in time
+    eccAnomaly = fndMeanToEccentric(2.0 * PI * (i + 0.5) / FLUX_INT_MAX,
+                                    body[iBody].dEcc);
+    phi = fndEccToTrue(eccAnomaly, body[iBody].dEcc) + body[iBody].dLongP;
+    r   = body[iBody].dSemi * (1.0 - body[iBody].dEcc * cos(eccAnomaly));
     // r = fndCBPRBinary(body,system,iaBody);
     // phi = fndCBPPhiBinary(body,system,iaBody);
     z = fndCBPZBinary(body, system, iaBody);

@@ -32,6 +32,7 @@ void InitializeBodyModules(BODY **, int);
 
 void VerifyModuleCompatability(BODY *, CONTROL *, FILES *, MODULE *, OPTIONS *,
                                int);
+void fvWarnTidesWithoutReservoirs(BODY *, CONTROL *, OPTIONS *, int);
 void VerifyModuleMulti(BODY *, UPDATE *, CONTROL *, FILES *, MODULE *,
                        OPTIONS *, int, fnUpdateVariable ****);
 void AssignEqtideStellarDerivatives(BODY *, EVOLVE *, UPDATE *,

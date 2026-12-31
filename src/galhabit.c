@@ -1087,7 +1087,7 @@ void VerifyGalHabit(BODY *body, CONTROL *control, FILES *files,
   int i, iEqn;
   int n;
   double dSigma, dDMR, dStarR, dGasR, dCurrentAge;
-  char *cOut;
+  char *cOut = NULL;
   FILE *fOut;
 
   srand(system->iSeed);
@@ -1921,7 +1921,7 @@ void ForceBehaviorGalHabit(BODY *body, MODULE *module, EVOLVE *evolve, IO *io,
                            int iModule) {
   double dp, dkzi, dVMax, dCurrentAge, dMeanATmp, C;
   double sinw, cosw, cosw_alt, sign;
-  char *cOut;
+  char *cOut = NULL;
   int idr;
   FILE *fOut;
 
@@ -2566,7 +2566,8 @@ void VelocityApex(SYSTEM *system) {
   dVel *= 1000.0;
   system->dHostApexVelMag = dVel;
 
-  phi                      = fndRandom_double() * PI;
+  // Uniform in cos(phi), so that the directions are isotropic
+  phi                      = acos(2 * fndRandom_double() - 1);
   theta                    = fndRandom_double() * 2 * PI;
   system->daHostApexVel[0] = dVel * sin(phi) * cos(theta);
   system->daHostApexVel[1] = dVel * sin(phi) * sin(theta);
@@ -2834,7 +2835,7 @@ void NextEncounterTime(SYSTEM *system, EVOLVE *evolve, double dTime) {
 }
 
 void testrand(SYSTEM *system) {
-  char *cOut;
+  char *cOut = NULL;
   FILE *fOut;
   double n = 0, m, y = 100;
   int i;

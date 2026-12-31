@@ -781,7 +781,8 @@ void ReadOxygenMass(BODY *body, CONTROL *control, FILES *files,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dOxygenMass = dTmp;
+    body[iFile - 1].dOxygenMass =
+          dTmp * fdUnitsMass(control->Units[iFile].iMass);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
     body[iFile - 1].dOxygenMass = options->dDefault;
@@ -815,7 +816,8 @@ void ReadOxygenMantleMass(BODY *body, CONTROL *control, FILES *files,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dOxygenMantleMass = dTmp;
+    body[iFile - 1].dOxygenMantleMass =
+          dTmp * fdUnitsMass(control->Units[iFile].iMass);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
     body[iFile - 1].dOxygenMantleMass = options->dDefault;
@@ -2870,9 +2872,9 @@ void WriteRGLimit(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
   if (fbFloatComparison(body[0].dLuminosity, 0)) {
     *dTmp = -1;
   } else {
-    *dTmp = pow(4 * PI * flux /
-                      (body[0].dLuminosity *
-                       pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5)),
+    *dTmp = pow(4 * PI * flux *
+                      pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5) /
+                      body[0].dLuminosity,
                 -0.5);
   }
 
@@ -3029,7 +3031,7 @@ void WriteThermTemp(BODY *body, CONTROL *control, OUTPUT *output,
   } else {
     // System units are Kelvins
     *dTmp = fdUnitsTemp(*dTmp, U_KELVIN, units->iTemp);
-    fsUnitsTemp(0, cUnit);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 

@@ -379,9 +379,9 @@ void ReadLuminosityAmplitude(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     else
       body[iFile - 1].dLuminosityAmplitude =
-            dTmp * fdUnitsPower(control->Units[iFile - 1].iTime,
-                                control->Units[iFile - 1].iMass,
-                                control->Units[iFile - 1].iLength);
+            dTmp * fdUnitsPower(control->Units[iFile].iTime,
+                                control->Units[iFile].iMass,
+                                control->Units[iFile].iLength);
     ;
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0)
@@ -407,7 +407,7 @@ void ReadLuminosityPeriod(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     } else {
       body[iFile - 1].dLuminosityFrequency =
-            dTmp * fdUnitsTime(control->Units[iFile - 1].iTime);
+            dTmp * fdUnitsTime(control->Units[iFile].iTime);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
@@ -436,7 +436,7 @@ void ReadLuminosityPhase(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     else
       body[iFile - 1].dLuminosityPhase =
-            dTmp * fdUnitsAngle(control->Units[iFile - 1].iAngle);
+            dTmp * fdUnitsAngle(control->Units[iFile].iAngle);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0)
     body[iFile - 1].dLuminosityPhase = options->dDefault;
@@ -2539,7 +2539,7 @@ void InitializeOutputStellar(OUTPUT *output, fnWriteOutput fnWrite[]) {
                     "Time Rate of Change of Rotation Period in STELLAR");
   fvFormattedString(&output[OUT_DROTPERDTSTELLAR].cNeg, "days/Myr");
   output[OUT_DROTPERDTSTELLAR].bNeg       = 1;
-  output[OUT_DROTPERDTSTELLAR].dNeg       = DAYSEC / (YEARSEC * 1e6);
+  output[OUT_DROTPERDTSTELLAR].dNeg       = (YEARSEC * 1e6) / DAYSEC;
   output[OUT_DROTPERDTSTELLAR].iNum       = 1;
   output[OUT_DROTPERDTSTELLAR].iModuleBit = STELLAR;
   fnWrite[OUT_DROTPERDTSTELLAR]           = &WriteDRotPerDtStellar;

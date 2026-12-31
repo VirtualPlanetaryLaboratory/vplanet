@@ -2416,7 +2416,7 @@ void fvWriteViscUManArr(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }
@@ -2443,7 +2443,7 @@ void fvWriteViscUMan(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }
@@ -2496,7 +2496,7 @@ void fvWriteViscLMan(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }
@@ -2523,7 +2523,7 @@ void fvWriteViscMMan(BODY *body, CONTROL *control, OUTPUT *output,
     fvFormattedString(cUnit, output->cNeg);
   } else {
     fsUnitsViscosity(units, cUnit);
-    *dTmp /= fdUnitsTime(units->iTime) /
+    *dTmp *= fdUnitsTime(units->iTime) /
              (fdUnitsLength(units->iLength) * fdUnitsLength(units->iLength));
   }
 }
@@ -4957,7 +4957,7 @@ double fdMassOC(BODY *body, int iBody) {
 double fdChiOC(BODY *body, int iBody) {
   //  return body[iBody].dMassChiOC/body[iBody].dMassOC;
   return (EMASSCORE_CHI) /
-         (body[iBody].dMassOC + body[iBody].dMassIC / (PARTITION_CHI_CORE));
+         (body[iBody].dMassOC + body[iBody].dMassIC * (PARTITION_CHI_CORE));
 }
 /**
   Function compute light element concentration in inner core
@@ -4970,7 +4970,7 @@ double fdChiOC(BODY *body, int iBody) {
 double fdChiIC(BODY *body, int iBody) {
   if (body[iBody].dRIC > 0.) {
     //    return body[iBody].dMassChiIC/body[iBody].dMassIC;
-    return body[iBody].dChiOC / (PARTITION_CHI_CORE);
+    return body[iBody].dChiOC * (PARTITION_CHI_CORE);
   } else {
     return 0.;
   }

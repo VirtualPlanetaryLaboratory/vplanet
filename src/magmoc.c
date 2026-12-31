@@ -129,7 +129,8 @@ void ReadWaterMassAtm(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dWaterMassAtm = fdUnitsMass(dTmp);
+      body[iFile - 1].dWaterMassAtm =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
@@ -157,7 +158,8 @@ void ReadCO2MassMOAtm(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dCO2MassMOAtm = fdUnitsMass(dTmp);
+      body[iFile - 1].dCO2MassMOAtm =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
@@ -2231,7 +2233,7 @@ void WritePotTemp(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp /= fdUnitsTemp(units->iTemp, 1, 0);
+    *dTmp = fdUnitsTemp(*dTmp, U_KELVIN, units->iTemp);
     fsUnitsTemp(units->iTemp, cUnit);
   }
 }
@@ -2244,7 +2246,7 @@ void WriteSurfTemp(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     *dTmp *= output->dNeg;
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp /= fdUnitsTemp(units->iTemp, 1, 0);
+    *dTmp = fdUnitsTemp(*dTmp, U_KELVIN, units->iTemp);
     fsUnitsTemp(units->iTemp, cUnit);
   }
 }

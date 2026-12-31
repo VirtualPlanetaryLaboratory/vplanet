@@ -749,7 +749,9 @@ void Evolve(BODY *body, CONTROL *control, FILES *files, MODULE *module,
     dDt = control->Evolve.dTimeStep;
   }
 
-  fvCumulative(body,control,system,dDt);
+  /* The cumulative XUV flux starts from 0; this sets the flux that begins the
+     first step's trapezoid. */
+  fvCumulative(body, control, system, 0);
 
   /* Write out initial conditions */
   WriteOutput(body, control, files, output, system, update, fnWrite);
@@ -803,6 +805,12 @@ void Evolve(BODY *body, CONTROL *control, FILES *files, MODULE *module,
     control->Evolve.iStepsSinceLastOutput++;
     fvUpdateExplicitVariables(body, control, system, update, fnUpdate, dDt);
 
+    /* Get auxiliary properties for the output and the next step -- first call
+       was prior to loop. */
+    PropertiesAuxiliary(body, control, system, update);
+
+    fvCumulative(body, control, system, dDt);
+
     /* Time for Output? */
     if (control->Evolve.dTime >= control->Io.dNextOutput) {
       control->Evolve.iTotalSteps += control->Evolve.iStepsSinceLastOutput;
@@ -815,12 +823,6 @@ void Evolve(BODY *body, CONTROL *control, FILES *files, MODULE *module,
         control->Evolve.iStepsSinceLastOutput = 0;
       }
     }
-
-    /* Get auxiliary properties for next step -- first call
-       was prior to loop. */
-    PropertiesAuxiliary(body, control, system, update);
-
-  fvCumulative(body,control,system,dDt);
 
     // If control->Evolve.bFirstStep hasn't been switched off by now, do so.
     if (control->Evolve.bFirstStep) {

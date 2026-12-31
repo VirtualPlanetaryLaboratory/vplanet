@@ -670,7 +670,13 @@ void ReadUnitMass(CONTROL *control, FILES *files, OPTIONS *options, int iFile) {
          * another file */
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iMass =
+            iAssignMassUnit(options->cDefault, control->Io.iVerbose,
+                            files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -764,7 +770,13 @@ void ReadUnitTime(CONTROL *control, FILES *files, OPTIONS *options, int iFile) {
         control->Units[iFileNow].iTime = control->Units[iFile].iTime;
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iTime =
+            iAssignUnitTime(options->cDefault, control->Io.iVerbose,
+                            files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -850,7 +862,13 @@ void ReadUnitAngle(CONTROL *control, FILES *files, OPTIONS *options,
         control->Units[iFileNow].iAngle = control->Units[iFile].iAngle;
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iAngle =
+            iAssignUnitAngle(options->cDefault, control->Io.iVerbose,
+                             files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -947,7 +965,13 @@ void ReadUnitLength(CONTROL *control, FILES *files, OPTIONS *options,
         control->Units[iFileNow].iLength = control->Units[iFile].iLength;
         /* UpdateFoundOption(&files->Infile[iFileNow],options,lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iLength =
+            iAssignUnitLength(options->cDefault, control->Io.iVerbose,
+                              files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -1034,7 +1058,13 @@ void ReadUnitTemp(CONTROL *control, FILES *files, OPTIONS *options, int iFile) {
          * another file */
         /* UpdateFoundOption(&files->Infile[iFileNow],options,-lTmp,iFile); */
       }
-    } /* If not set in primary file, do nothing */
+    } else {
+      /* Options in the primary file, such as dStopTime, need this unit, too.
+         The bodies' units are assigned when their files are read. */
+      control->Units[iFile].iTemp =
+            iAssignTempUnit(options->cDefault, control->Io.iVerbose,
+                            files->Infile[iFile].cIn, options->cName, lTmp);
+    }
   } else {
     /* Not in primary file */
     if (lTmp >= 0) {
@@ -1713,7 +1743,8 @@ void ReadEnvelopeMass(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dEnvelopeMass = dTmp;
+      body[iFile - 1].dEnvelopeMass =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
@@ -2338,9 +2369,9 @@ void ReadLuminosity(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     } else {
       body[iFile - 1].dLuminosity =
-            dTmp * fdUnitsPower(control->Units[iFile - 1].iTime,
-                                control->Units[iFile - 1].iMass,
-                                control->Units[iFile - 1].iLength);
+            dTmp * fdUnitsPower(control->Units[iFile].iTime,
+                                control->Units[iFile].iMass,
+                                control->Units[iFile].iLength);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
@@ -2468,7 +2499,8 @@ void ReadMeanMotion(BODY *body, CONTROL *control, FILES *files,
       }
       LineExit(files->Infile[iFile].cIn, lTmp);
     }
-    body[iFile - 1].dMeanMotion = dTmp;
+    body[iFile - 1].dMeanMotion =
+          dTmp / fdUnitsTime(control->Units[iFile].iTime);
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
     if (iFile > 0) {
@@ -2504,7 +2536,8 @@ void ReadMinSurfaceWaterMass(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dMinSurfaceWaterMass = dTmp;
+      body[iFile - 1].dMinSurfaceWaterMass =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
@@ -2538,7 +2571,8 @@ void ReadMinEnvelopeMass(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dMinEnvelopeMass = dTmp;
+      body[iFile - 1].dMinEnvelopeMass =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
@@ -3098,8 +3132,8 @@ void ReadOverwrite(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
       }
     } else {
       control->Io.bOverwrite = bTmp;
-      UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
     }
+    UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (control->Io.bOverwrite == -1) {
     AssignDefaultInt(options, &control->Io.bOverwrite, files->iNumInputs);
   }
@@ -3459,7 +3493,8 @@ void ReadSurfaceWaterMass(BODY *body, CONTROL *control, FILES *files,
             dTmp * dNegativeDouble(*options, files->Infile[iFile].cIn,
                                    control->Io.iVerbose);
     } else {
-      body[iFile - 1].dSurfaceWaterMass = dTmp;
+      body[iFile - 1].dSurfaceWaterMass =
+            dTmp * fdUnitsMass(control->Units[iFile].iMass);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
@@ -3596,6 +3631,7 @@ void ReadViscUMan(BODY *body, CONTROL *control, FILES *files, OPTIONS *options,
                                    control->Io.iVerbose);
     } else {
       body[iFile - 1].dViscUMan = dTmp *
+                                  fdUnitsLength(control->Units[iFile].iLength) *
                                   fdUnitsLength(control->Units[iFile].iLength) /
                                   fdUnitsTime(control->Units[iFile].iTime);
     }
@@ -4619,7 +4655,7 @@ void InitializeOptionsGeneral(OPTIONS *options, fnReadOption fnRead[]) {
   options[OPT_ROTVEL].dDefault   = 0;
   options[OPT_ROTVEL].iType      = 2;
   options[OPT_ROTVEL].bMultiFile = 1;
-  options[OPT_ROTVEL].dNeg       = 1e5;
+  options[OPT_ROTVEL].dNeg       = 1e3;
   options[OPT_ROTVEL].iModuleBit = 0;
   options[OPT_ROTVEL].bNeg       = 1;
   options[OPT_ROTVEL].iFileType  = 1;

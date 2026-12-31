@@ -630,13 +630,17 @@ void cart2osc(BODY *body, int iNumBodies) {
     if (body[iBody].dLongA < 0) {
       body[iBody].dLongA += 2.0 * PI;
     }
-    sinwf = body[iBody].daCartPos[2] /
-            (r * 2. * body[iBody].dSinc *
-             sqrt(1.0 - body[iBody].dSinc * body[iBody].dSinc));
-    coswf = (body[iBody].daCartPos[0] / r +
-             sin(body[iBody].dLongA) * sinwf *
-                   (1.0 - 2. * body[iBody].dSinc * body[iBody].dSinc)) /
-            cos(body[iBody].dLongA);
+    /* cos(i) = h_z/h and sin(i) from dSinc = sin(i/2). This form has no
+       division by sin(i) or cos(LongA), so it also holds for i = 0. */
+    coswf = (body[iBody].daCartPos[0] * cos(body[iBody].dLongA) +
+             body[iBody].daCartPos[1] * sin(body[iBody].dLongA)) /
+            r;
+    sinwf = ((body[iBody].daCartPos[1] * cos(body[iBody].dLongA) -
+              body[iBody].daCartPos[0] * sin(body[iBody].dLongA)) *
+                   (1.0 - 2. * body[iBody].dSinc * body[iBody].dSinc) +
+             body[iBody].daCartPos[2] * 2. * body[iBody].dSinc *
+                   sqrt(1.0 - body[iBody].dSinc * body[iBody].dSinc)) /
+            r;
 
     sinf = body[iBody].dSemi / AUM *
            (1.0 - body[iBody].dEcc * body[iBody].dEcc) * rdot /
@@ -753,7 +757,7 @@ double fdMutualInclination(BODY *body, int iBody, int jBody) {
   dInc1   = fdInclination(body, iBody);
   dInc2   = fdInclination(body, jBody);
   dLongA1 = fdLongA(body, iBody);
-  dLongA2 = fdLongA(body, iBody);
+  dLongA2 = fdLongA(body, jBody);
 
   dMutualInc = acos(cos(dInc1) * cos(dInc2) +
                     sin(dInc1) * sin(dInc2) * cos(dLongA1 - dLongA2));

@@ -1120,7 +1120,7 @@ void ReadMinIceSheetHeight(BODY *body, CONTROL *control, FILES *files,
                                    control->Io.iVerbose);
     } else {
       body[iFile - 1].dMinIceHeight =
-            dTmp * fdUnitsLength(control->Units[iFile].iTime);
+            dTmp * fdUnitsLength(control->Units[iFile].iLength);
     }
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else {
@@ -2145,15 +2145,17 @@ void InitializeClimateParams(BODY *body, int iBody, int iVerbose) {
               malloc(body[iBody].iNumLats * sizeof(double));
       }
 
-      if (body[iBody].bCalcAB) {
-        /* Calculate A and B from williams and kasting 97 result */
-        body[iBody].daPlanckBAnn[iLat] = fdOLRdTwk97(body, iBody, iLat, ANN);
-        body[iBody].daPlanckAAnn[iLat] =
-              fdOLRwk97(body, iBody, iLat, ANN) -
-              body[iBody].daPlanckBAnn[iLat] * (body[iBody].daTempAnn[iLat]);
-      } else {
-        body[iBody].daPlanckBAnn[iLat] = body[iBody].dPlanckB;
-        body[iBody].daPlanckAAnn[iLat] = body[iBody].dPlanckA;
+      if (iLat != body[iBody].iNumLats) {
+        if (body[iBody].bCalcAB) {
+          /* Calculate A and B from williams and kasting 97 result */
+          body[iBody].daPlanckBAnn[iLat] = fdOLRdTwk97(body, iBody, iLat, ANN);
+          body[iBody].daPlanckAAnn[iLat] =
+                fdOLRwk97(body, iBody, iLat, ANN) -
+                body[iBody].daPlanckBAnn[iLat] * (body[iBody].daTempAnn[iLat]);
+        } else {
+          body[iBody].daPlanckBAnn[iLat] = body[iBody].dPlanckB;
+          body[iBody].daPlanckAAnn[iLat] = body[iBody].dPlanckA;
+        }
       }
 
       if (body[iBody].bMEPDiff) {
@@ -2763,8 +2765,8 @@ void WriteTGlobal(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3055,8 +3057,8 @@ void WriteTempLat(BODY *body, CONTROL *control, OUTPUT *output, SYSTEM *system,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3080,8 +3082,8 @@ void WriteTempMinLat(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3104,8 +3106,8 @@ void WriteTempMaxLat(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3128,8 +3130,8 @@ void WriteTempMaxLand(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3150,8 +3152,8 @@ void WriteTempMaxWater(BODY *body, CONTROL *control, OUTPUT *output,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3172,8 +3174,8 @@ void WriteTempLandLat(BODY *body, CONTROL *control, OUTPUT *output,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3194,8 +3196,8 @@ void WriteTempWaterLat(BODY *body, CONTROL *control, OUTPUT *output,
     /* Units already in Celsius (POISE uses Celsius) */
     fvFormattedString(cUnit, output->cNeg);
   } else {
-    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, U_KELVIN);
-    fsUnitsTime(0, cUnit);
+    *dTmp = fdUnitsTemp(*dTmp, U_CELSIUS, units->iTemp);
+    fsUnitsTemp(units->iTemp, cUnit);
   }
 }
 
@@ -3742,8 +3744,8 @@ void WriteFluxMerid(BODY *body, CONTROL *control, OUTPUT *output,
 
   } else {
 
-    *dTmp /= fdUnitsEnergy(units->iTime, units->iMass, units->iLength);
-    fsUnitsEnergy(units, cUnit);
+    *dTmp /= fdUnitsPower(units->iTime, units->iMass, units->iLength);
+    fsUnitsPower(units, cUnit);
   }
 }
 
@@ -4726,6 +4728,11 @@ Is a specific latitude's sea component covered in ice?
 */
 double fbIceLatSea(BODY *body, int iBody, int iLat) {
 
+  if (body[iBody].iClimateModel == ANN) {
+    // Same threshold as in fvAlbedoAnnual; there is no seasonal cycle
+    return body[iBody].daTempAnn[iLat] <= -10.0;
+  }
+
   if (body[iBody].daSeaIceHeight[iLat] >= body[iBody].dMinIceHeight ||
       body[iBody].daTempMaxWater[iLat] < body[iBody].dFrzTSeaIce) {
     return 1;
@@ -4741,6 +4748,11 @@ Is a specific latitude's land component covered in ice?
 @param iBody Body in question
 */
 double fbIceLatLand(BODY *body, int iBody, int iLat) {
+  if (body[iBody].iClimateModel == ANN) {
+    // Same threshold as in fvAlbedoAnnual; there is no seasonal cycle
+    return body[iBody].daTempAnn[iLat] <= -10.0;
+  }
+
   if (body[iBody].daIceHeight[iLat] >= body[iBody].dMinIceHeight ||
       body[iBody].daTempMaxLand[iLat] < 0) {
     return 1;
@@ -5177,21 +5189,18 @@ void fvIceBeltSea(BODY *body, int iBody, double *dLatIceEdgeNorth,
                   double *dLatIceEdgeSouth, int *iLatIceEdgeNorth,
                   int *iLatIceEdgeSouth, int *bBelt) {
 
-  int bCapNorth, bCapSouth, bIce;
-  int iLat, iEquator, iLatStart, iLatEnd, iLatCapNorth, iLatCapSouth;
+  int bCapNorth, bCapSouth, iIce;
+  int iLat, iLatStart, iLatEnd, iLatCapNorth, iLatCapSouth;
   double dLatCapNorth, dLatCapSouth;
 
   // If IceFree or Snowball, no ice belt
   if (fbSnowballSea(body, iBody)) {
-
     // Assign values for no belt
     fvNoIceBelt(dLatIceEdgeNorth, dLatIceEdgeSouth, iLatIceEdgeNorth,
                 iLatIceEdgeSouth, bBelt);
-
     return;
   }
   if (fbIceFreeSea(body, iBody)) {
-
     // Assign values for no belt
     fvNoIceBelt(dLatIceEdgeNorth, dLatIceEdgeSouth, iLatIceEdgeNorth,
                 iLatIceEdgeSouth, bBelt);
@@ -5201,74 +5210,48 @@ void fvIceBeltSea(BODY *body, int iBody, double *dLatIceEdgeNorth,
   // If made it here, belt is possible, so let's look!
   *iLatIceEdgeNorth = 0;
   *iLatIceEdgeSouth = 0;
-  iEquator          = (int)(body[iBody].iNumLats / 2);
 
   // Get parameters for Northern Ice Cap
   fvNorthIceCapSea(body, iBody, &dLatCapNorth, &iLatCapNorth, &bCapNorth);
   fvSouthIceCapSea(body, iBody, &dLatCapSouth, &iLatCapSouth, &bCapSouth);
 
   // Assign starting and ending latitudes for belt search
-  if (bCapNorth) {
-    iLatStart = iLatCapNorth;
+  if (bCapSouth) {
+    iLatStart = iLatCapSouth;
   } else {
     iLatStart = 0;
   }
-
-  // Assign starting and ending latitudes for belt search
-  if (bCapSouth) {
-    iLatEnd = iLatCapSouth;
+  if (bCapNorth) {
+    // Add 1 so as to check final latitude in for loop
+    iLatEnd = iLatCapNorth + 1;
   } else {
     iLatEnd = body[iBody].iNumLats;
   }
 
   // Now start at NP and search for ice belt
   // Start at ice free latitutde
-  bIce = 0;
+  iIce = 0;
   for (iLat = iLatStart; iLat < iLatEnd; iLat++) {
-    if (!bIce && fbIceLatSea(body, iBody, iLat)) {
-      // Found northern edge of ice belt!
-      *iLatIceEdgeNorth = iLat;
-      // Are we above or below equator?
-      if (iLat < iEquator) {
-        // Northern hemisphere
-        *dLatIceEdgeNorth = iLat / body[iBody].iNumLats * PI;
-      } else if (iLat < iEquator) {
-        // Southern hemisphere
-        *dLatIceEdgeNorth =
-              -(body[iBody].iNumLats - iLat - 1) / body[iBody].iNumLats * PI;
-      } else {
-        // Equator
-        *dLatIceEdgeNorth = 0;
-      }
-      // Now into ice belt
-      bIce = 1;
-    }
-
-    if (bIce && !fbIceLatSea(body, iBody, iLat)) {
+    if (iIce == 0 && fbIceLatSea(body, iBody, iLat)) {
       // Found southern edge of ice belt!
       *iLatIceEdgeSouth = iLat;
+      *dLatIceEdgeSouth = body[iBody].daLats[iLat];
+      // Now into ice belt
+      iIce = 1;
+    }
 
-      // Are we above or below equator?
-      if (iLat < iEquator) {
-        // Northern hemisphere
-        *dLatIceEdgeSouth = iLat / body[iBody].iNumLats * PI;
-
-      } else if (iLat < iEquator) {
-        // Southern hemisphere
-        *dLatIceEdgeSouth =
-              -(body[iBody].iNumLats - iLat - 1) / body[iBody].iNumLats * PI;
-
-      } else {
-        // Equator
-        *dLatIceEdgeSouth = 0;
-      }
+    if (iIce == 1 && !fbIceLatSea(body, iBody, iLat)) {
+      // Found southern edge of ice belt!
+      *iLatIceEdgeNorth = iLat;
+      *dLatIceEdgeNorth = body[iBody].daLats[iLat];
+      // No longer search for ice belt
+      iIce = -1;
     }
   }
 
   // Was a belt found?
   if (*iLatIceEdgeNorth != 0 && *iLatIceEdgeSouth != 0) {
     *bBelt = 1;
-
   } else {
     // Assign values for no belt
     fvNoIceBelt(dLatIceEdgeNorth, dLatIceEdgeSouth, iLatIceEdgeNorth,
@@ -5381,19 +5364,16 @@ void fvAreaIceCovered(BODY *body, int iBody) {
   body[iBody].dAreaIceCov = 0;
   for (iLat = 0; iLat < body[iBody].iNumLats; iLat++) {
 
-    if (body[iBody].iClimateModel == SEA) {
+    if (body[iBody].iClimateModel == ANN) {
+      // The annual model has one temperature per latitude and no land/water
+      body[iBody].dAreaIceCov += fbIceLatLand(body, iBody, iLat);
+      continue;
+    }
 
-      if (body[iBody].daIceMass[iLat] > 0 ||
-          body[iBody].daTempMaxLand[iLat] <= -2.0) {
+    if (body[iBody].daIceMass[iLat] > 0 ||
+        body[iBody].daTempMaxLand[iLat] <= -2.0) {
 
-        body[iBody].dAreaIceCov += body[iBody].daLandFrac[iLat];
-      }
-    } else {
-
-      if (body[iBody].daTempMaxLand[iLat] <= -10.0) {
-
-        body[iBody].dAreaIceCov += body[iBody].daLandFrac[iLat];
-      }
+      body[iBody].dAreaIceCov += body[iBody].daLandFrac[iLat];
     }
     if (body[iBody].daTempMaxWater[iLat] < -2) {
 
@@ -6098,8 +6078,8 @@ void PoiseAnnual(BODY *body, int iBody) {
 
     body[iBody].daFlux[iLat] =
           -2. * PI * (body[iBody].dRadius * body[iBody].dRadius) *
-          sqrt(1.0 - (sin(body[iBody].daLats[iLat]) *
-                      sin(body[iBody].daLats[iLat]))) *
+          (1.0 -
+           (sin(body[iBody].daLats[iLat]) * sin(body[iBody].daLats[iLat]))) *
           body[iBody].daDMidPt[iLat] * body[iBody].daTGrad[iLat];
 
     body[iBody].daFluxIn[iLat] = (1.0 - body[iBody].daAlbedoAnn[iLat]) *
@@ -6195,8 +6175,7 @@ double fdOLRdThm16(BODY *body, int iBody, int iLat, int bModel) {
       6.01082900358299240806e-02 * (phi * phi * phi) -
       2.60414691486954641420 * (phi * phi) + 5.69812976563675661623e+01 * phi -
       4.62596100127381816947e+02;
-  dI = fdOLRhm16(body, iBody, iLat, bModel) * f /
-       (body[iBody].daTempLW[iLat] + 273.15);
+  dI = fdOLRhm16(body, iBody, iLat, bModel) * f / dT;
 
   if (dI <= 0) {
     dI = fdOLRdTwk97(body, iBody, iLat, bModel);
@@ -6247,7 +6226,7 @@ double fdOLRdTsms09(BODY *body, int iBody, int iLat, int bModel) {
 
   dI = SIGMA * (4 * T * T * T / (1.0 + 0.75 * tau) -
                 T * T * T * T / (1. + 0.75 * tau) / (1. + 0.75 * tau) * 0.75 *
-                      tau * dtau);
+                      dtau);
   return dI;
 }
 
@@ -7181,8 +7160,8 @@ void fvFluxesByLatitude(BODY *body, int iBody, int iNyear, int iNstep) {
                                         body[iBody].daDiffusionSea[iLat]);
     body[iBody].daFlux[iLat] =
           -2. * PI * (body[iBody].dRadius * body[iBody].dRadius) *
-          sqrt(1.0 - (sin(body[iBody].daLats[iLat]) *
-                      sin(body[iBody].daLats[iLat]))) *
+          (1.0 -
+           (sin(body[iBody].daLats[iLat]) * sin(body[iBody].daLats[iLat]))) *
           body[iBody].daDMidPt[iLat] * body[iBody].daTGrad[iLat];
     body[iBody].daFluxAvg[iLat] +=
           body[iBody].daFlux[iLat] / body[iBody].iNStepInYear;

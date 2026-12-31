@@ -1191,6 +1191,33 @@ void VerifyModuleMultiEqtideStellar(BODY *body, UPDATE *update,
   }
 }
 
+/* An envelope or an ocean whose tides the user did not ask for: say how to
+   include them */
+void fvWarnTidesWithoutReservoirs(BODY *body, CONTROL *control,
+                                  OPTIONS *options, int iBody) {
+  if (control->Io.iVerbose < VERBINPUT) {
+    return;
+  }
+  if (!body[iBody].bEnvTides &&
+      body[iBody].dEnvelopeMass > body[iBody].dMinEnvelopeMass) {
+    fprintf(stderr,
+            "WARNING: %s has an envelope, but %s = 0, so its tides ignore it. "
+            "You may prefer to set %s (with %s and %s).\n",
+            body[iBody].cName, options[OPT_ENVTIDES].cName,
+            options[OPT_ENVTIDES].cName, options[OPT_TIDALQENV].cName,
+            options[OPT_K2ENV].cName);
+  }
+  if (!body[iBody].bOceanTides &&
+      body[iBody].dSurfaceWaterMass > body[iBody].dMinSurfaceWaterMass) {
+    fprintf(stderr,
+            "WARNING: %s has surface water, but %s = 0, so its tides ignore "
+            "it. You may prefer to set %s (with %s and %s).\n",
+            body[iBody].cName, options[OPT_OCEANTIDES].cName,
+            options[OPT_OCEANTIDES].cName, options[OPT_TIDALQOCEAN].cName,
+            options[OPT_K2OCEAN].cName);
+  }
+}
+
 void VerifyModuleMultiAtmescEqtide(BODY *body, UPDATE *update, CONTROL *control,
                                    FILES *files, MODULE *module,
                                    OPTIONS *options, int iBody,
@@ -1265,52 +1292,26 @@ void VerifyModuleMultiAtmescEqtide(BODY *body, UPDATE *update, CONTROL *control,
           exit(EXIT_INPUT);
         }
       }
-      // now lets check there's actually an envelope
-      // there is not an envelope!!
-      if (!(body[iBody].dEnvelopeMass > body[iBody].dMinEnvelopeMass)) {
-        body[iBody].bEnv = 0;
-      } else {
-        body[iBody].bEnv     = 1;
-        body[iBody].dImK2Env = body[iBody].dK2Env / body[iBody].dTidalQEnv;
+      /* An envelope or an ocean adds tides only if the user asked for them
+         with bEnvTides or bOceanTides (as in vplanet-private v3.0) */
+      body[iBody].bEnv =
+            body[iBody].bEnvTides &&
+            body[iBody].dEnvelopeMass > body[iBody].dMinEnvelopeMass;
+      if (body[iBody].bEnv) {
+        body[iBody].dImK2Env = -body[iBody].dK2Env / body[iBody].dTidalQEnv;
       }
-      // what about an ocean?
-      if (body[iBody].dSurfaceWaterMass <= body[iBody].dMinSurfaceWaterMass) {
-        body[iBody].bOcean = 0;
-      } else {
-        /*
-// MAGMOC HERE
-        if (!body[iBody].bMagmOc) {
-          // This is probably a terrible fix. To merge MagmOc we need a better
-          // strategy for water reservoirs
-          body[iBody].bOcean = 1;
-        }
-        body[iBody].dImK2Ocean = body[iBody].dK2Ocean /
-body[iBody].dTidalQOcean;
-// MASTER HERE
-        // Only activate ocean if user indicated they wanted to
-        if (options[OPT_TIDALQOCEAN].iLine[iBody+1] > -1 &&
-            options[OPT_K2OCEAN].iLine[iBody+1] > -1) {
-          body[iBody].bOcean = 1;
-          body[iBody].dImK2Ocean = body[iBody].dK2Ocean /
-body[iBody].dTidalQOcean;
-        }
-// ENDS HERE
-*/
-        // Rory's trial
-        if (!body[iBody].bMagmOc) {
-          // Only activate ocean if user indicated they wanted to
-          if (options[OPT_TIDALQOCEAN].iLine[iBody + 1] > -1 &&
-              options[OPT_K2OCEAN].iLine[iBody + 1] > -1) {
-            body[iBody].bOcean = 1;
-            body[iBody].dImK2Ocean =
-                  body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
-          }
-        }
-        // Rory's trial ends here.
+      body[iBody].bOcean = body[iBody].bOceanTides &&
+                           body[iBody].dSurfaceWaterMass >
+                                 body[iBody].dMinSurfaceWaterMass &&
+                           !body[iBody].bMagmOc;
+      if (body[iBody].bOcean) {
+        body[iBody].dImK2Ocean =
+              -body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
       }
+      fvWarnTidesWithoutReservoirs(body, control, options, iBody);
 
       // there's definitely at least gonna be some rock...
-      body[iBody].dImK2Man = body[iBody].dK2Man / body[iBody].dTidalQMan;
+      body[iBody].dImK2Man = -body[iBody].dK2Man / body[iBody].dTidalQMan;
 
       // if there is an envelope/ocean, we calculate ImK2Env/ImK2Ocean
       if (body[iBody].bEnv && (body[iBody].dTidalQ != body[iBody].dTidalQEnv)) {
@@ -1319,7 +1320,7 @@ body[iBody].dTidalQOcean;
         }
         body[iBody].dTidalQ  = body[iBody].dTidalQEnv;
         body[iBody].dK2      = body[iBody].dK2Env;
-        body[iBody].dImK2Env = body[iBody].dK2Env / body[iBody].dTidalQEnv;
+        body[iBody].dImK2Env = -body[iBody].dK2Env / body[iBody].dTidalQEnv;
         body[iBody].dImK2    = body[iBody].dImK2Env;
       } else {
         if (body[iBody].bOcean &&
@@ -1327,15 +1328,16 @@ body[iBody].dTidalQOcean;
           fprintf(stderr, "Using dTidalQOcean for %s.\n", body[iBody].cName);
           body[iBody].dTidalQ = body[iBody].dTidalQOcean;
           body[iBody].dImK2Ocean =
-                body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
+                -body[iBody].dK2Ocean / body[iBody].dTidalQOcean;
           body[iBody].dImK2 = body[iBody].dImK2Ocean;
           body[iBody].dK2   = body[iBody].dK2Ocean;
         } else if (!body[iBody].bEnv && !body[iBody].bOcean &&
+                   body[iBody].bMantle &&
                    (body[iBody].dTidalQ != body[iBody].dTidalQMan) &&
                    (iBody != 0)) {
           fprintf(stderr, "Using dTidalQMan for %s.\n", body[iBody].cName);
           // now we just use dTidalQMan and dK2Man
-          body[iBody].dImK2Man = body[iBody].dK2Man / body[iBody].dTidalQMan;
+          body[iBody].dImK2Man = -body[iBody].dK2Man / body[iBody].dTidalQMan;
           body[iBody].dTidalQ  = body[iBody].dTidalQMan;
           body[iBody].dK2      = body[iBody].dK2Man;
           body[iBody].dImK2    = body[iBody].dImK2Man;
@@ -1962,9 +1964,9 @@ void PropsAuxMagmOcAtmEsc(BODY *body, EVOLVE *evolve, IO *io, UPDATE *update,
     /* Get inner edge of the habitable zone (Runaway greenhouse) */
     double dFlux = fdHZRG14(body, iBody);
     body[iBody].dHZInnerEdge =
-          pow(4 * PI * dFlux /
-                    (body[0].dLuminosity *
-                     pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5)),
+          pow(4 * PI * dFlux *
+                    pow((1 - body[iBody].dEcc * body[iBody].dEcc), 0.5) /
+                    body[0].dLuminosity,
               -0.5);
   }
 }

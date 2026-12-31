@@ -61,10 +61,10 @@ double fdDPerDt(double dRotRate, double dDrotrateDt) {
   @param dDeriv The value of the variable's time derivative
 
   @return The timescale of the variable's change: |x/(dx/dt)|. If the
-  derivative is <1e-100, return 0.
+  magnitude of the derivative is <1e-100, return 0.
 */
 double fdTimescale(double dVar, double dDeriv) {
-  if (dDeriv > 1e-100) {
+  if (fabs(dDeriv) > 1e-100) {
     return fabs(dVar / dDeriv);
   } else {
     return 0;
@@ -198,7 +198,7 @@ double fdRadiusRotVelToFreq(double dRotVel, double dRadius) {
   @return Body's Radius
 */
 double fdDensityMassToRadius(double dDensity, double dMass) {
-  return pow((3 * dDensity / (4 * PI * dMass)), (1. / 3));
+  return pow((3 * dMass / (4 * PI * dDensity)), (1. / 3));
 }
 
 /**
@@ -210,7 +210,7 @@ double fdDensityMassToRadius(double dDensity, double dMass) {
   @return Body's mass
 */
 double fdMassFromRadiusDensity(double dRadius, double dDensity) {
-  return 4 * PI * pow(dRadius, 3) / (3 * dDensity);
+  return 4 * PI * pow(dRadius, 3) * dDensity / 3;
 }
 
 /**
@@ -258,7 +258,7 @@ double fdRadToMass_ReidHawley(double dRadius) {
   double x, y;
 
   x = log10(dRadius / RSUN);
-  y = 0.1277 + 2.185 * x + 3.135 * x * x + 1.9031 * x * x * x;
+  y = 0.1424 + 1.568 * x - 0.2342 * x * x - 0.5581 * x * x * x;
 
   return pow(10, y) * MSUN;
 }
@@ -277,7 +277,7 @@ double fdMassToRad_ReidHawley(double dMass) {
   double x, y;
 
   x = log10(dMass / MSUN);
-  y = 0.1424 + 1.568 * x - 0.2342 * x * x - 0.5581 * x * x * x;
+  y = 0.01277 + 2.185 * x + 3.135 * x * x + 1.9031 * x * x * x;
 
   return pow(10, y) * RSUN;
 }
@@ -293,9 +293,9 @@ double fdMassToRad_GordaSvech99(double dMass) {
   dMass = log10(dMass / MSUN);
 
   if (dMass > 0.14) {
-    return pow(10, (0.096 + 0.652 * log10(dMass))) * RSUN;
+    return pow(10, (0.096 + 0.652 * dMass)) * RSUN;
   } else {
-    return pow(10, (0.1 + 1.03 * log10(dMass))) * RSUN;
+    return pow(10, (0.1 + 1.03 * dMass)) * RSUN;
   }
 }
 
@@ -315,7 +315,7 @@ double fdRadToMass_GordaSvech99(double dRadius) {
   x = log10(dRadius / RSUN);
   y = -0.09709 + 0.9709 * x - 2.502e-5 * x * x - 1.34e-5 * x * x * x;
 
-  return pow(10, y);
+  return pow(10, y) * MSUN;
 }
 
 
@@ -350,7 +350,7 @@ double fdRadToMass_BaylessOrosz06(double dRadius) {
   double dMass;
 
   dRadius = dRadius / RSUN;
-  dMass   = -0.03477 + 1.07146 * dRadius - 8.171 * dRadius * dRadius -
+  dMass   = -0.03477 + 1.07146 * dRadius - 8.171e-4 * dRadius * dRadius -
           0.0412 * dRadius * dRadius * dRadius;
 
   return dMass * MSUN;
@@ -478,6 +478,8 @@ void BodyCopy(BODY *dest, BODY *src, EVOLVE *evolve) {
     dest[iBody].bMantle = src[iBody].bMantle;
     dest[iBody].bOcean  = src[iBody].bOcean;
     dest[iBody].bEnv    = src[iBody].bEnv;
+    dest[iBody].bOceanTides = src[iBody].bOceanTides;
+    dest[iBody].bEnvTides   = src[iBody].bEnvTides;
 
     // dest[iBody].dLXUV = src[iBody].dLXUV;
 
@@ -620,7 +622,7 @@ double fdLehmerRadius(BODY *body, int iNumBodies, int iBody) {
 double fdEqH2AtmosphereSoundSpeed(double dTemp, double dRad, double dSemi) {
 
   double dCS = 2300.0 * sqrt(dTemp / 5800.0) * pow(dRad / RSUN, 0.25) *
-               pow(dSemi / (0.1 * AUM), 0.25);
+               pow(dSemi / (0.1 * AUM), -0.25);
   return dCS;
 }
 
@@ -1513,7 +1515,7 @@ void fdHabitableZoneKopparapu2013(BODY *body, int iNumBodies,
   dCoeffD[5] = -3.8282e-16;
 
   // Assume central body's effective temperature? Is there a Better way?
-  dT_star = body[0].dTemperature - 5700;
+  dT_star = body[0].dTemperature - 5780;
 
   for (iLimit = 0; iLimit < 6; iLimit++) {
     dSeff[iLimit] = dSeffSun[iLimit] + dCoeffA[iLimit] * dT_star +

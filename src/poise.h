@@ -16,6 +16,9 @@
 #define ANN 0
 #define SEA 1
 
+/* Maximum eccentricity for POISE */
+#define MAXECCPOISE 0.9
+
 /* OLR model */
 #define WK97 0
 #define HM16 1

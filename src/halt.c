@@ -286,6 +286,18 @@ void VerifyHalts(BODY *body, CONTROL *control, MODULE *module,
         control->Halt[iBody].iNumHalts++;
       }
     }
+  } else {
+    /* Default max eccentricity halt for POISE unless DistOrb already enforces
+       a stricter limit or the user explicitly specified dHaltMaxEcc. */
+    for (iBody = 1; iBody < control->Evolve.iNumBodies; iBody++) {
+      if (body[iBody].bPoise &&
+          !(body[iBody].bDistOrb &&
+            control->Halt[iBody].bOverrideMaxEcc == 0) &&
+          options[OPT_HALTMAXECC].iLine[iBody + 1] == -1) {
+        control->Halt[iBody].dMaxEcc = MAXECCPOISE;
+        control->Halt[iBody].iNumHalts++;
+      }
+    }
   }
 
   if (control->Halt[0].dMaxMutualInc > 0) {
@@ -345,7 +357,7 @@ void VerifyHalts(BODY *body, CONTROL *control, MODULE *module,
     }
 
     if (iHaltMaxEcc) {
-      if (iBody != iHaltMaxEcc) {
+      if (iBody > 0 && iBody != iHaltMaxEcc) {
         control->Halt[iBody].dMaxEcc       = control->Halt[iHaltMaxEcc].dMaxEcc;
         control->fnHalt[iBody][iHaltNow++] = &fniHaltMaxEcc;
       }

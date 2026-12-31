@@ -478,6 +478,8 @@ void BodyCopy(BODY *dest, BODY *src, EVOLVE *evolve) {
     dest[iBody].bMantle = src[iBody].bMantle;
     dest[iBody].bOcean  = src[iBody].bOcean;
     dest[iBody].bEnv    = src[iBody].bEnv;
+    dest[iBody].bOceanTides = src[iBody].bOceanTides;
+    dest[iBody].bEnvTides   = src[iBody].bEnvTides;
 
     // dest[iBody].dLXUV = src[iBody].dLXUV;
 

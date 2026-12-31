@@ -25,6 +25,7 @@ dJeansTime		          -12.0   # Time when flow transitions to ballistic escape (
 bAtmEscAuto             1       # Should atmesc decide the escape regime?
 
 # EqTide Parameters
+bEnvTides           1       # Envelope tides, with dTidalQEnv and dK2Env
 dTidalQEnv          1e5
 dK2Env              0.5
 bMantleTides        1

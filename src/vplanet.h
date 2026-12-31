@@ -187,6 +187,8 @@ struct BODY {
   int bMantle; /**< Is there a mantle? */
   int bOcean;  /**< Is there an ocean? */
   int bEnv;    /**< Is there an envelope? */
+  int bOceanTides; /**< Did the user ask for ocean tides? */
+  int bEnvTides;   /**< Did the user ask for envelope tides? */
 
   int iBodyType; /**< Type of object: 0=star, 1=rocky planet, 2 = giant */
 

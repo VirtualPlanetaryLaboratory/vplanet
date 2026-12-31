@@ -652,10 +652,12 @@ void ReadEqtideOceanTides(BODY *body, CONTROL *control, FILES *files,
   if (lTmp >= 0) {
     NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
                     control->Io.iVerbose);
-    body[iFile - 1].bOcean = bTmp;
+    body[iFile - 1].bOcean      = bTmp;
+    body[iFile - 1].bOceanTides = bTmp;
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
-    body[iFile - 1].bOcean = 0; // Default to no ocean tides
+    body[iFile - 1].bOcean      = 0; // Default to no ocean tides
+    body[iFile - 1].bOceanTides = 0;
   }
 }
 
@@ -709,10 +711,12 @@ void ReadEqtideEnvTides(BODY *body, CONTROL *control, FILES *files,
   if (lTmp >= 0) {
     NotPrimaryInput(iFile, options->cName, files->Infile[iFile].cIn, lTmp,
                     control->Io.iVerbose);
-    body[iFile - 1].bEnv = bTmp;
+    body[iFile - 1].bEnv      = bTmp;
+    body[iFile - 1].bEnvTides = bTmp;
     UpdateFoundOption(&files->Infile[iFile], options, lTmp, iFile);
   } else if (iFile > 0) {
-    body[iFile - 1].bEnv = 0; // Default to no envelope tides
+    body[iFile - 1].bEnv      = 0; // Default to no envelope tides
+    body[iFile - 1].bEnvTides = 0;
   }
 }
 

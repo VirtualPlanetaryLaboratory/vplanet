@@ -28,6 +28,7 @@ bUseBondiLimited        0
 bAtmEscAuto             0
 
 # EqTide Parameters
+bEnvTides           1       # Envelope tides, with dTidalQEnv and dK2Env
 dTidalQEnv          1e5
 dK2Env              0.5
 bMantleTides        1
